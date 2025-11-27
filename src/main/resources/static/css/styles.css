@@ -1,0 +1,6 @@
+body { font-family: Arial, Helvetica, sans-serif; margin: 20px; }
+header { margin-bottom: 20px; }
+.chat-container, #chat-container { border: 1px solid #ccc; padding: 10px; max-width: 600px; }
+#messages, .messages { height: 200px; overflow-y: auto; border: 1px solid #eee; padding: 8px; margin-bottom: 8px; background: #fafafa; }
+input[type="text"] { padding: 6px; width: calc(100% - 100px); }
+button { padding: 6px 10px; }

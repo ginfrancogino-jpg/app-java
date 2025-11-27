@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Widgets - Widgetable</title>
+    <link rel="stylesheet" href="/css/styles.css">
+ </head>
+<body>
+    <header>
+        <h1>Widgets</h1>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/credits">Credits</a>
+        </nav>
+    </header>
+    <main>
+        <section>
+            <h2>Create Widget</h2>
+            <form action="/widgets" method="post">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" required>
+                <label for="description">Description:</label>
+                <input type="text" id="description" name="description">
+                <button type="submit">Create</button>
+            </form>
+        </section>
+        <section>
+            <h2>All Widgets</h2>
+            <ul>
+                <li th:each="w : ${widgets}">
+                    <strong th:text="${w.name}"></strong> - <span th:text="${w.description}"></span>
+                </li>
+            </ul>
+        </section>
+    </main>
+</body>
+</html>

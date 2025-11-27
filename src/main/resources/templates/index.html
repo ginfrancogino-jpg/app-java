@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Widgetable</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <header>
+        <h1>Welcome to Widgetable</h1>
+        <nav>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/chat">Chat</a></li>
+                <li><a href="/credits">Credits</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section>
+            <h2>Your Widgets</h2>
+            <div id="widget-list">
+                <!-- Widgets will be dynamically loaded here -->
+            </div>
+        </section>
+        <section>
+            <h2>Public Chat</h2>
+            <div id="chat-container">
+                <div id="messages">
+                    <!-- Chat messages will be displayed here -->
+                </div>
+                <input type="text" id="message-input" placeholder="Type your message here...">
+                <button id="send-button">Send</button>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2023 Widgetable. All rights reserved.</p>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+    <script src="/js/script.js"></script>
+</body>
+</html>
