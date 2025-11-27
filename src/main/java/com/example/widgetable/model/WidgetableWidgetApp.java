@@ -6,17 +6,17 @@ import javax.persistence.GenerationType;
 import javax.persistence.Id;
 
 @Entity
-public class Widget {
+public class WidgetableWidgetApp {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String name;
     private String description;
 
-    public Widget() {
+    public WidgetableWidgetApp() {
     }
 
-    public Widget(String name, String description) {
+    public WidgetableWidgetApp(String name, String description) {
         this.name = name;
         this.description = description;
     }

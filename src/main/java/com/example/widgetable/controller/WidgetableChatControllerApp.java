@@ -1,25 +1,25 @@
 package com.example.widgetable.controller;
 
-import com.example.widgetable.model.Message;
-import com.example.widgetable.service.ChatService;
+import com.example.widgetable.model.WidgetableMessageApp;
+import com.example.widgetable.service.WidgetableChatServiceApp;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.messaging.handler.annotation.MessageMapping;
 import org.springframework.messaging.handler.annotation.SendTo;
 import org.springframework.stereotype.Controller;
 
 @Controller
-public class ChatController {
+public class WidgetableChatControllerApp {
 
-    private final ChatService chatService;
+    private final WidgetableChatServiceApp chatService;
 
     @Autowired
-    public ChatController(ChatService chatService) {
+    public WidgetableChatControllerApp(WidgetableChatServiceApp chatService) {
         this.chatService = chatService;
     }
 
     @MessageMapping("/sendMessage")
     @SendTo("/topic/messages")
-    public Message sendMessage(Message message) {
+    public WidgetableMessageApp sendMessage(WidgetableMessageApp message) {
         chatService.broadcastMessage(message);
         return message;
     }

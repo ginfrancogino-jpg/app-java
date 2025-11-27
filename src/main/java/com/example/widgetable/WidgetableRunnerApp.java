@@ -1,7 +1,7 @@
 package com.example.widgetable;
 
-import com.example.widgetable.model.Widget;
-import com.example.widgetable.repository.WidgetRepository;
+import com.example.widgetable.model.WidgetableWidgetApp;
+import com.example.widgetable.repository.WidgetableWidgetRepositoryApp;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
@@ -9,11 +9,11 @@ import org.springframework.stereotype.Component;
  * Runner per inizializzare dati di esempio all'avvio dell'app
  */
 @Component
-public class WidgetableRunner implements CommandLineRunner {
+public class WidgetableRunnerApp implements CommandLineRunner {
 
-    private final WidgetRepository widgetRepository;
+    private final WidgetableWidgetRepositoryApp widgetRepository;
 
-    public WidgetableRunner(WidgetRepository widgetRepository) {
+    public WidgetableRunnerApp(WidgetableWidgetRepositoryApp widgetRepository) {
         this.widgetRepository = widgetRepository;
     }
 
@@ -21,9 +21,9 @@ public class WidgetableRunner implements CommandLineRunner {
     public void run(String... args) throws Exception {
         // Carica alcuni widget di esempio se il database è vuoto
         if (widgetRepository.count() == 0) {
-            widgetRepository.save(new Widget("Widget 1", "Un widget di esempio"));
-            widgetRepository.save(new Widget("Widget 2", "Un altro widget di esempio"));
-            widgetRepository.save(new Widget("Widget 3", "Terzo widget di esempio"));
+            widgetRepository.save(new WidgetableWidgetApp("Widget 1", "Un widget di esempio"));
+            widgetRepository.save(new WidgetableWidgetApp("Widget 2", "Un altro widget di esempio"));
+            widgetRepository.save(new WidgetableWidgetApp("Widget 3", "Terzo widget di esempio"));
             System.out.println("\n✅ App Widgetable avviata con successo!");
             System.out.println("📍 Accedi a: http://localhost:8080/");
             System.out.println("💬 Chat: http://localhost:8080/chat");

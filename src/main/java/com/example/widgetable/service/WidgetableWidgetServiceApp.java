@@ -1,7 +1,7 @@
 package com.example.widgetable.service;
 
-import com.example.widgetable.model.Widget;
-import com.example.widgetable.repository.WidgetRepository;
+import com.example.widgetable.model.WidgetableWidgetApp;
+import com.example.widgetable.repository.WidgetableWidgetRepositoryApp;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -9,29 +9,29 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
-public class WidgetService {
+public class WidgetableWidgetServiceApp {
 
-    private final WidgetRepository widgetRepository;
+    private final WidgetableWidgetRepositoryApp widgetRepository;
 
     @Autowired
-    public WidgetService(WidgetRepository widgetRepository) {
+    public WidgetableWidgetServiceApp(WidgetableWidgetRepositoryApp widgetRepository) {
         this.widgetRepository = widgetRepository;
     }
 
-    public List<Widget> getAllWidgets() {
+    public List<WidgetableWidgetApp> getAllWidgets() {
         return widgetRepository.findAll();
     }
 
-    public Optional<Widget> getWidgetById(Long id) {
+    public Optional<WidgetableWidgetApp> getWidgetById(Long id) {
         return widgetRepository.findById(id);
     }
 
-    public Widget createWidget(Widget widget) {
+    public WidgetableWidgetApp createWidget(WidgetableWidgetApp widget) {
         return widgetRepository.save(widget);
     }
 
-    public Widget updateWidget(Long id, Widget widgetDetails) {
-        Widget widget = widgetRepository.findById(id)
+    public WidgetableWidgetApp updateWidget(Long id, WidgetableWidgetApp widgetDetails) {
+        WidgetableWidgetApp widget = widgetRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Widget not found with id " + id));
         widget.setName(widgetDetails.getName());
         widget.setDescription(widgetDetails.getDescription());
