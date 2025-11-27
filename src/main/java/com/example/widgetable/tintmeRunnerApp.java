@@ -1,7 +1,7 @@
 package com.example.widgetable;
 
-import com.example.widgetable.model.WidgetableWidgetApp;
-import com.example.widgetable.repository.WidgetableWidgetRepositoryApp;
+import com.example.widgetable.model.tintmeWidgetApp;
+import com.example.widgetable.repository.tintmeWidgetRepositoryApp;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
@@ -9,11 +9,11 @@ import org.springframework.stereotype.Component;
  * Runner per inizializzare dati di esempio all'avvio dell'app
  */
 @Component
-public class WidgetableRunnerApp implements CommandLineRunner {
+public class tintmeRunnerApp implements CommandLineRunner {
 
-    private final WidgetableWidgetRepositoryApp widgetRepository;
+    private final tintmeWidgetRepositoryApp widgetRepository;
 
-    public WidgetableRunnerApp(WidgetableWidgetRepositoryApp widgetRepository) {
+    public tintmeRunnerApp(tintmeWidgetRepositoryApp widgetRepository) {
         this.widgetRepository = widgetRepository;
     }
 
@@ -21,10 +21,10 @@ public class WidgetableRunnerApp implements CommandLineRunner {
     public void run(String... args) throws Exception {
         // Carica alcuni widget di esempio se il database è vuoto
         if (widgetRepository.count() == 0) {
-            widgetRepository.save(new WidgetableWidgetApp("Widget 1", "Un widget di esempio"));
-            widgetRepository.save(new WidgetableWidgetApp("Widget 2", "Un altro widget di esempio"));
-            widgetRepository.save(new WidgetableWidgetApp("Widget 3", "Terzo widget di esempio"));
-            System.out.println("\n✅ App Widgetable avviata con successo!");
+            widgetRepository.save(new tintmeWidgetApp("Widget 1", "Un widget di esempio"));
+            widgetRepository.save(new tintmeWidgetApp("Widget 2", "Un altro widget di esempio"));
+            widgetRepository.save(new tintmeWidgetApp("Widget 3", "Terzo widget di esempio"));
+            System.out.println("\n✅ App tintme avviata con successo!");
             System.out.println("📍 Accedi a: http://localhost:8080/");
             System.out.println("💬 Chat: http://localhost:8080/chat");
             System.out.println("🎯 Widget: http://localhost:8080/widgets");

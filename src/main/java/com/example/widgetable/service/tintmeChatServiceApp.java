@@ -1,6 +1,6 @@
 package com.example.widgetable.service;
 
-import com.example.widgetable.model.WidgetableMessageApp;
+import com.example.widgetable.model.tintmeMessageApp;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Service;
 
@@ -8,11 +8,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Service
-public class WidgetableChatServiceApp {
+public class tintmeChatServiceApp {
     private final SimpMessagingTemplate messagingTemplate;
     private final List<String> connectedUsers = new ArrayList<>();
 
-    public WidgetableChatServiceApp(SimpMessagingTemplate messagingTemplate) {
+    public tintmeChatServiceApp(SimpMessagingTemplate messagingTemplate) {
         this.messagingTemplate = messagingTemplate;
     }
 
@@ -27,10 +27,10 @@ public class WidgetableChatServiceApp {
     }
 
     public void sendMessage(String sender, String content) {
-        messagingTemplate.convertAndSend("/topic/messages", new WidgetableMessageApp(sender, content));
+        messagingTemplate.convertAndSend("/topic/messages", new tintmeMessageApp(sender, content));
     }
 
-    public void broadcastMessage(WidgetableMessageApp message) {
+    public void broadcastMessage(tintmeMessageApp message) {
         // ensure timestamp is set
         if (message.getTimestamp() == null) {
             message.setTimestamp(java.time.LocalDateTime.now());

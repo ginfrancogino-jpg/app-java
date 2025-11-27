@@ -2,15 +2,15 @@ package com.example.widgetable.model;
 
 import java.time.LocalDateTime;
 
-public class WidgetableMessageApp {
+public class tintmeMessageApp {
     private String sender;
     private String content;
     private LocalDateTime timestamp;
 
-    public WidgetableMessageApp() {
+    public tintmeMessageApp() {
     }
 
-    public WidgetableMessageApp(String sender, String content) {
+    public tintmeMessageApp(String sender, String content) {
         this.sender = sender;
         this.content = content;
         this.timestamp = LocalDateTime.now();

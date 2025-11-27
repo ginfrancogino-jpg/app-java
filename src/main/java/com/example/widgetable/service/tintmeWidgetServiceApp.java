@@ -1,7 +1,7 @@
 package com.example.widgetable.service;
 
-import com.example.widgetable.model.WidgetableWidgetApp;
-import com.example.widgetable.repository.WidgetableWidgetRepositoryApp;
+import com.example.widgetable.model.tintmeWidgetApp;
+import com.example.widgetable.repository.tintmeWidgetRepositoryApp;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -9,29 +9,29 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
-public class WidgetableWidgetServiceApp {
+public class tintmeWidgetServiceApp {
 
-    private final WidgetableWidgetRepositoryApp widgetRepository;
+    private final tintmeWidgetRepositoryApp widgetRepository;
 
     @Autowired
-    public WidgetableWidgetServiceApp(WidgetableWidgetRepositoryApp widgetRepository) {
+    public tintmeWidgetServiceApp(tintmeWidgetRepositoryApp widgetRepository) {
         this.widgetRepository = widgetRepository;
     }
 
-    public List<WidgetableWidgetApp> getAllWidgets() {
+    public List<tintmeWidgetApp> getAllWidgets() {
         return widgetRepository.findAll();
     }
 
-    public Optional<WidgetableWidgetApp> getWidgetById(Long id) {
+    public Optional<tintmeWidgetApp> getWidgetById(Long id) {
         return widgetRepository.findById(id);
     }
 
-    public WidgetableWidgetApp createWidget(WidgetableWidgetApp widget) {
+    public tintmeWidgetApp createWidget(tintmeWidgetApp widget) {
         return widgetRepository.save(widget);
     }
 
-    public WidgetableWidgetApp updateWidget(Long id, WidgetableWidgetApp widgetDetails) {
-        WidgetableWidgetApp widget = widgetRepository.findById(id)
+    public tintmeWidgetApp updateWidget(Long id, tintmeWidgetApp widgetDetails) {
+        tintmeWidgetApp widget = widgetRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Widget not found with id " + id));
         widget.setName(widgetDetails.getName());
         widget.setDescription(widgetDetails.getDescription());

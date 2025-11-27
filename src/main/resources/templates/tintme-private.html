@@ -1,0 +1,24 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Private Chat</title>
+    <link rel="stylesheet" th:href="@{/css/tintme-styles.css}">
+    <script th:src="@{/js/tintme-private-chat.js}"></script>
+</head>
+<body>
+<h1>Chat Privata</h1>
+<div>
+    <p>Room ID: <span id="roomId" th:text="${roomId}"></span></p>
+    <div id="messages" style="border:1px solid #ddd;height:300px;overflow:auto;padding:8px"></div>
+    <input id="sender" placeholder="Il tuo nome" />
+    <input id="message" placeholder="Scrivi un messaggio" style="width:60%" />
+    <button id="sendBtn">Invia</button>
+</div>
+<script th:inline="javascript">
+    /*<![CDATA[*/
+    var ROOM_ID = /*[[${roomId}]]*/ 'unknown';
+    /*]]>*/
+</script>
+</body>
+</html>
