@@ -14,7 +14,10 @@ public class tintmeUserApp {
     private String username;
     
     @Column(nullable = false)
-    private String password;
+    private String password; // BCrypt hash
+
+    @Column(nullable = false)
+    private String role = "USER"; // USER or ADMIN
     
     public tintmeUserApp() {}
     
@@ -45,5 +48,13 @@ public class tintmeUserApp {
     
     public void setPassword(String password) {
         this.password = password;
+    }
+
+    public String getRole() {
+        return role;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
     }
 }

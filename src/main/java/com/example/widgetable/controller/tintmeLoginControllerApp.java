@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import javax.servlet.http.HttpSession;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import java.util.Optional;
 
 @Controller
@@ -32,8 +33,8 @@ public class tintmeLoginControllerApp {
                        HttpSession session, 
                        Model model) {
         Optional<tintmeUserApp> user = userRepository.findByUsername(username);
-        
-        if (user.isPresent() && user.get().getPassword().equals(password)) {
+        BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
+        if (user.isPresent() && encoder.matches(password, user.get().getPassword())) {
             session.setAttribute("user", user.get());
             return "redirect:/";
         }

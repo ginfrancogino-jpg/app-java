@@ -4,36 +4,40 @@ Widgetable is a Java-based application that allows users to create and manage wi
 
 ## Features
 
-- **Widget Management**: Create, update, and retrieve widgets easily.
-- **Public Chat**: Chat with anyone who has the app in real-time.
-- **User-Friendly Interface**: Intuitive design for seamless navigation and interaction.
+- Java 21 (Temurin consigliato)
+- Maven 3.9+
 
 ## Getting Started
 
 ### Prerequisites
+# Imposta Java 21
+export JAVA_HOME="/Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home"
+export PATH="$JAVA_HOME/bin:$PATH"
 
-- Java 11 or higher
-- Maven
-- An IDE (e.g., IntelliJ IDEA, Eclipse, or VS Code)
+# Build pulito
+mvn clean package -DskipTests
 
-### Installation
-
+# Avvio (Devtools disabilitato per evitare problemi di classloader)
+mvn spring-boot:run
 1. Clone the repository:
    ```
    git clone <repository-url>
    ```
-2. Navigate to the project directory:
+Parametri principali in `src/main/resources/application.properties`.
+
+- Devtools: `spring.devtools.restart.enabled=false`, `spring.devtools.livereload.enabled=false`
+- Database H2 in-memory (console su `/h2-console`)
    ```
    cd widgetable-java
    ```
-3. Build the project using Maven:
-   ```
-   mvn clean install
-   ```
+Login semplice con utente di default creato all'avvio.
+- Username: `gabriele`
+- Password: `2369`
+- Password memorizzata con hash BCrypt (`spring-security-crypto`), ruolo `ADMIN`.
 4. Run the application:
    ```
    mvn spring-boot:run
-   ```
+Home con griglia di card verdi cliccabili che portano ai dettagli dei widget.
 
 ### Usage
 
