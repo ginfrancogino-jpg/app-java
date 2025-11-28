@@ -20,8 +20,15 @@
     <main>
         <section>
             <h2>Your Widgets</h2>
-            <div id="widget-list">
-                <!-- Widgets will be dynamically loaded here -->
+            <div class="widget-grid">
+                <div th:each="w : ${widgets}" class="widget-card-wrapper">
+                    <a th:href="@{/widgets/{id}(id=${w.id})}" class="widget-card-link">
+                        <div class="widget-card">
+                            <h3 th:text="${w.name}">Widget Name</h3>
+                            <p th:text="${w.description}">Widget Description</p>
+                        </div>
+                    </a>
+                </div>
             </div>
         </section>
         <section>

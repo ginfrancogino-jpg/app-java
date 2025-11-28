@@ -1,5 +1,7 @@
 # Maven
 /target/
+/.maven/
+*.tar.gz
 
 # IDEs
 /.idea/
@@ -11,6 +13,7 @@
 
 # Logs
 *.log
+server.pid
 
 # OS files
 .DS_Store

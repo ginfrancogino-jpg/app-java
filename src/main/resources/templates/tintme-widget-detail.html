@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${widget.name}">Widget Detail</title>
+    <link rel="stylesheet" href="/css/tintme-styles.css">
+</head>
+<body>
+    <header>
+        <h1>Widget Details</h1>
+        <nav>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/chat">Chat</a></li>
+                <li><a href="/invite">Private Chat (Invite)</a></li>
+                <li><a href="/credits">Credits</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section>
+            <div class="widget-detail-container">
+                <h2 th:text="${widget.name}">Widget Name</h2>
+                <p><strong>Description:</strong> <span th:text="${widget.description}">Widget Description</span></p>
+                <p><strong>Widget ID:</strong> <span th:text="${widget.id}">0</span></p>
+                <a href="/" class="back-link">← Back to Widgets</a>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2023 tintme. All rights reserved.</p>
+    </footer>
+</body>
+</html>
