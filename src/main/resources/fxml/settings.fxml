@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.image.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.tintme.desktop.SettingsController"
+            fitToWidth="true" styleClass="settings-scroll">
+    
+    <VBox spacing="20" styleClass="settings-container">
+        <padding>
+            <Insets top="20" right="20" bottom="20" left="20"/>
+        </padding>
+        
+        <!-- Header -->
+        <Label text="⚙️ Impostazioni" styleClass="settings-title">
+            <font>
+                <Font name="System Bold" size="24"/>
+            </font>
+        </Label>
+        
+        <Separator/>
+        
+        <!-- Sezione Profilo -->
+        <VBox spacing="15" styleClass="settings-section">
+            <Label text="👤 Profilo" styleClass="section-header">
+                <font>
+                    <Font name="System Bold" size="18"/>
+                </font>
+            </Label>
+            
+            <!-- Immagine Profilo -->
+            <HBox spacing="15" alignment="CENTER_LEFT">
+                <ImageView fx:id="profileImageView" fitWidth="100" fitHeight="100" 
+                          preserveRatio="true" styleClass="profile-image">
+                    <image>
+                        <Image url="@../images/default-avatar.png"/>
+                    </image>
+                </ImageView>
+                <VBox spacing="10">
+                    <Label fx:id="usernameLabel" text="Username" styleClass="profile-username">
+                        <font>
+                            <Font name="System Bold" size="16"/>
+                        </font>
+                    </Label>
+                    <Button fx:id="changeProfileImageButton" text="Cambia Foto Profilo" 
+                            styleClass="secondary-button"/>
+                </VBox>
+            </HBox>
+            
+            <!-- Bio -->
+            <VBox spacing="5">
+                <Label text="Bio:">
+                    <font>
+                        <Font name="System Bold" size="12"/>
+                    </font>
+                </Label>
+                <TextArea fx:id="bioTextArea" promptText="Descrivi te stesso..." 
+                         wrapText="true" prefHeight="80" styleClass="text-input"/>
+            </VBox>
+            
+            <!-- Email -->
+            <VBox spacing="5">
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Email:">
+                        <font>
+                            <Font name="System Bold" size="12"/>
+                        </font>
+                    </Label>
+                    <Label fx:id="emailVerifiedLabel" text="✅ Verificata" 
+                           styleClass="verified-badge" visible="false"/>
+                </HBox>
+                <TextField fx:id="emailField" promptText="email@example.com" 
+                          styleClass="text-input"/>
+            </VBox>
+            
+            <!-- Telefono -->
+            <VBox spacing="5">
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Numero di Telefono:">
+                        <font>
+                            <Font name="System Bold" size="12"/>
+                        </font>
+                    </Label>
+                    <Label fx:id="phoneVerifiedLabel" text="✅ Verificato" 
+                           styleClass="verified-badge" visible="false"/>
+                </HBox>
+                <TextField fx:id="phoneField" promptText="+39 123 456 7890" 
+                          styleClass="text-input"/>
+            </VBox>
+            
+            <HBox spacing="10">
+                <Button fx:id="saveProfileButton" text="💾 Salva Modifiche" 
+                        styleClass="primary-button" prefWidth="150"/>
+                <Button fx:id="verifyEmailButton" text="📧 Verifica Email" 
+                        styleClass="secondary-button"/>
+                <Button fx:id="verifyPhoneButton" text="📱 Verifica Telefono" 
+                        styleClass="secondary-button"/>
+            </HBox>
+        </VBox>
+        
+        <Separator/>
+        
+        <!-- Sezione Tema -->
+        <VBox spacing="15" styleClass="settings-section">
+            <Label text="🎨 Aspetto" styleClass="section-header">
+                <font>
+                    <Font name="System Bold" size="18"/>
+                </font>
+            </Label>
+            
+            <HBox spacing="15" alignment="CENTER_LEFT">
+                <Label text="Tema dell'Applicazione:">
+                    <font>
+                        <Font name="System Bold" size="12"/>
+                    </font>
+                </Label>
+                <ToggleButton fx:id="themeToggle" text="🌙 Scuro" styleClass="theme-toggle" 
+                             prefWidth="120"/>
+            </HBox>
+            
+            <Label text="Il tema verrà applicato immediatamente e salvato per le prossime sessioni." 
+                   styleClass="hint-text">
+                <font>
+                    <Font size="11"/>
+                </font>
+            </Label>
+        </VBox>
+        
+        <Separator/>
+        
+        <!-- Sezione Sicurezza -->
+        <VBox spacing="15" styleClass="settings-section">
+            <Label text="🔒 Sicurezza" styleClass="section-header">
+                <font>
+                    <Font name="System Bold" size="18"/>
+                </font>
+            </Label>
+            
+            <VBox spacing="5">
+                <Label text="Password Attuale:">
+                    <font>
+                        <Font name="System Bold" size="12"/>
+                    </font>
+                </Label>
+                <PasswordField fx:id="currentPasswordField" promptText="Inserisci password attuale" 
+                              styleClass="text-input"/>
+            </VBox>
+            
+            <VBox spacing="5">
+                <Label text="Nuova Password:">
+                    <font>
+                        <Font name="System Bold" size="12"/>
+                    </font>
+                </Label>
+                <PasswordField fx:id="newPasswordField" promptText="Inserisci nuova password" 
+                              styleClass="text-input"/>
+            </VBox>
+            
+            <VBox spacing="5">
+                <Label text="Conferma Nuova Password:">
+                    <font>
+                        <Font name="System Bold" size="12"/>
+                    </font>
+                </Label>
+                <PasswordField fx:id="confirmPasswordField" promptText="Conferma nuova password" 
+                              styleClass="text-input"/>
+            </VBox>
+            
+            <Button fx:id="changePasswordButton" text="🔐 Cambia Password" 
+                    styleClass="primary-button" prefWidth="150"/>
+        </VBox>
+        
+        <Separator/>
+        
+        <!-- Sezione Informazioni Account -->
+        <VBox spacing="15" styleClass="settings-section">
+            <Label text="ℹ️ Informazioni Account" styleClass="section-header">
+                <font>
+                    <Font name="System Bold" size="18"/>
+                </font>
+            </Label>
+            
+            <GridPane hgap="20" vgap="10">
+                <Label text="Account creato il:" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                    <font>
+                        <Font name="System Bold" size="12"/>
+                    </font>
+                </Label>
+                <Label fx:id="createdAtLabel" text="-" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                
+                <Label text="Ultimo accesso:" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                    <font>
+                        <Font name="System Bold" size="12"/>
+                    </font>
+                </Label>
+                <Label fx:id="lastLoginLabel" text="-" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                
+                <Label text="Ruolo:" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                    <font>
+                        <Font name="System Bold" size="12"/>
+                    </font>
+                </Label>
+                <Label fx:id="roleLabel" text="-" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+            </GridPane>
+        </VBox>
+        
+        <Separator/>
+        
+        <!-- Sezione Azioni Account -->
+        <VBox spacing="15" styleClass="settings-section">
+            <Label text="⚠️ Zona Pericolosa" styleClass="section-header danger">
+                <font>
+                    <Font name="System Bold" size="18"/>
+                </font>
+            </Label>
+            
+            <Button fx:id="deleteAccountButton" text="🗑️ Elimina Account" 
+                    styleClass="danger-button" prefWidth="150"/>
+        </VBox>
+        
+    </VBox>
+</ScrollPane>

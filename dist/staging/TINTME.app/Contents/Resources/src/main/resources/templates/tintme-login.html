@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - tintme</title>
+    <link rel="stylesheet" href="/css/tintme-styles.css">
+    <style>
+        .login-container {
+            max-width: 400px;
+            margin: 100px auto;
+            padding: 30px;
+            border: 2px solid rgba(0, 128, 0, 0.3);
+            border-radius: 10px;
+            background: rgba(0, 255, 0, 0.05);
+            box-shadow: 0 4px 12px rgba(0, 128, 0, 0.2);
+        }
+        .login-container h2 {
+            text-align: center;
+            color: #2d5016;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2d5016;
+            font-weight: bold;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid rgba(0, 128, 0, 0.3);
+            border-radius: 5px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: rgba(0, 180, 0, 0.6);
+        }
+        .login-button {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0, 180, 0, 0.8);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .login-button:hover {
+            background: rgba(0, 200, 0, 0.9);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 180, 0, 0.3);
+        }
+        .error-message {
+            background: rgba(255, 0, 0, 0.1);
+            border: 2px solid rgba(255, 0, 0, 0.3);
+            color: #d32f2f;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h2>🔐 Accedi a tintme</h2>
+        
+        <div th:if="${error}" class="error-message" th:text="${error}"></div>
+        
+        <form method="POST" action="/login">
+            <div class="form-group">
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" required autofocus>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            
+            <button type="submit" class="login-button">Accedi</button>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TINTME™ - Centro Assistenza e Segnalazioni</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .copyright {
+            font-size: 0.9em;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px 30px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .tab {
+            padding: 15px 30px;
+            background: none;
+            border: none;
+            font-size: 1.1em;
+            cursor: pointer;
+            color: #666;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab:hover {
+            color: #667eea;
+        }
+
+        .tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+            font-weight: 600;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1em;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .priority-selector {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .priority-btn {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .priority-btn:hover {
+            border-color: #667eea;
+        }
+
+        .priority-btn.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .priority-low.active { background: #4caf50; border-color: #4caf50; }
+        .priority-medium.active { background: #ff9800; border-color: #ff9800; }
+        .priority-high.active { background: #f44336; border-color: #f44336; }
+        .priority-critical.active { background: #9c27b0; border-color: #9c27b0; }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .alert {
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+            animation: slideDown 0.3s;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .alert.success {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #c3e6cb;
+        }
+
+        .alert.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #f5c6cb;
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .info-box strong {
+            color: #1976d2;
+        }
+
+        .submissions-list {
+            margin-top: 20px;
+        }
+
+        .submission-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .submission-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .submission-type {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .type-bug {
+            background: #ff9800;
+            color: white;
+        }
+
+        .type-complaint {
+            background: #f44336;
+            color: white;
+        }
+
+        .type-suggestion {
+            background: #4caf50;
+            color: white;
+        }
+
+        .submission-date {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .priority-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .badge-low { background: #c8e6c9; color: #2e7d32; }
+        .badge-medium { background: #ffe0b2; color: #e65100; }
+        .badge-high { background: #ffcdd2; color: #c62828; }
+        .badge-critical { background: #e1bee7; color: #6a1b9a; }
+
+        .counter {
+            text-align: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            color: white;
+        }
+
+        .counter-number {
+            font-size: 3em;
+            font-weight: bold;
+        }
+
+        .counter-label {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .emoji {
+            font-size: 1.3em;
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>TINTME™</h1>
+            <p>Centro Assistenza e Segnalazioni</p>
+            <div class="copyright">© 2025 Gabriele. All Rights Reserved.</div>
+        </div>
+
+        <div class="content">
+            <div class="alert" id="alert"></div>
+
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('submit')">
+                    <span class="emoji">📝</span> Invia Segnalazione
+                </button>
+                <button class="tab" onclick="switchTab('view')">
+                    <span class="emoji">📋</span> Visualizza Segnalazioni
+                </button>
+            </div>
+
+            <!-- TAB INVIO SEGNALAZIONE -->
+            <div class="tab-content active" id="submit-tab">
+                <div class="info-box">
+                    <strong>ℹ️ Informazioni:</strong> Utilizza questo modulo per segnalare bug, reclami o suggerimenti. 
+                    Gli amministratori riceveranno la tua segnalazione e ti contatteranno se necessario.
+                </div>
+
+                <form id="reportForm">
+                    <div class="form-group">
+                        <label for="type">Tipo di Segnalazione *</label>
+                        <select id="type" required>
+                            <option value="">Seleziona tipo...</option>
+                            <option value="bug">🐛 Bug / Errore</option>
+                            <option value="complaint">⚠️ Reclamo</option>
+                            <option value="suggestion">💡 Suggerimento</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="priority">Priorità *</label>
+                        <div class="priority-selector">
+                            <button type="button" class="priority-btn priority-low" onclick="setPriority('low')">
+                                Bassa
+                            </button>
+                            <button type="button" class="priority-btn priority-medium" onclick="setPriority('medium')">
+                                Media
+                            </button>
+                            <button type="button" class="priority-btn priority-high" onclick="setPriority('high')">
+                                Alta
+                            </button>
+                            <button type="button" class="priority-btn priority-critical" onclick="setPriority('critical')">
+                                Critica
+                            </button>
+                        </div>
+                        <input type="hidden" id="priority" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email (opzionale)</label>
+                        <input type="email" id="email" placeholder="tuo@email.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Oggetto *</label>
+                        <input type="text" id="subject" placeholder="Breve descrizione del problema..." required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Descrizione Dettagliata *</label>
+                        <textarea id="description" placeholder="Descrivi in dettaglio il problema, cosa stavi facendo quando si è verificato, eventuali messaggi di errore, ecc..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        📤 Invia Segnalazione
+                    </button>
+                </form>
+            </div>
+
+            <!-- TAB VISUALIZZAZIONE SEGNALAZIONI -->
+            <div class="tab-content" id="view-tab">
+                <div class="counter">
+                    <div class="counter-number" id="totalCount">0</div>
+                    <div class="counter-label">Segnalazioni Totali</div>
+                </div>
+
+                <div class="submissions-list" id="submissionsList">
+                    <p style="text-align: center; color: #666; padding: 40px;">
+                        Nessuna segnalazione presente.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedPriority = null;
+        let submissions = JSON.parse(localStorage.getItem('tintmeSubmissions')) || [];
+
+        // Cambia tab
+        function switchTab(tab) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            
+            event.target.closest('.tab').classList.add('active');
+            document.getElementById(tab + '-tab').classList.add('active');
+
+            if (tab === 'view') {
+                loadSubmissions();
+            }
+        }
+
+        // Imposta priorità
+        function setPriority(priority) {
+            selectedPriority = priority;
+            document.getElementById('priority').value = priority;
+            
+            document.querySelectorAll('.priority-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        // Mostra alert
+        function showAlert(message, type) {
+            const alert = document.getElementById('alert');
+            alert.textContent = message;
+            alert.className = 'alert ' + type;
+            alert.style.display = 'block';
+            
+            setTimeout(() => {
+                alert.style.display = 'none';
+            }, 5000);
+        }
+
+        // Gestione invio form
+        document.getElementById('reportForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            if (!selectedPriority) {
+                showAlert('⚠️ Seleziona una priorità!', 'error');
+                return;
+            }
+
+            const submission = {
+                id: Date.now(),
+                type: document.getElementById('type').value,
+                priority: selectedPriority,
+                email: document.getElementById('email').value || 'Non fornita',
+                subject: document.getElementById('subject').value,
+                description: document.getElementById('description').value,
+                date: new Date().toLocaleString('it-IT')
+            };
+
+            submissions.push(submission);
+            localStorage.setItem('tintmeSubmissions', JSON.stringify(submissions));
+
+            // Invia email agli admin (simulato)
+            sendToAdmins(submission);
+
+            showAlert('✅ Segnalazione inviata con successo! Gli amministratori la riceveranno a breve.', 'success');
+            
+            // Reset form
+            this.reset();
+            selectedPriority = null;
+            document.querySelectorAll('.priority-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Simula invio email agli admin
+        function sendToAdmins(submission) {
+            console.log('📧 Invio email agli amministratori...');
+            console.log('To: gabriele@tintme.com');
+            console.log('Subject: [TINTME] Nuova segnalazione: ' + submission.subject);
+            console.log('Body:', JSON.stringify(submission, null, 2));
+            
+            // In produzione, qui faresti una chiamata API al backend
+            // fetch('/api/submit-report', {
+            //     method: 'POST',
+            //     headers: { 'Content-Type': 'application/json' },
+            //     body: JSON.stringify(submission)
+            // });
+        }
+
+        // Carica segnalazioni
+        function loadSubmissions() {
+            const list = document.getElementById('submissionsList');
+            const count = document.getElementById('totalCount');
+            
+            submissions = JSON.parse(localStorage.getItem('tintmeSubmissions')) || [];
+            count.textContent = submissions.length;
+
+            if (submissions.length === 0) {
+                list.innerHTML = '<p style="text-align: center; color: #666; padding: 40px;">Nessuna segnalazione presente.</p>';
+                return;
+            }
+
+            list.innerHTML = submissions.reverse().map(sub => `
+                <div class="submission-item">
+                    <div class="submission-header">
+                        <div>
+                            <span class="submission-type type-${sub.type}">
+                                ${sub.type === 'bug' ? '🐛 Bug' : sub.type === 'complaint' ? '⚠️ Reclamo' : '💡 Suggerimento'}
+                            </span>
+                            <span class="priority-badge badge-${sub.priority}">
+                                ${sub.priority.toUpperCase()}
+                            </span>
+                        </div>
+                        <span class="submission-date">${sub.date}</span>
+                    </div>
+                    <h3 style="margin: 10px 0;">${sub.subject}</h3>
+                    <p style="color: #666; margin: 10px 0;">${sub.description}</p>
+                    <p style="color: #999; font-size: 0.9em; margin-top: 10px;">
+                        📧 ${sub.email}
+                    </p>
+                </div>
+            `).join('');
+        }
+
+        // Carica contatore all'avvio
+        window.addEventListener('load', function() {
+            const count = JSON.parse(localStorage.getItem('tintmeSubmissions') || '[]').length;
+            document.getElementById('totalCount').textContent = count;
+        });
+    </script>
+</body>
+</html>

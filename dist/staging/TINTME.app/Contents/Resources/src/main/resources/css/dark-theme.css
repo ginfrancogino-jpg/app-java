@@ -1,0 +1,329 @@
+/* ========================================
+   TINTME MODERN DARK THEME
+   Instagram/WhatsApp Dark Mode Inspired
+   ======================================== */
+
+/* Root Variables - Modern Dark */
+.root {
+    -fx-base: #000000;
+    -fx-background: #000000;
+    -fx-control-inner-background: #1A1A1A;
+    -fx-accent: #E1306C;
+    -fx-focus-color: #E1306C;
+    -fx-faint-focus-color: #E1306C22;
+    
+    -fx-text-fill: #FAFAFA;
+    -fx-text-base-color: #FAFAFA;
+    -fx-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Main Container - Pure Black */
+.main-container {
+    -fx-background-color: #000000;
+}
+
+/* Menu Bar - Dark */
+.menu-bar {
+    -fx-background-color: #000000;
+    -fx-border-color: #262626;
+    -fx-border-width: 0 0 1 0;
+}
+
+.menu-bar .label {
+    -fx-text-fill: #FAFAFA;
+    -fx-font-size: 14px;
+}
+
+.menu-bar .menu:hover {
+    -fx-background-color: #1A1A1A;
+}
+
+.menu-item {
+    -fx-background-color: #000000;
+}
+
+.menu-item:focused {
+    -fx-background-color: #1A1A1A;
+}
+
+.menu-item .label {
+    -fx-text-fill: #FAFAFA;
+}
+
+/* Modern Header - Dark */
+.header {
+    -fx-background-color: #000000;
+    -fx-border-color: #262626;
+    -fx-border-width: 0 0 1 0;
+}
+
+.header-title {
+    -fx-text-fill: #FAFAFA;
+    -fx-font-size: 20px;
+    -fx-font-weight: 600;
+}
+
+.user-label {
+    -fx-text-fill: #FAFAFA;
+    -fx-font-size: 14px;
+}
+
+/* Modern Tabs - Dark Instagram Style */
+.main-tabs .tab-pane {
+    -fx-background-color: #000000;
+}
+
+.main-tabs {
+    -fx-background-color: #000000;
+    -fx-border-color: #262626;
+    -fx-border-width: 0 0 1 0;
+}
+
+.main-tabs .tab {
+    -fx-background-color: transparent;
+    -fx-text-fill: #8E8E8E;
+    -fx-font-weight: 600;
+    -fx-font-size: 14px;
+    -fx-padding: 12px 24px;
+}
+
+.main-tabs .tab:selected {
+    -fx-background-color: transparent;
+    -fx-text-fill: #FAFAFA;
+    -fx-border-color: #FAFAFA;
+    -fx-border-width: 0 0 2 0;
+}
+
+.main-tabs .tab:hover {
+    -fx-background-color: #1A1A1A;
+}
+
+/* Chat Container - WhatsApp Dark */
+.chat-container {
+    -fx-background-color: #0B141A;
+}
+
+.section-title {
+    -fx-text-fill: #FAFAFA;
+    -fx-font-size: 16px;
+    -fx-font-weight: 600;
+}
+
+/* Message List - Dark */
+.message-list {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.message-list .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: #e0e0e0;
+}
+
+.message-list .list-cell:selected {
+    -fx-background-color: #2d2d2d;
+}
+
+/* Text Input */
+.text-input, .message-input {
+    -fx-background-color: #2d2d2d;
+    -fx-text-fill: #e0e0e0;
+    -fx-border-color: #444;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-prompt-text-fill: #888;
+}
+
+.text-input:focused, .message-input:focused {
+    -fx-border-color: #bb86fc;
+}
+
+.text-area {
+    -fx-background-color: #2d2d2d;
+    -fx-text-fill: #e0e0e0;
+    -fx-border-color: #444;
+}
+
+.text-area:focused {
+    -fx-border-color: #bb86fc;
+}
+
+/* Buttons */
+.button {
+    -fx-background-color: #2d2d2d;
+    -fx-text-fill: #e0e0e0;
+    -fx-border-color: #444;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #3d3d3d;
+}
+
+.button:pressed {
+    -fx-background-color: #1d1d1d;
+}
+
+.primary-button {
+    -fx-background-color: linear-gradient(to bottom, #bb86fc, #9b6fd9);
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.primary-button:hover {
+    -fx-background-color: linear-gradient(to bottom, #cb96ff, #ab7fe9);
+}
+
+.secondary-button {
+    -fx-background-color: #2d2d2d;
+    -fx-text-fill: #bb86fc;
+    -fx-border-color: #bb86fc;
+}
+
+.secondary-button:hover {
+    -fx-background-color: #3d3d3d;
+}
+
+.danger-button {
+    -fx-background-color: #cf6679;
+    -fx-text-fill: white;
+}
+
+.danger-button:hover {
+    -fx-background-color: #df7689;
+}
+
+.send-button {
+    -fx-background-color: linear-gradient(to bottom, #03dac6, #018786);
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.send-button:hover {
+    -fx-background-color: linear-gradient(to bottom, #13eae6, #029896);
+}
+
+/* Toggle Button */
+.toggle-button {
+    -fx-background-color: #2d2d2d;
+    -fx-text-fill: #e0e0e0;
+}
+
+.toggle-button:selected {
+    -fx-background-color: #bb86fc;
+    -fx-text-fill: white;
+}
+
+/* Widget Container */
+.widget-container {
+    -fx-background-color: #121212;
+}
+
+.widget-list, .widget-details {
+    -fx-background-color: #1e1e1e;
+    -fx-border-color: #333;
+}
+
+/* Settings */
+.settings-container {
+    -fx-background-color: #121212;
+}
+
+.settings-section {
+    -fx-background-color: #1e1e1e;
+    -fx-padding: 20;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+}
+
+.section-header {
+    -fx-text-fill: #bb86fc;
+}
+
+.section-header.danger {
+    -fx-text-fill: #cf6679;
+}
+
+.profile-image {
+    -fx-effect: dropshadow(gaussian, rgba(187, 134, 252, 0.5), 10, 0, 0, 0);
+    -fx-border-radius: 50%;
+    -fx-background-radius: 50%;
+}
+
+.verified-badge {
+    -fx-text-fill: #03dac6;
+    -fx-font-weight: bold;
+}
+
+.hint-text {
+    -fx-text-fill: #888;
+}
+
+/* Social */
+.social-container {
+    -fx-background-color: #121212;
+}
+
+.social-header {
+    -fx-background-color: #1e1e1e;
+    -fx-border-color: #333;
+    -fx-border-width: 0 0 1 0;
+}
+
+.social-title {
+    -fx-text-fill: #e0e0e0;
+}
+
+.stories-scroll {
+    -fx-background-color: #1e1e1e;
+}
+
+.feed-container {
+    -fx-background-color: #121212;
+}
+
+/* Footer */
+.footer {
+    -fx-background-color: #1e1e1e;
+    -fx-border-color: #333;
+    -fx-border-width: 1 0 0 0;
+}
+
+.footer-text {
+    -fx-text-fill: #888;
+}
+
+/* Scroll Pane */
+.scroll-pane {
+    -fx-background-color: #121212;
+    -fx-border-color: #333;
+}
+
+.scroll-pane .viewport {
+    -fx-background-color: #121212;
+}
+
+.scroll-bar {
+    -fx-background-color: #1e1e1e;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #444;
+    -fx-background-radius: 5;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: #555;
+}
+
+/* Separator */
+.separator .line {
+    -fx-border-color: #333;
+}
+
+/* Labels */
+.label {
+    -fx-text-fill: #e0e0e0;
+}

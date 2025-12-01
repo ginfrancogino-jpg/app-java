@@ -1,0 +1,299 @@
+/* JavaFX Modern Styles for Tintme - Instagram/WhatsApp Inspired */
+
+/* Root */
+.root {
+    -fx-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -fx-font-size: 14px;
+    -fx-background-color: #FAFAFA;
+}
+
+/* Login Container - Instagram Gradient */
+.login-container {
+    -fx-background-color: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+}
+
+.app-title {
+    -fx-text-fill: white;
+    -fx-font-size: 48px;
+    -fx-font-weight: 300;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.4), 15, 0, 0, 3);
+}
+
+.app-subtitle {
+    -fx-text-fill: rgba(255, 255, 255, 0.95);
+    -fx-font-size: 16px;
+    -fx-font-weight: 300;
+}
+
+.form-container {
+    -fx-background-color: white;
+    -fx-background-radius: 8px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 20, 0, 0, 8);
+    -fx-border-color: #DBDBDB;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+}
+
+.info-text {
+    -fx-text-fill: rgba(255, 255, 255, 0.9);
+    -fx-font-size: 13px;
+}
+
+/* Modern Buttons - Instagram Style */
+.primary-button {
+    -fx-background-color: linear-gradient(45deg, #E1306C, #C13584, #833AB4, #5851DB, #405DE6);
+    -fx-text-fill: white;
+    -fx-font-weight: 600;
+    -fx-background-radius: 8px;
+    -fx-cursor: hand;
+    -fx-padding: 12px 24px;
+    -fx-font-size: 14px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 8, 0, 0, 2);
+}
+
+.primary-button:hover {
+    -fx-background-color: linear-gradient(45deg, #C13584, #E1306C, #833AB4, #5851DB, #405DE6);
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
+}
+
+.secondary-button {
+    -fx-background-color: white;
+    -fx-text-fill: #262626;
+    -fx-font-weight: 600;
+    -fx-background-radius: 8px;
+    -fx-cursor: hand;
+    -fx-padding: 12px 24px;
+    -fx-border-color: #DBDBDB;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-font-size: 14px;
+}
+
+.secondary-button:hover {
+    -fx-background-color: #FAFAFA;
+}
+
+/* WhatsApp Style Send Button */
+.send-button {
+    -fx-background-color: #25D366;
+    -fx-text-fill: white;
+    -fx-font-weight: 600;
+    -fx-background-radius: 50%;
+    -fx-cursor: hand;
+    -fx-pref-width: 45px;
+    -fx-pref-height: 45px;
+    -fx-min-width: 45px;
+    -fx-min-height: 45px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 0, 2);
+}
+
+.send-button:hover {
+    -fx-background-color: #20BA5A;
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+}
+
+/* Modern Text Inputs */
+.text-input {
+    -fx-background-color: #FAFAFA;
+    -fx-background-radius: 8px;
+    -fx-border-color: #DBDBDB;
+    -fx-border-radius: 8px;
+    -fx-border-width: 1px;
+    -fx-padding: 10px 12px;
+    -fx-font-size: 14px;
+    -fx-text-fill: #262626;
+}
+
+.text-input:focused {
+    -fx-border-color: #833AB4;
+    -fx-border-width: 2px;
+    -fx-background-color: white;
+}
+
+/* WhatsApp Style Message Input */
+.message-input {
+    -fx-background-color: white;
+    -fx-background-radius: 25px;
+    -fx-border-color: #DBDBDB;
+    -fx-border-radius: 25px;
+    -fx-border-width: 1px;
+    -fx-padding: 12px 18px;
+    -fx-font-size: 15px;
+    -fx-text-fill: #262626;
+}
+
+.message-input:focused {
+    -fx-border-color: #25D366;
+    -fx-border-width: 2px;
+    -fx-background-color: white;
+}
+
+/* Main Container - Instagram/WhatsApp Modern */
+.main-container {
+    -fx-background-color: #FAFAFA;
+}
+
+/* Modern Header - Instagram Style */
+.header {
+    -fx-background-color: white;
+    -fx-border-color: #DBDBDB;
+    -fx-border-width: 0 0 1px 0;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 5, 0, 0, 1);
+}
+
+.header-title {
+    -fx-text-fill: #262626;
+    -fx-font-size: 20px;
+    -fx-font-weight: 600;
+}
+
+.footer {
+    -fx-background-color: white;
+    -fx-border-color: #DBDBDB;
+    -fx-border-width: 1px 0 0 0;
+}
+
+.footer-text {
+    -fx-text-fill: #8E8E8E;
+    -fx-font-size: 12px;
+}
+
+/* Modern Tabs - Instagram Style */
+.main-tabs {
+    -fx-background-color: white;
+    -fx-border-color: #DBDBDB;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.main-tabs .tab {
+    -fx-background-color: transparent;
+    -fx-font-weight: 600;
+    -fx-font-size: 14px;
+    -fx-text-fill: #8E8E8E;
+    -fx-padding: 12px 24px;
+}
+
+.main-tabs .tab:selected {
+    -fx-background-color: transparent;
+    -fx-text-fill: #262626;
+    -fx-border-color: #262626;
+    -fx-border-width: 0 0 2px 0;
+}
+
+.main-tabs .tab:hover {
+    -fx-background-color: rgba(0,0,0,0.03);
+}
+
+/* Modern Chat Container - WhatsApp Style */
+.chat-container {
+    -fx-background-color: #ECE5DD;
+    -fx-background-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48cGF0dGVybiBpZD0icGF0dGVybiIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgd2lkdGg9IjIwMCIgaGVpZ2h0PSIyMDAiPjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiBmaWxsPSIjRUNFNUREIi8+PC9wYXR0ZXJuPjwvZGVmcz48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI3BhdHRlcm4pIi8+PC9zdmc+');
+}
+
+.section-title {
+    -fx-text-fill: #262626;
+    -fx-font-size: 16px;
+    -fx-font-weight: 600;
+    -fx-padding: 8px 0;
+}
+
+/* Modern Message List - WhatsApp Bubbles */
+.message-list {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.message-list .list-cell {
+    -fx-background-color: transparent;
+    -fx-padding: 4px 12px;
+}
+
+.message-list .list-cell:hover {
+    -fx-background-color: rgba(0,0,0,0.03);
+}
+
+/* Message Bubbles */
+.message-bubble {
+    -fx-background-color: white;
+    -fx-background-radius: 8px;
+    -fx-padding: 8px 12px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 3, 0, 0, 1);
+}
+
+.my-message-bubble {
+    -fx-background-color: #DCF8C6;
+    -fx-background-radius: 8px;
+    -fx-padding: 8px 12px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 3, 0, 0, 1);
+}
+
+/* Modern Widget Container */
+.widget-container {
+    -fx-background-color: white;
+}
+
+.widget-list {
+    -fx-background-color: white;
+    -fx-border-color: #DBDBDB;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-border-width: 1px;
+}
+
+.widget-list .list-cell {
+    -fx-padding: 16px;
+    -fx-border-color: #EFEFEF;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.widget-list .list-cell:selected {
+    -fx-background-color: #F7F7F7;
+    -fx-text-fill: #262626;
+}
+
+.widget-list .list-cell:hover {
+    -fx-background-color: #FAFAFA;
+}
+
+.widget-details {
+    -fx-background-color: white;
+    -fx-border-color: #DBDBDB;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-border-width: 1px;
+}
+    -fx-font-family: "Monospaced";
+}
+
+.widget-content-input {
+    -fx-background-color: white;
+    -fx-border-color: #ddd;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+}
+
+.widget-content-input:focused {
+    -fx-border-color: #2196F3;
+    -fx-border-width: 2px;
+}
+
+/* Scrollbar */
+.scroll-bar {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #ccc;
+    -fx-background-radius: 5px;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: #999;
+}
+
+/* Separator */
+.separator .line {
+    -fx-border-color: #ddd;
+}

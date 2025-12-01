@@ -1,0 +1,199 @@
+#!/bin/bash
+
+# TINTME Desktop Application Launcher
+# © 2025 Gabriele - All Rights Reserved
+
+# Directory dell'app
+APP_BUNDLE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+APP_RESOURCES_DIR="$APP_BUNDLE_DIR/Contents/Resources"
+
+# Directory dove si trova TINTME.app
+APP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../" && pwd)"
+
+# Log file per debug
+exec > >(tee /tmp/tintme-launch.log) 2>&1
+
+echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+echo "  🚀 Avvio TINTME Desktop App..."
+echo "  📂 App Bundle: $APP_BUNDLE_DIR"
+echo "  📂 Working Dir: $APP_DIR"
+echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+
+# Aggiungi Homebrew al PATH (supporta sia Intel che Apple Silicon)
+if [[ $(uname -m) == 'arm64' ]]; then
+    export PATH="/opt/homebrew/bin:$PATH"
+    BREW_PREFIX="/opt/homebrew"
+else
+    export PATH="/usr/local/bin:$PATH"
+    BREW_PREFIX="/usr/local"
+fi
+
+# Aggiungi SDKMAN al PATH se esiste
+if [ -d "$HOME/.sdkman/candidates/maven/current/bin" ]; then
+    export PATH="$HOME/.sdkman/candidates/maven/current/bin:$PATH"
+fi
+
+# Configura Java
+export JAVA_HOME="/Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home"
+export PATH="$JAVA_HOME/bin:$PATH"
+
+# Funzione per trovare app.jar
+find_app_jar() {
+    # Cerca prima dentro l'app bundle (standalone)
+    if [ -f "$APP_RESOURCES_DIR/app.jar" ]; then
+        echo "$APP_RESOURCES_DIR/app.jar"
+        return 0
+    fi
+    
+    # Poi nella directory corrente
+    if [ -f "$APP_DIR/app.jar" ]; then
+        echo "$APP_DIR/app.jar"
+        return 0
+    fi
+    
+    return 1
+}
+
+# Funzione per trovare pom.xml
+find_pom_xml() {
+    # Cerca prima dentro l'app bundle
+    if [ -f "$APP_RESOURCES_DIR/pom.xml" ]; then
+        echo "$APP_RESOURCES_DIR"
+        return 0
+    fi
+    
+    # Poi nella directory corrente
+    if [ -f "$APP_DIR/pom.xml" ]; then
+        echo "$APP_DIR"
+        return 0
+    fi
+    
+    return 1
+}
+
+# Funzione per installare Homebrew
+install_homebrew() {
+    echo "📦 Homebrew non trovato. Installazione automatica..."
+    osascript -e 'display notification "Installazione Homebrew in corso..." with title "TINTME Setup"'
+    
+    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)" < /dev/null
+    
+    if [[ $(uname -m) == 'arm64' ]]; then
+        eval "$(/opt/homebrew/bin/brew shellenv)"
+        export PATH="/opt/homebrew/bin:$PATH"
+    else
+        eval "$(/usr/local/bin/brew shellenv)"
+        export PATH="/usr/local/bin:$PATH"
+    fi
+    
+    echo "✅ Homebrew installato"
+}
+
+# Funzione per installare Java 21
+install_java() {
+    echo "☕ Java 21 non trovato. Installazione automatica..."
+    osascript -e 'display notification "Installazione Java 21 in corso..." with title "TINTME Setup"'
+    
+    brew install --cask temurin@21
+    
+    export JAVA_HOME="/Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home"
+    export PATH="$JAVA_HOME/bin:$PATH"
+    
+    echo "✅ Java 21 installato"
+}
+
+# Funzione per installare Maven
+install_maven() {
+    echo "📦 Maven non trovato. Installazione automatica..."
+    osascript -e 'display notification "Installazione Maven in corso..." with title "TINTME Setup"'
+    
+    brew install maven
+    
+    echo "✅ Maven installato"
+}
+
+# Funzione per compilare il progetto
+compile_project() {
+    local project_dir=$1
+    echo "🔨 Compilazione del progetto in $project_dir..."
+    osascript -e 'display notification "Compilazione di TINTME in corso..." with title "TINTME Setup"'
+    
+    cd "$project_dir"
+    mvn clean package -DskipTests -q
+    
+    if [ $? -eq 0 ] && [ -f "target/tintme-1.0.0.jar" ]; then
+        cp target/tintme-1.0.0.jar "$APP_RESOURCES_DIR/app.jar"
+        echo "✅ Compilazione completata"
+        cd - > /dev/null
+        return 0
+    else
+        echo "❌ Errore durante la compilazione"
+        cd - > /dev/null
+        return 1
+    fi
+}
+
+# Setup automatico se necessario
+NEEDS_SETUP=false
+
+# Verifica Homebrew
+if ! command -v brew &> /dev/null; then
+    install_homebrew
+    NEEDS_SETUP=true
+fi
+
+# Verifica Java
+if ! command -v java &> /dev/null || [[ $(java -version 2>&1 | grep -o 'version "[0-9]*' | grep -o '[0-9]*' | head -1) -lt 21 ]]; then
+    install_java
+    NEEDS_SETUP=true
+fi
+
+# Trova app.jar
+JAR_PATH=$(find_app_jar)
+
+if [ -z "$JAR_PATH" ]; then
+    echo "⚠️  app.jar non trovato, tentativo di compilazione..."
+    
+    # Verifica Maven
+    if ! command -v mvn &> /dev/null; then
+        install_maven
+        NEEDS_SETUP=true
+    fi
+    
+    # Trova pom.xml e compila
+    PROJECT_DIR=$(find_pom_xml)
+    if [ -n "$PROJECT_DIR" ]; then
+        compile_project "$PROJECT_DIR"
+        JAR_PATH=$(find_app_jar)
+    else
+        osascript -e 'display alert "TINTME - Setup richiesto" message "Al primo avvio, TINTME deve installare alcune dipendenze:\n\n✅ Java 21\n✅ Maven\n✅ Compilazione progetto\n\nAssicurati di avere:\n• Connessione internet attiva\n• Almeno 500 MB di spazio libero\n\nProva a riavviare TINTME.app e attendere il completamento del setup automatico.\n\nSe il problema persiste, controlla /tmp/tintme-launch.log" as warning buttons {"OK"} default button "OK"'
+        exit 1
+    fi
+fi
+
+if [ -z "$JAR_PATH" ]; then
+    osascript -e 'display alert "Errore" message "Impossibile trovare o compilare app.jar" as critical'
+    exit 1
+fi
+
+echo "✅ Usando JAR: $JAR_PATH"
+
+# Notifica setup completato
+if [ "$NEEDS_SETUP" = true ]; then
+    osascript -e 'display notification "Setup completato! Avvio TINTME..." with title "TINTME"'
+fi
+
+# Chiudi processi sulla porta 8080
+if lsof -Pi :8080 -sTCP:LISTEN -t >/dev/null 2>&1 ; then
+    echo "⚠️  Porta 8080 già in uso. Chiusura processo..."
+    lsof -ti:8080 | xargs kill -9 2>/dev/null
+    sleep 1
+fi
+
+# Avvia TINTME
+echo "✅ Avvio TINTME Desktop GUI..."
+osascript -e 'display notification "Avvio interfaccia desktop di TINTME..." with title "TINTME"' &
+
+# Avvia l'interfaccia JavaFX Desktop usando Spring Boot Loader
+# -Dloader.main specifica la classe da avviare invece di tintmeApp
+java -Dloader.main=com.tintme.JavaFXApplication -jar "$JAR_PATH"

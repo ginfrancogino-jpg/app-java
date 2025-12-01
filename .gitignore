@@ -26,3 +26,9 @@ server.pid
 
 # Application
 /.springBeans
+app.jar
+*.jar
+
+# Distribution
+/dist/
+TINTME.app/Contents/Resources/app.jar

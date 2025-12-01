@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.image.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.tintme.desktop.SocialController"
+            styleClass="social-container">
+    
+    <top>
+        <VBox spacing="15" styleClass="social-header">
+            <padding>
+                <Insets top="15" right="20" bottom="15" left="20"/>
+            </padding>
+            
+            <HBox spacing="15" alignment="CENTER_LEFT">
+                <Label text="📱 Social" styleClass="social-title">
+                    <font>
+                        <Font name="System Bold" size="22"/>
+                    </font>
+                </Label>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="createPostButton" text="➕ Nuovo Post" styleClass="primary-button"/>
+                <Button fx:id="createStoryButton" text="📸 Nuova Story" styleClass="secondary-button"/>
+            </HBox>
+            
+            <!-- Storie -->
+            <ScrollPane fitToHeight="true" hbarPolicy="NEVER" styleClass="stories-scroll">
+                <HBox fx:id="storiesContainer" spacing="10" styleClass="stories-container">
+                    <padding>
+                        <Insets top="5" right="5" bottom="5" left="5"/>
+                    </padding>
+                </HBox>
+            </ScrollPane>
+        </VBox>
+    </top>
+    
+    <center>
+        <!-- Feed dei Post -->
+        <ScrollPane fitToWidth="true" styleClass="feed-scroll">
+            <VBox fx:id="feedContainer" spacing="15" styleClass="feed-container">
+                <padding>
+                    <Insets top="10" right="20" bottom="10" left="20"/>
+                </padding>
+            </VBox>
+        </ScrollPane>
+    </center>
+    
+</BorderPane>

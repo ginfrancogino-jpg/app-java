@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Credits - Tintme</title>
+</head>
+<body>
+    <header>
+        <h1>Credits</h1>
+    </header>
+    <main>
+        <ul>
+            <li th:each="c : ${credits}" th:text="${c}"></li>
+        </ul>
+        <a href="/">Back to Home</a>
+    </main>
+</body>
+</html>

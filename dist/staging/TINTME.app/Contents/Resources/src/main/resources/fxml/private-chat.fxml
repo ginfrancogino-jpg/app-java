@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<SplitPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.tintme.desktop.PrivateChatController"
+           dividerPositions="0.3" styleClass="private-chat-container">
+    
+    <!-- Left Side: Contacts and Create Chat -->
+    <VBox spacing="15">
+        <padding>
+            <Insets top="10" right="10" bottom="10" left="10"/>
+        </padding>
+        
+        <!-- Generate Chat Link Section -->
+        <VBox spacing="10" styleClass="link-section">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            
+            <Label text="📨 Crea Nuova Chat" styleClass="section-title">
+                <font>
+                    <Font name="System Bold" size="14"/>
+                </font>
+            </Label>
+            
+            <Button fx:id="generateLinkButton" text="Genera Link Invito" 
+                    styleClass="primary-button" maxWidth="Infinity"/>
+            
+            <TextField fx:id="chatLinkField" editable="false" 
+                       promptText="Il link apparirà qui..."
+                       styleClass="text-input"/>
+            
+            <Button fx:id="copyLinkButton" text="📋 Copia Link" 
+                    styleClass="secondary-button" maxWidth="Infinity"/>
+        </VBox>
+        
+        <Separator/>
+        
+        <!-- Join Chat Section -->
+        <VBox spacing="10" styleClass="join-section">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            
+            <Label text="🔗 Unisciti a una Chat" styleClass="section-title">
+                <font>
+                    <Font name="System Bold" size="14"/>
+                </font>
+            </Label>
+            
+            <TextField fx:id="joinChatField" 
+                       promptText="Incolla qui il link di invito..."
+                       styleClass="text-input"/>
+            
+            <Button fx:id="joinChatButton" text="Unisciti" 
+                    styleClass="primary-button" maxWidth="Infinity"/>
+        </VBox>
+        
+        <Separator/>
+        
+        <!-- Contacts List -->
+        <VBox spacing="10" VBox.vgrow="ALWAYS">
+            <Label text="💬 Le Tue Chat" styleClass="section-title">
+                <font>
+                    <Font name="System Bold" size="14"/>
+                </font>
+            </Label>
+            
+            <ListView fx:id="contactsListView" VBox.vgrow="ALWAYS" 
+                      styleClass="contacts-list"/>
+        </VBox>
+    </VBox>
+    
+    <!-- Right Side: Chat Messages -->
+    <VBox spacing="10">
+        <padding>
+            <Insets top="10" right="10" bottom="10" left="10"/>
+        </padding>
+        
+        <!-- Chat Header -->
+        <HBox alignment="CENTER_LEFT" spacing="10" styleClass="chat-header">
+            <padding>
+                <Insets top="5" right="10" bottom="5" left="10"/>
+            </padding>
+            <Label fx:id="chatWithLabel" text="Seleziona una chat" styleClass="chat-with-label" HBox.hgrow="ALWAYS">
+                <font>
+                    <Font name="System Bold" size="16"/>
+                </font>
+            </Label>
+            
+            <!-- Menu per segnalare la chat -->
+            <MenuButton fx:id="reportMenuButton" text="⋮" styleClass="menu-button">
+                <items>
+                    <MenuItem fx:id="reportHarassmentItem" text="🚫 Segnala per molestie"/>
+                    <MenuItem fx:id="reportHateSpeechItem" text="⚠️ Segnala per discorsi d'odio"/>
+                    <MenuItem fx:id="reportSpamItem" text="📧 Segnala per spam"/>
+                    <MenuItem fx:id="reportInappropriateItem" text="🔞 Segnala per contenuto inappropriato"/>
+                    <MenuItem fx:id="reportThreatsItem" text="💀 Segnala per minacce"/>
+                    <MenuItem fx:id="reportOtherItem" text="📝 Segnala altro..."/>
+                </items>
+            </MenuButton>
+        </HBox>
+        
+        <Separator/>
+        
+        <!-- Messages List -->
+        <ListView fx:id="chatListView" VBox.vgrow="ALWAYS" styleClass="message-list"/>
+        
+        <!-- Message Input -->
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="5"/>
+            </padding>
+            <TextField fx:id="messageField" promptText="Scrivi un messaggio privato..." 
+                       HBox.hgrow="ALWAYS" styleClass="message-input"/>
+            <Button fx:id="sendButton" text="Invia" styleClass="send-button" prefWidth="100"/>
+        </HBox>
+    </VBox>
+    
+</SplitPane>

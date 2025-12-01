@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.tintme.desktop.LoginController"
+      alignment="CENTER" spacing="20" styleClass="login-container">
+    
+    <padding>
+        <Insets top="50" right="50" bottom="50" left="50"/>
+    </padding>
+    
+    <VBox alignment="CENTER" spacing="30" maxWidth="400">
+        
+        <!-- Logo/Title -->
+        <Label text="TINTME" styleClass="app-title">
+            <font>
+                <Font name="System Bold" size="36"/>
+            </font>
+        </Label>
+        
+        <Label text="Desktop App" styleClass="app-subtitle">
+            <font>
+                <Font size="16"/>
+            </font>
+        </Label>
+        
+        <!-- Login Form -->
+        <VBox spacing="15" styleClass="form-container">
+            <padding>
+                <Insets top="30" right="30" bottom="30" left="30"/>
+            </padding>
+            
+            <Label text="Username:">
+                <font>
+                    <Font name="System Bold" size="14"/>
+                </font>
+            </Label>
+            <TextField fx:id="usernameField" promptText="Inserisci username" styleClass="text-input"/>
+            
+            <Label text="Password:">
+                <font>
+                    <Font name="System Bold" size="14"/>
+                </font>
+            </Label>
+            <PasswordField fx:id="passwordField" promptText="Inserisci password" styleClass="text-input"/>
+            
+            <CheckBox fx:id="rememberMeCheckBox" text="Ricordami" selected="true" styleClass="remember-checkbox">
+                <font>
+                    <Font size="13"/>
+                </font>
+            </CheckBox>
+            
+            <HBox spacing="10" alignment="CENTER">
+                <padding>
+                    <Insets top="20"/>
+                </padding>
+                <Button fx:id="loginButton" text="Login" styleClass="primary-button" prefWidth="120"/>
+                <Button fx:id="registerButton" text="Registrati" styleClass="secondary-button" prefWidth="120"/>
+            </HBox>
+        </VBox>
+        
+        <Label text="Accedi o crea un nuovo account per iniziare" styleClass="info-text">
+            <font>
+                <Font size="12"/>
+            </font>
+        </Label>
+        
+    </VBox>
+    
+</VBox>

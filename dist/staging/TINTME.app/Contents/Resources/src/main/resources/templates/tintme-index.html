@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>tintme</title>
+    <link rel="stylesheet" href="/css/tintme-styles.css">
+</head>
+<body>
+    <header>
+        <h1>Welcome to tintme</h1>
+        <nav>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/chat">Chat</a></li>
+                <li><a href="/invite">Private Chat (Invite)</a></li>
+                <li><a href="/credits">Credits</a></li>
+                <li><a href="/logout" style="color: #d32f2f;">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section>
+            <h2>Your Widgets</h2>
+            <div class="widget-grid">
+                <div th:each="w : ${widgets}" class="widget-card-wrapper">
+                    <a th:href="@{/widgets/{id}(id=${w.id})}" class="widget-card-link">
+                        <div class="widget-card">
+                            <h3 th:text="${w.name}">Widget Name</h3>
+                            <p th:text="${w.description}">Widget Description</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+        <section>
+            <h2>Public Chat</h2>
+            <div id="chat-container">
+                <div id="messages">
+                    <!-- Chat messages will be displayed here -->
+                </div>
+                <input type="text" id="message-input" placeholder="Type your message here...">
+                <button id="send-button">Send</button>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2023 tintme. All rights reserved.</p>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+    <script src="/js/tintme-script.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  TINTME™ - Benvenuto!
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Copyright © 2025 Gabriele. All Rights Reserved.
+
+🎉 INSTALLAZIONE COMPLETATA!
+
+Hai già tutto il necessario. Basta un doppio click su TINTME.app!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  🚀 COME USARE TINTME
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Doppio click su TINTME.app
+2. Al primo avvio, l'app installerà automaticamente:
+   - Java 21 (se necessario)
+   - Maven (se necessario)
+   - Compilerà il progetto (se necessario)
+3. Vedrai delle notifiche durante il setup
+4. L'interfaccia desktop si aprirà automaticamente!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  📱 SUGGERIMENTO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Trascina TINTME.app nella cartella Applicazioni
+per un accesso ancora più facile!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  📖 DOCUMENTAZIONE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Tutti i documenti sono in questa cartella:
+- README.md: Documentazione completa
+- INSTALL.md: Istruzioni dettagliate
+- LICENSE.md: Termini di licenza
+- COPYRIGHT.md: Informazioni sul copyright
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  📞 SUPPORTO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Email: gabriele@tintme.com
+Web: https://www.tintme.com
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

@@ -6,6 +6,21 @@
     ██║   ██║██║ ╚████║   ██║   ██║ ╚═╝ ██║███████╗
     ╚═╝   ╚═╝╚═╝  ╚═══╝   ╚═╝   ╚═╝     ╚═╝╚══════╝
 
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
 App Name: ${application.title}
 Version: ${application.version}
+Domain: https://www.tintme.com
+Contact: gabriele@tintme.com
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+© 2025 Gabriele. All Rights Reserved.
+TINTME™ is a registered trademark.
+
+⚠ PROPRIETARY SOFTWARE - UNAUTHORIZED USE PROHIBITED ⚠
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
 Powered by Spring Boot ${spring-boot.version}
+

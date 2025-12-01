@@ -1,0 +1,20 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Crea invito privato</title>
+    <link rel="stylesheet" th:href="@{/css/tintme-styles.css}">
+</head>
+<body>
+<h1>Crea link per chat privata</h1>
+<form method="post" action="/invite">
+    <button type="submit">Genera link privato</button>
+</form>
+
+<div th:if="${inviteLink}">
+    <p>Link generato: <a th:href="${inviteLink}" th:text="${inviteLink}"></a></p>
+    <p>Condividi questo link con la persona che vuoi aggiungere come contatto.</p>
+</div>
+
+</body>
+</html>

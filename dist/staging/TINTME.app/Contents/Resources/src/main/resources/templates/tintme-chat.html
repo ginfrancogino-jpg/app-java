@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Chat - tintme</title>
+    <link rel="stylesheet" href="/css/tintme-styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+    <script src="/js/tintme-chat.js"></script>
+</head>
+<body>
+    <div class="chat-container">
+        <h1>Public Chat</h1>
+        <div id="messages" class="messages"></div>
+        <input type="text" id="messageInput" placeholder="Type your message here..." />
+        <button id="sendMessage">Send</button>
+    </div>
+    <div class="credits">
+        <h2>Credits</h2>
+        <p>Gabriele Caselli</p>
+        <p>Andrea Fecondi</p>
+    </div>
+</body>
+</html>

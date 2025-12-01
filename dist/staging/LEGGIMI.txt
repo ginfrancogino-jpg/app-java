@@ -1,0 +1,84 @@
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  TINTME™ - Installazione
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Copyright © 2025 Gabriele. All Rights Reserved.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  🚀 INSTALLAZIONE ULTRA-RAPIDA (1 CLICK!)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+SEMPLICISSIMO - Come installare un'app dall'App Store:
+──────────────────────────────────────────────────────
+
+1. Estrai questo file ZIP
+2. Doppio click su TINTME.app
+3. FATTO! 🎉
+
+L'app installerà AUTOMATICAMENTE tutto ciò che serve:
+✅ Java 21 (se mancante)
+✅ Maven (se mancante)
+✅ Compilerà il progetto
+✅ Si avvierà automaticamente
+
+Vedrai delle notifiche durante il setup automatico.
+La prima volta potrebbe richiedere qualche minuto.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  📱 AGGIUNGERE AL DOCK (Opzionale)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Trascina TINTME.app nella cartella Applicazioni
+2. Trascina dalla cartella Applicazioni al Dock
+3. Avvia con un click dal Dock!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  💡 METODI ALTERNATIVI
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Se preferisci usare il terminale:
+
+macOS/Linux:
+  ./setup.sh
+  ./run-app.sh
+
+Linux (Ubuntu/Debian/Fedora/Arch):
+  ./setup-linux.sh
+  ./run-app.sh
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  🔍 VERIFICA FUNZIONAMENTO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Dopo l'avvio, l'app sarà disponibile su:
+👉 http://localhost:8080
+
+Vedrai una notifica quando l'app è pronta!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  📖 DOCUMENTAZIONE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+- README.md: Documentazione completa delle funzionalità
+- INSTALL.md: Istruzioni dettagliate di installazione
+- LICENSE.md: Termini di licenza
+- COPYRIGHT.md: Informazioni sul copyright
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  🆘 RISOLUZIONE PROBLEMI
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Se l'app non si avvia:
+- Controlla il file /tmp/tintme-launch.log per i dettagli
+- Assicurati di avere una connessione internet attiva
+- Su macOS: Preferenze > Privacy > Autorizza l'app
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  📞 SUPPORTO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Email: gabriele@tintme.com
+Web: https://www.tintme.com
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
