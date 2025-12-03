@@ -48,8 +48,21 @@ public class tintmeUserApp {
     @Column
     private Boolean phoneVerified = false;
     
+    // Sistema di livelli ed esperienza
+    @Column
+    private Integer experiencePoints = 0; // XP totali
+    
+    @Column
+    private Integer level = 1; // Livello attuale
+    
+    @Column
+    private Integer currentLevelXp = 0; // XP nel livello corrente
+    
     public tintmeUserApp() {
         this.createdAt = LocalDateTime.now();
+        this.experiencePoints = 0;
+        this.level = 1;
+        this.currentLevelXp = 0;
     }
     
     public tintmeUserApp(String username, String password) {
@@ -162,5 +175,29 @@ public class tintmeUserApp {
     
     public void setPhoneVerified(Boolean phoneVerified) {
         this.phoneVerified = phoneVerified;
+    }
+    
+    public Integer getExperiencePoints() {
+        return experiencePoints;
+    }
+    
+    public void setExperiencePoints(Integer experiencePoints) {
+        this.experiencePoints = experiencePoints;
+    }
+    
+    public Integer getLevel() {
+        return level;
+    }
+    
+    public void setLevel(Integer level) {
+        this.level = level;
+    }
+    
+    public Integer getCurrentLevelXp() {
+        return currentLevelXp;
+    }
+    
+    public void setCurrentLevelXp(Integer currentLevelXp) {
+        this.currentLevelXp = currentLevelXp;
     }
 }

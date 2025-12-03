@@ -4,16 +4,204 @@
     <meta charset="UTF-8">
     <title>Widgets - tintme</title>
     <link rel="stylesheet" href="/css/tintme-styles.css">
+    <style>
+        /* Stili Quiz */
+        .quiz-container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .quiz-section {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+        
+        .quiz-section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .quiz-question {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .quiz-question h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        
+        .quiz-options {
+            display: grid;
+            gap: 10px;
+        }
+        
+        .quiz-option {
+            background: white;
+            border: 2px solid #e0e0e0;
+            padding: 12px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .quiz-option:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+            transform: translateX(5px);
+        }
+        
+        .quiz-option.selected {
+            border-color: #667eea;
+            background: #e7f0ff;
+        }
+        
+        .quiz-option.correct {
+            border-color: #28a745;
+            background: #d4edda;
+        }
+        
+        .quiz-option.incorrect {
+            border-color: #dc3545;
+            background: #f8d7da;
+        }
+        
+        .quiz-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: transform 0.2s;
+            margin: 10px 5px;
+        }
+        
+        .quiz-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .quiz-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .quiz-result {
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-weight: bold;
+            text-align: center;
+            display: none;
+        }
+        
+        .quiz-result.success {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #28a745;
+        }
+        
+        .quiz-result.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #dc3545;
+        }
+        
+        .quiz-stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .quiz-stat {
+            text-align: center;
+        }
+        
+        .quiz-stat .number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .quiz-stat .label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+        }
+        
+        .xp-animation {
+            animation: xpPulse 0.5s ease-in-out;
+        }
+        
+        @keyframes xpPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); color: #ffd700; }
+        }
+        
+        .category-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        
+        .category-badge.scolastica {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+        
+        .category-badge.sociale {
+            background: #f3e5f5;
+            color: #7b1fa2;
+        }
+        
+        .difficulty {
+            font-size: 12px;
+            padding: 3px 8px;
+            border-radius: 10px;
+            margin-left: 10px;
+        }
+        
+        .difficulty.FACILE { background: #d4edda; color: #155724; }
+        .difficulty.MEDIA { background: #fff3cd; color: #856404; }
+        .difficulty.DIFFICILE { background: #f8d7da; color: #721c24; }
+    </style>
  </head>
 <body>
     <header>
-        <h1>Widgets</h1>
+        <h1>🎮 Widgets & Quiz TINTME</h1>
         <nav>
             <a href="/">Home</a>
             <a href="/credits">Credits</a>
+            <a href="/xp/leaderboard">🏆 Classifica XP</a>
         </nav>
     </header>
+    
     <main>
+        <!-- Sezione Widget Originali -->
         <section>
             <h2>Create Widget</h2>
             <form action="/widgets" method="post">
@@ -24,6 +212,7 @@
                 <button type="submit">Create</button>
             </form>
         </section>
+        
         <section>
             <h2>All Widgets</h2>
             <ul>
@@ -32,6 +221,389 @@
                 </li>
             </ul>
         </section>
+
+        <!-- NUOVA SEZIONE: Quiz Scolastico -->
+        <div class="quiz-container">
+            <div class="quiz-section" id="quiz-scolastico">
+                <h2>📚 Quiz Scolastico <span class="category-badge scolastica">Domande Accademiche</span></h2>
+                <p>Rispondi correttamente alle domande su varie materie e guadagna XP!</p>
+                
+                <div class="quiz-stats">
+                    <div class="quiz-stat">
+                        <div class="number" id="scol-correct">0</div>
+                        <div class="label">Corrette</div>
+                    </div>
+                    <div class="quiz-stat">
+                        <div class="number" id="scol-xp">0</div>
+                        <div class="label">XP Guadagnati</div>
+                    </div>
+                    <div class="quiz-stat">
+                        <div class="number" id="scol-total">0</div>
+                        <div class="label">Totali</div>
+                    </div>
+                </div>
+                
+                <div id="scol-question-container">
+                    <p style="text-align: center; color: #999;">Caricamento domanda...</p>
+                </div>
+                
+                <div style="text-align: center;">
+                    <button class="quiz-btn" onclick="loadScolasticQuestion()">🔄 Nuova Domanda</button>
+                    <button class="quiz-btn" id="scol-submit-btn" onclick="submitScolasticAnswer()" disabled>✅ Conferma Risposta</button>
+                </div>
+                
+                <div class="quiz-result" id="scol-result"></div>
+            </div>
+
+            <!-- NUOVA SEZIONE: Quiz Sociale -->
+            <div class="quiz-section" id="quiz-sociale">
+                <h2>🤝 Quiz Sociale <span class="category-badge sociale">Educazione Civica</span></h2>
+                <p>Domande su rispetto reciproco, convivenza e vivere in società!</p>
+                
+                <div class="quiz-stats">
+                    <div class="quiz-stat">
+                        <div class="number" id="soc-correct">0</div>
+                        <div class="label">Corrette</div>
+                    </div>
+                    <div class="quiz-stat">
+                        <div class="number" id="soc-xp">0</div>
+                        <div class="label">XP Guadagnati</div>
+                    </div>
+                    <div class="quiz-stat">
+                        <div class="number" id="soc-total">0</div>
+                        <div class="label">Totali</div>
+                    </div>
+                </div>
+                
+                <div id="soc-question-container">
+                    <p style="text-align: center; color: #999;">Caricamento domanda...</p>
+                </div>
+                
+                <div style="text-align: center;">
+                    <button class="quiz-btn" onclick="loadSocialeQuestion()">🔄 Nuova Domanda</button>
+                    <button class="quiz-btn" id="soc-submit-btn" onclick="submitSocialeAnswer()" disabled>✅ Conferma Risposta</button>
+                </div>
+                
+                <div class="quiz-result" id="soc-result"></div>
+            </div>
+
+            <!-- NUOVA SEZIONE: Classifica Quiz -->
+            <div class="quiz-section" id="quiz-classifica" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                <h2 style="color: white;">🏆 Classifica Quiz <span style="background: rgba(255,255,255,0.2); padding: 5px 12px; border-radius: 15px; font-size: 14px;">Top 10</span></h2>
+                <p style="color: white; opacity: 0.9;">I migliori giocatori per risposte corrette!</p>
+                
+                <div id="leaderboard-container" style="background: white; border-radius: 10px; padding: 20px; margin-top: 15px;">
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="background: #f8f9fa; border-bottom: 2px solid #dee2e6;">
+                                <th style="padding: 12px; text-align: left;">#</th>
+                                <th style="padding: 12px; text-align: left;">🎮 Giocatore</th>
+                                <th style="padding: 12px; text-align: center;">🎯 Punti</th>
+                                <th style="padding: 12px; text-align: center;">📊 Tentativi</th>
+                                <th style="padding: 12px; text-align: center;">✅ Successo</th>
+                                <th style="padding: 12px; text-align: center;">⭐ Livello</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboard-body">
+                            <tr>
+                                <td colspan="6" style="text-align: center; padding: 30px; color: #999;">
+                                    Caricamento classifica...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div style="text-align: center; margin-top: 15px;">
+                    <button class="quiz-btn" onclick="loadLeaderboard()" style="background: white; color: #f5576c;">
+                        🔄 Aggiorna Classifica
+                    </button>
+                </div>
+            </div>
+        </div>
     </main>
+
+    <script>
+        // Variabili globali per tracciare le statistiche
+        let scolStats = { correct: 0, total: 0, xp: 0 };
+        let socStats = { correct: 0, total: 0, xp: 0 };
+        let currentScolQuestion = null;
+        let currentSocQuestion = null;
+        let selectedScolAnswer = null;
+        let selectedSocAnswer = null;
+        const username = 'gabriele'; // Sostituisci con l'username dell'utente loggato
+
+        // Carica domanda scolastica
+        async function loadScolasticQuestion() {
+            try {
+                const response = await fetch('/quiz/random?category=SCOLASTICA');
+                const question = await response.json();
+                currentScolQuestion = question;
+                selectedScolAnswer = null;
+                
+                document.getElementById('scol-question-container').innerHTML = `
+                    <div class="quiz-question">
+                        <h3>
+                            ${question.question}
+                            <span class="difficulty ${question.difficulty}">${question.difficulty}</span>
+                        </h3>
+                        <div style="color: #666; font-size: 14px; margin-bottom: 15px;">
+                            📖 <strong>${question.subject}</strong> | 🎁 ${question.xpReward} XP
+                        </div>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="selectScolAnswer(1)">
+                                <span style="font-weight: bold; color: #667eea;">1.</span> ${question.option1}
+                            </div>
+                            <div class="quiz-option" onclick="selectScolAnswer(2)">
+                                <span style="font-weight: bold; color: #667eea;">2.</span> ${question.option2}
+                            </div>
+                            <div class="quiz-option" onclick="selectScolAnswer(3)">
+                                <span style="font-weight: bold; color: #667eea;">3.</span> ${question.option3}
+                            </div>
+                            <div class="quiz-option" onclick="selectScolAnswer(4)">
+                                <span style="font-weight: bold; color: #667eea;">4.</span> ${question.option4}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                document.getElementById('scol-submit-btn').disabled = true;
+                document.getElementById('scol-result').style.display = 'none';
+            } catch (error) {
+                console.error('Errore caricamento domanda:', error);
+            }
+        }
+
+        // Carica domanda sociale
+        async function loadSocialeQuestion() {
+            try {
+                const response = await fetch('/quiz/random?category=SOCIALE');
+                const question = await response.json();
+                currentSocQuestion = question;
+                selectedSocAnswer = null;
+                
+                document.getElementById('soc-question-container').innerHTML = `
+                    <div class="quiz-question">
+                        <h3>
+                            ${question.question}
+                            <span class="difficulty ${question.difficulty}">${question.difficulty}</span>
+                        </h3>
+                        <div style="color: #666; font-size: 14px; margin-bottom: 15px;">
+                            🤝 <strong>${question.subject}</strong> | 🎁 ${question.xpReward} XP
+                        </div>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="selectSocAnswer(1)">
+                                <span style="font-weight: bold; color: #764ba2;">1.</span> ${question.option1}
+                            </div>
+                            <div class="quiz-option" onclick="selectSocAnswer(2)">
+                                <span style="font-weight: bold; color: #764ba2;">2.</span> ${question.option2}
+                            </div>
+                            <div class="quiz-option" onclick="selectSocAnswer(3)">
+                                <span style="font-weight: bold; color: #764ba2;">3.</span> ${question.option3}
+                            </div>
+                            <div class="quiz-option" onclick="selectSocAnswer(4)">
+                                <span style="font-weight: bold; color: #764ba2;">4.</span> ${question.option4}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                document.getElementById('soc-submit-btn').disabled = true;
+                document.getElementById('soc-result').style.display = 'none';
+            } catch (error) {
+                console.error('Errore caricamento domanda:', error);
+            }
+        }
+
+        // Seleziona risposta scolastica
+        function selectScolAnswer(num) {
+            selectedScolAnswer = num;
+            const options = document.querySelectorAll('#scol-question-container .quiz-option');
+            options.forEach((opt, idx) => {
+                opt.classList.toggle('selected', idx + 1 === num);
+            });
+            document.getElementById('scol-submit-btn').disabled = false;
+        }
+
+        // Seleziona risposta sociale
+        function selectSocAnswer(num) {
+            selectedSocAnswer = num;
+            const options = document.querySelectorAll('#soc-question-container .quiz-option');
+            options.forEach((opt, idx) => {
+                opt.classList.toggle('selected', idx + 1 === num);
+            });
+            document.getElementById('soc-submit-btn').disabled = false;
+        }
+
+        // Invia risposta scolastica
+        async function submitScolasticAnswer() {
+            if (!selectedScolAnswer || !currentScolQuestion) return;
+            
+            try {
+                const response = await fetch('/quiz/answer', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        questionId: currentScolQuestion.id,
+                        userAnswer: selectedScolAnswer,
+                        username: username
+                    })
+                });
+                
+                const result = await response.json();
+                scolStats.total++;
+                
+                const resultDiv = document.getElementById('scol-result');
+                const options = document.querySelectorAll('#scol-question-container .quiz-option');
+                
+                if (result.correct) {
+                    scolStats.correct++;
+                    scolStats.xp += result.xpEarned;
+                    resultDiv.className = 'quiz-result success';
+                    resultDiv.innerHTML = `✅ ${result.message}<br><span class="xp-animation">+${result.xpEarned} XP</span> | Livello: ${result.newLevel}<br>🎯 Punti Quiz: ${result.quizPoints} | Posizione: #${result.quizRank}`;
+                    options[selectedScolAnswer - 1].classList.add('correct');
+                } else {
+                    resultDiv.className = 'quiz-result error';
+                    resultDiv.innerHTML = `❌ ${result.message}<br>La risposta corretta era: <strong>${result.correctAnswer}</strong><br>🎯 Punti Quiz: ${result.quizPoints} | Tentativi: ${result.quizAttempts}`;
+                    options[selectedScolAnswer - 1].classList.add('incorrect');
+                    options[result.correctAnswer - 1].classList.add('correct');
+                }
+                
+                resultDiv.style.display = 'block';
+                updateScolStats();
+                document.getElementById('scol-submit-btn').disabled = true;
+                
+                // Aggiorna classifica dopo ogni risposta
+                loadLeaderboard();
+            } catch (error) {
+                console.error('Errore invio risposta:', error);
+            }
+        }
+
+        // Invia risposta sociale
+        async function submitSocialeAnswer() {
+            if (!selectedSocAnswer || !currentSocQuestion) return;
+            
+            try {
+                const response = await fetch('/quiz/answer', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        questionId: currentSocQuestion.id,
+                        userAnswer: selectedSocAnswer,
+                        username: username
+                    })
+                });
+                
+                const result = await response.json();
+                socStats.total++;
+                
+                const resultDiv = document.getElementById('soc-result');
+                const options = document.querySelectorAll('#soc-question-container .quiz-option');
+                
+                if (result.correct) {
+                    socStats.correct++;
+                    socStats.xp += result.xpEarned;
+                    resultDiv.className = 'quiz-result success';
+                    resultDiv.innerHTML = `✅ ${result.message}<br><span class="xp-animation">+${result.xpEarned} XP</span> | Livello: ${result.newLevel}<br>🎯 Punti Quiz: ${result.quizPoints} | Posizione: #${result.quizRank}`;
+                    options[selectedSocAnswer - 1].classList.add('correct');
+                } else {
+                    resultDiv.className = 'quiz-result error';
+                    resultDiv.innerHTML = `❌ ${result.message}<br>La risposta corretta era: <strong>${result.correctAnswer}</strong><br>🎯 Punti Quiz: ${result.quizPoints} | Tentativi: ${result.quizAttempts}`;
+                    options[selectedSocAnswer - 1].classList.add('incorrect');
+                    options[result.correctAnswer - 1].classList.add('correct');
+                }
+                
+                resultDiv.style.display = 'block';
+                updateSocStats();
+                document.getElementById('soc-submit-btn').disabled = true;
+                
+                // Aggiorna classifica dopo ogni risposta
+                loadLeaderboard();
+            } catch (error) {
+                console.error('Errore invio risposta:', error);
+            }
+        }
+
+        // Aggiorna statistiche scolastiche
+        function updateScolStats() {
+            document.getElementById('scol-correct').textContent = scolStats.correct;
+            document.getElementById('scol-xp').textContent = scolStats.xp;
+            document.getElementById('scol-total').textContent = scolStats.total;
+        }
+
+        // Aggiorna statistiche sociali
+        function updateSocStats() {
+            document.getElementById('soc-correct').textContent = socStats.correct;
+            document.getElementById('soc-xp').textContent = socStats.xp;
+            document.getElementById('soc-total').textContent = socStats.total;
+        }
+
+        // Carica classifica quiz
+        async function loadLeaderboard() {
+            try {
+                const response = await fetch('/quiz/leaderboard?limit=10');
+                const leaderboard = await response.json();
+                
+                const tbody = document.getElementById('leaderboard-body');
+                
+                if (leaderboard.length === 0) {
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="6" style="text-align: center; padding: 30px; color: #999;">
+                                Nessun punteggio ancora! Rispondi alle domande per apparire in classifica!
+                            </td>
+                        </tr>
+                    `;
+                    return;
+                }
+                
+                tbody.innerHTML = leaderboard.map((entry, index) => {
+                    const medal = index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : '';
+                    const highlightClass = entry.username === username ? 'background: #fff3cd;' : '';
+                    
+                    return `
+                        <tr style="${highlightClass} border-bottom: 1px solid #dee2e6;">
+                            <td style="padding: 12px; font-weight: bold; color: #667eea;">${medal} ${index + 1}</td>
+                            <td style="padding: 12px; font-weight: ${entry.username === username ? 'bold' : 'normal'};">
+                                ${entry.username} ${entry.username === username ? '(Tu)' : ''}
+                            </td>
+                            <td style="padding: 12px; text-align: center; font-weight: bold; color: #f5576c;">
+                                ${entry.points}
+                            </td>
+                            <td style="padding: 12px; text-align: center; color: #666;">
+                                ${entry.attempts}
+                            </td>
+                            <td style="padding: 12px; text-align: center;">
+                                <span style="background: ${parseFloat(entry.successRate) >= 70 ? '#d4edda' : parseFloat(entry.successRate) >= 50 ? '#fff3cd' : '#f8d7da'}; 
+                                             padding: 4px 8px; border-radius: 10px; font-size: 12px; font-weight: bold;">
+                                    ${entry.successRate}
+                                </span>
+                            </td>
+                            <td style="padding: 12px; text-align: center; font-weight: bold; color: #764ba2;">
+                                Lv ${entry.level}
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            } catch (error) {
+                console.error('Errore caricamento classifica:', error);
+                document.getElementById('leaderboard-body').innerHTML = `
+                    <tr>
+                        <td colspan="6" style="text-align: center; padding: 30px; color: #dc3545;">
+                            ❌ Errore nel caricamento della classifica
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+
+        // Carica domande iniziali al caricamento pagina
+        window.addEventListener('DOMContentLoaded', () => {
+            loadScolasticQuestion();
+            loadSocialeQuestion();
+            loadLeaderboard();
+        });
+    </script>
 </body>
 </html>

@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.tintme.desktop.QuizController"
+      spacing="15" styleClass="quiz-container">
+    
+    <padding>
+        <Insets top="15" right="15" bottom="15" left="15"/>
+    </padding>
+    
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label text="🎓 Quiz TINTME" styleClass="quiz-title">
+            <font>
+                <Font name="System Bold" size="20"/>
+            </font>
+        </Label>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="totalXpLabel" text="XP Totali: 0" styleClass="xp-badge">
+            <font>
+                <Font name="System Bold" size="14"/>
+            </font>
+        </Label>
+    </HBox>
+    
+    <Separator/>
+    
+    <!-- Category Selection -->
+    <HBox spacing="10" alignment="CENTER">
+        <Label text="Categoria:" styleClass="label-bold">
+            <font>
+                <Font name="System Bold" size="14"/>
+            </font>
+        </Label>
+        <ToggleGroup fx:id="categoryToggleGroup"/>
+        <RadioButton fx:id="scolasticaRadio" text="📚 Scolastica" toggleGroup="$categoryToggleGroup" selected="true">
+            <font>
+                <Font size="13"/>
+            </font>
+        </RadioButton>
+        <RadioButton fx:id="socialeRadio" text="🤝 Sociale" toggleGroup="$categoryToggleGroup">
+            <font>
+                <Font size="13"/>
+            </font>
+        </RadioButton>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="loadQuestionButton" text="🔄 Nuova Domanda" styleClass="primary-button"/>
+    </HBox>
+    
+    <Separator/>
+    
+    <!-- Question Display -->
+    <VBox spacing="15" styleClass="question-box" VBox.vgrow="ALWAYS">
+        <padding>
+            <Insets top="15" right="15" bottom="15" left="15"/>
+        </padding>
+        
+        <!-- Question Info -->
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label fx:id="subjectLabel" text="Materia: -" styleClass="subject-badge">
+                <font>
+                    <Font name="System Bold" size="12"/>
+                </font>
+            </Label>
+            <Label fx:id="difficultyLabel" text="Difficoltà: -" styleClass="difficulty-badge">
+                <font>
+                    <Font size="12"/>
+                </font>
+            </Label>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="xpRewardLabel" text="🎁 0 XP" styleClass="xp-reward">
+                <font>
+                    <Font name="System Bold" size="13"/>
+                </font>
+            </Label>
+        </HBox>
+        
+        <!-- Question Text -->
+        <Label fx:id="questionLabel" text="Clicca 'Nuova Domanda' per iniziare..." 
+               wrapText="true" styleClass="question-text" VBox.vgrow="SOMETIMES">
+            <font>
+                <Font name="System Bold" size="16"/>
+            </font>
+        </Label>
+        
+        <Separator/>
+        
+        <!-- Answer Options -->
+        <VBox spacing="10" fx:id="optionsBox">
+            <ToggleGroup fx:id="answerToggleGroup"/>
+            
+            <RadioButton fx:id="option1Radio" toggleGroup="$answerToggleGroup" 
+                         wrapText="true" styleClass="quiz-option">
+                <font>
+                    <Font size="14"/>
+                </font>
+            </RadioButton>
+            
+            <RadioButton fx:id="option2Radio" toggleGroup="$answerToggleGroup" 
+                         wrapText="true" styleClass="quiz-option">
+                <font>
+                    <Font size="14"/>
+                </font>
+            </RadioButton>
+            
+            <RadioButton fx:id="option3Radio" toggleGroup="$answerToggleGroup" 
+                         wrapText="true" styleClass="quiz-option">
+                <font>
+                    <Font size="14"/>
+                </font>
+            </RadioButton>
+            
+            <RadioButton fx:id="option4Radio" toggleGroup="$answerToggleGroup" 
+                         wrapText="true" styleClass="quiz-option">
+                <font>
+                    <Font size="14"/>
+                </font>
+            </RadioButton>
+        </VBox>
+    </VBox>
+    
+    <!-- Submit Button -->
+    <HBox spacing="10" alignment="CENTER">
+        <Button fx:id="submitButton" text="✅ Conferma Risposta" 
+                styleClass="submit-button" prefWidth="200" disable="true">
+            <font>
+                <Font name="System Bold" size="14"/>
+            </font>
+        </Button>
+    </HBox>
+    
+    <!-- Result Display -->
+    <VBox fx:id="resultBox" spacing="10" styleClass="result-box" visible="false">
+        <padding>
+            <Insets top="15" right="15" bottom="15" left="15"/>
+        </padding>
+        
+        <Label fx:id="resultLabel" wrapText="true" styleClass="result-text">
+            <font>
+                <Font name="System Bold" size="15"/>
+            </font>
+        </Label>
+    </VBox>
+    
+    <!-- Statistics -->
+    <Separator/>
+    
+    <HBox spacing="30" alignment="CENTER" styleClass="stats-box">
+        <padding>
+            <Insets top="10" right="10" bottom="10" left="10"/>
+        </padding>
+        
+        <VBox alignment="CENTER" spacing="5">
+            <Label fx:id="correctCountLabel" text="0" styleClass="stat-number">
+                <font>
+                    <Font name="System Bold" size="24"/>
+                </font>
+            </Label>
+            <Label text="Corrette" styleClass="stat-label">
+                <font>
+                    <Font size="11"/>
+                </font>
+            </Label>
+        </VBox>
+        
+        <VBox alignment="CENTER" spacing="5">
+            <Label fx:id="totalCountLabel" text="0" styleClass="stat-number">
+                <font>
+                    <Font name="System Bold" size="24"/>
+                </font>
+            </Label>
+            <Label text="Totali" styleClass="stat-label">
+                <font>
+                    <Font size="11"/>
+                </font>
+            </Label>
+        </VBox>
+        
+        <VBox alignment="CENTER" spacing="5">
+            <Label fx:id="sessionXpLabel" text="0" styleClass="stat-number-xp">
+                <font>
+                    <Font name="System Bold" size="24"/>
+                </font>
+            </Label>
+            <Label text="XP Sessione" styleClass="stat-label">
+                <font>
+                    <Font size="11"/>
+                </font>
+            </Label>
+        </VBox>
+        
+        <VBox alignment="CENTER" spacing="5">
+            <Label fx:id="levelLabel" text="Lv 1" styleClass="stat-level">
+                <font>
+                    <Font name="System Bold" size="24"/>
+                </font>
+            </Label>
+            <Label text="Livello Attuale" styleClass="stat-label">
+                <font>
+                    <Font size="11"/>
+                </font>
+            </Label>
+        </VBox>
+    </HBox>
+    
+</VBox>

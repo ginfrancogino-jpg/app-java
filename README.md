@@ -120,6 +120,33 @@ Lo script installerà automaticamente:
 - **Severity Levels**: LOW, MEDIUM, HIGH, CRITICAL
 - **Pattern Matching**: Advanced regex-based content detection
 
+### 🎮 Experience & Leveling System
+- **Dynamic XP System**: Earn experience points for activities
+  - 💬 Send message: +5 XP
+  - 📝 Publish post: +15 XP
+  - 📸 Share story: +10 XP
+  - ❤️ Receive like: +2 XP
+  - 💭 Receive comment: +3 XP
+  - 🌅 Daily login: +10 XP
+- **Progressive Leveling**: Level up based on accumulated XP
+  - Formula: Level N requires N × 100 XP
+  - Level 1→2: 100 XP, Level 2→3: 200 XP, etc.
+- **7 Level Tiers** with unique colors and titles:
+  - 🔰 Novizio (Levels 1-4) - Gray
+  - 🔵 Principiante (Levels 5-9) - Blue
+  - 🟢 Esperto (Levels 10-19) - Green
+  - 🟠 Veterano (Levels 20-29) - Orange
+  - 🔴 Maestro (Levels 30-49) - Red
+  - 🟣 Leggenda (Levels 50-74) - Purple
+  - 🟡 Divino (Level 75+) - Gold
+- **Profile Image Enhancement**: Automatic XP bar overlay on profile pictures
+  - Circular level border with color-coded ring
+  - Level badge in top-right corner
+  - Progress bar showing current level completion
+  - Real-time XP tracking
+- **Leaderboard**: Global ranking of top players by level and XP
+- **Admin XP Awards**: Moderators can manually grant XP bonuses
+
 ### 📱 Private Chat
 - One-to-one private messaging
 - Shareable invitation links

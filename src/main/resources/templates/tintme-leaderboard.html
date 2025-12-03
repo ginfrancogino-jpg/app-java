@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏆 Classifica XP - TINTME™</title>
+    <link rel="stylesheet" th:href="@{/css/tintme-styles.css}">
+    <style>
+        .leaderboard-container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        
+        .leaderboard-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .leaderboard-header h1 {
+            font-size: 3em;
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        
+        .leaderboard-table {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .leaderboard-row {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid #f0f0f0;
+            transition: all 0.3s ease;
+        }
+        
+        .leaderboard-row:hover {
+            background: #f8f9fa;
+            transform: translateX(5px);
+        }
+        
+        .rank {
+            font-size: 2em;
+            font-weight: bold;
+            width: 80px;
+            text-align: center;
+        }
+        
+        .rank.top1 { color: #FFD700; }
+        .rank.top2 { color: #C0C0C0; }
+        .rank.top3 { color: #CD7F32; }
+        
+        .user-info {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .user-details {
+            flex: 1;
+        }
+        
+        .username {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .level-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            color: white;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        
+        .level-title {
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+        
+        .xp-bar-container {
+            width: 250px;
+            text-align: right;
+        }
+        
+        .xp-stats {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .xp-bar {
+            width: 100%;
+            height: 25px;
+            background: #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .xp-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 15px;
+            transition: width 0.5s ease;
+            position: relative;
+        }
+        
+        .xp-bar-text {
+            position: absolute;
+            width: 100%;
+            text-align: center;
+            line-height: 25px;
+            color: white;
+            font-size: 0.85em;
+            font-weight: bold;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        .trophy-icon {
+            font-size: 2em;
+            margin-right: 10px;
+        }
+        
+        .back-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            margin-top: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        .back-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .xp-legend {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .xp-legend h3 {
+            margin-top: 0;
+            color: #333;
+        }
+        
+        .xp-reward-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .xp-reward-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px;
+            background: white;
+            border-radius: 8px;
+        }
+        
+        .xp-reward-icon {
+            font-size: 1.5em;
+        }
+        
+        .xp-reward-text {
+            flex: 1;
+        }
+        
+        .xp-amount {
+            color: #667eea;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="leaderboard-container">
+        <div class="leaderboard-header">
+            <h1><span class="trophy-icon">🏆</span>Classifica Livelli</h1>
+            <p>I migliori utenti di TINTME per esperienza e livello</p>
+        </div>
+        
+        <!-- Legenda XP -->
+        <div class="xp-legend">
+            <h3>💎 Come Guadagnare XP</h3>
+            <div class="xp-reward-list">
+                <div class="xp-reward-item">
+                    <span class="xp-reward-icon">💬</span>
+                    <div class="xp-reward-text">
+                        <div>Messaggio</div>
+                        <div class="xp-amount">+5 XP</div>
+                    </div>
+                </div>
+                <div class="xp-reward-item">
+                    <span class="xp-reward-icon">📝</span>
+                    <div class="xp-reward-text">
+                        <div>Post</div>
+                        <div class="xp-amount">+15 XP</div>
+                    </div>
+                </div>
+                <div class="xp-reward-item">
+                    <span class="xp-reward-icon">📸</span>
+                    <div class="xp-reward-text">
+                        <div>Storia</div>
+                        <div class="xp-amount">+10 XP</div>
+                    </div>
+                </div>
+                <div class="xp-reward-item">
+                    <span class="xp-reward-icon">❤️</span>
+                    <div class="xp-reward-text">
+                        <div>Like ricevuto</div>
+                        <div class="xp-amount">+2 XP</div>
+                    </div>
+                </div>
+                <div class="xp-reward-item">
+                    <span class="xp-reward-icon">💭</span>
+                    <div class="xp-reward-text">
+                        <div>Commento</div>
+                        <div class="xp-amount">+3 XP</div>
+                    </div>
+                </div>
+                <div class="xp-reward-item">
+                    <span class="xp-reward-icon">🌅</span>
+                    <div class="xp-reward-text">
+                        <div>Login giornaliero</div>
+                        <div class="xp-amount">+10 XP</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Classifica -->
+        <div class="leaderboard-table">
+            <div th:each="user, iterStat : ${users}" class="leaderboard-row">
+                <!-- Posizione -->
+                <div class="rank" 
+                     th:classappend="${iterStat.index == 0} ? 'top1' : (${iterStat.index == 1} ? 'top2' : (${iterStat.index == 2} ? 'top3' : ''))">
+                    <span th:if="${iterStat.index == 0}">🥇</span>
+                    <span th:if="${iterStat.index == 1}">🥈</span>
+                    <span th:if="${iterStat.index == 2}">🥉</span>
+                    <span th:if="${iterStat.index > 2}" th:text="${iterStat.index + 1}"></span>
+                </div>
+                
+                <!-- Info Utente -->
+                <div class="user-info">
+                    <div class="user-avatar" th:text="${#strings.substring(user.username, 0, 1).toUpperCase()}">
+                    </div>
+                    <div class="user-details">
+                        <div>
+                            <span class="username" th:text="${user.username}">Username</span>
+                            <span class="level-badge" 
+                                  th:style="'background: ' + ${experienceService.getLevelColor(user.level)}">
+                                Liv. <span th:text="${user.level}">1</span>
+                            </span>
+                        </div>
+                        <div class="level-title" 
+                             th:style="'color: ' + ${experienceService.getLevelColor(user.level)}"
+                             th:text="${experienceService.getLevelTitle(user.level)}">
+                            Novizio
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Barra XP -->
+                <div class="xp-bar-container">
+                    <div class="xp-stats">
+                        <span th:text="${user.currentLevelXp}">0</span> / 
+                        <span th:text="${experienceService.getXpForLevel(user.level)}">100</span> XP
+                        (<span th:text="${user.experiencePoints}">0</span> totali)
+                    </div>
+                    <div class="xp-bar">
+                        <div class="xp-bar-fill" 
+                             th:style="'width: ' + ${experienceService.getLevelProgress(user)} + '%; background: linear-gradient(90deg, ' + ${experienceService.getLevelColor(user.level)} + ', ' + ${experienceService.getLevelColor(user.level)} + 'aa)'">
+                        </div>
+                        <div class="xp-bar-text" th:text="${#numbers.formatDecimal(experienceService.getLevelProgress(user), 1, 1)} + '%'">
+                            0%
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div style="text-align: center;">
+            <a href="/" class="back-button">← Torna alla Home</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -152,6 +152,11 @@
                 <fx:include fx:id="callsPane" source="calls.fxml"/>
             </Tab>
             
+            <!-- Quiz Tab -->
+            <Tab text="🎓 Quiz">
+                <fx:include source="quiz.fxml"/>
+            </Tab>
+            
             <!-- Settings Tab -->
             <Tab fx:id="settingsTab" text="⚙️ Impostazioni">
                 <fx:include fx:id="settingsPane" source="settings.fxml"/>

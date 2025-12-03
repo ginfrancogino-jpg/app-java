@@ -15,6 +15,9 @@ public class tintmeSocialService {
     @Autowired
     private tintmePostRepository postRepository;
     
+    @Autowired
+    private tintmeExperienceService experienceService;
+    
     /**
      * Crea un nuovo post
      */
@@ -22,7 +25,12 @@ public class tintmeSocialService {
         tintmePost post = new tintmePost(user, content);
         post.setMediaPath(mediaPath);
         post.setMediaType(mediaType);
-        return postRepository.save(post);
+        tintmePost savedPost = postRepository.save(post);
+        
+        // 🎮 Assegna XP per il post pubblicato
+        experienceService.rewardPost(user.getUsername());
+        
+        return savedPost;
     }
     
     /**
@@ -48,6 +56,10 @@ public class tintmeSocialService {
             tintmePost post = postOpt.get();
             post.addLike(username);
             postRepository.save(post);
+            
+            // 🎮 Assegna XP al creatore del post per il like ricevuto
+            experienceService.rewardLikeReceived(post.getUser().getUsername());
+            
             return true;
         }
         return false;
@@ -76,6 +88,10 @@ public class tintmeSocialService {
             tintmePost post = postOpt.get();
             post.addComment(username + ": " + comment);
             postRepository.save(post);
+            
+            // 🎮 Assegna XP al creatore del post per il commento ricevuto
+            experienceService.rewardCommentReceived(post.getUser().getUsername());
+            
             return true;
         }
         return false;

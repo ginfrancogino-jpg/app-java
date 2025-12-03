@@ -13,14 +13,17 @@ public class tintmeChatServiceApp {
     private final SimpMessagingTemplate messagingTemplate;
     private final tintmeMessageRepository messageRepository;
     private final tintmeModerationService moderationService;
+    private final tintmeExperienceService experienceService;
     private final List<String> connectedUsers = new ArrayList<>();
 
     public tintmeChatServiceApp(SimpMessagingTemplate messagingTemplate, 
                                  tintmeMessageRepository messageRepository,
-                                 tintmeModerationService moderationService) {
+                                 tintmeModerationService moderationService,
+                                 tintmeExperienceService experienceService) {
         this.messagingTemplate = messagingTemplate;
         this.messageRepository = messageRepository;
         this.moderationService = moderationService;
+        this.experienceService = experienceService;
     }
 
     public void addUser(String username) {
@@ -52,6 +55,9 @@ public class tintmeChatServiceApp {
         tintmeMessageApp message = new tintmeMessageApp(sender, content);
         messageRepository.save(message);
         messagingTemplate.convertAndSend("/topic/messages", message);
+        
+        // 🎮 Assegna XP per il messaggio inviato
+        experienceService.rewardMessage(sender);
         
         return moderationResult;
     }
