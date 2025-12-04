@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studio Creativo - TintMe</title>
+    <link rel="stylesheet" th:href="@{/css/tintme-styles.css}">
+    <style>
+        .creative-container {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 30px;
+        }
+
+        .create-section {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 40px;
+            border-radius: 25px;
+            margin-bottom: 40px;
+        }
+
+        .content-types {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .type-card {
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            background: rgba(255,255,255,0.2);
+            border: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .type-card:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.05);
+        }
+
+        .type-card.selected {
+            border-color: white;
+            background: rgba(255,255,255,0.4);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid rgba(255,255,255,0.3);
+            background: rgba(255,255,255,0.1);
+            color: white;
+            font-size: 16px;
+            margin: 15px 0;
+        }
+
+        .form-textarea {
+            width: 100%;
+            min-height: 150px;
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid rgba(255,255,255,0.3);
+            background: rgba(255,255,255,0.1);
+            color: white;
+            font-size: 16px;
+            resize: vertical;
+            margin: 15px 0;
+        }
+
+        .tags-input {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 15px 0;
+        }
+
+        .tag-chip {
+            background: rgba(255,255,255,0.3);
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tag-remove {
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .publish-btn {
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .publish-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(56, 239, 125, 0.4);
+        }
+
+        .content-filter {
+            display: flex;
+            gap: 10px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .content-card {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 20px;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .content-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .content-type-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .content-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .content-description {
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+
+        .content-text {
+            font-size: 16px;
+            line-height: 1.8;
+            padding: 15px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            margin: 15px 0;
+            font-style: italic;
+        }
+
+        .content-reactions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .reaction-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .reaction-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.05);
+        }
+
+        .content-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .content-tag {
+            background: rgba(255,255,255,0.2);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="creative-container">
+        <h1 style="text-align: center; font-size: 42px; margin-bottom: 10px;">🎨 Studio Creativo</h1>
+        <p style="text-align: center; opacity: 0.8; font-size: 18px;">
+            Esprimi la tua creatività: musica, poesia, video, arte e molto altro
+        </p>
+
+        <div class="create-section">
+            <h2 style="font-size: 28px; margin-bottom: 20px;">✨ Crea qualcosa di nuovo</h2>
+            
+            <div>
+                <label style="display: block; margin-bottom: 10px; font-weight: bold;">Tipo di contenuto:</label>
+                <div class="content-types" id="contentTypes">
+                    <div class="type-card" data-type="VIDEO">
+                        <div style="font-size: 36px;">🎬</div>
+                        <div style="margin-top: 8px;">Video</div>
+                    </div>
+                    <div class="type-card" data-type="MUSICA">
+                        <div style="font-size: 36px;">🎵</div>
+                        <div style="margin-top: 8px;">Musica</div>
+                    </div>
+                    <div class="type-card" data-type="POESIA">
+                        <div style="font-size: 36px;">📝</div>
+                        <div style="margin-top: 8px;">Poesia</div>
+                    </div>
+                    <div class="type-card" data-type="RAP">
+                        <div style="font-size: 36px;">🎤</div>
+                        <div style="margin-top: 8px;">Rap</div>
+                    </div>
+                    <div class="type-card" data-type="COREOGRAFIA">
+                        <div style="font-size: 36px;">💃</div>
+                        <div style="margin-top: 8px;">Dance</div>
+                    </div>
+                    <div class="type-card" data-type="DISEGNO">
+                        <div style="font-size: 36px;">🎨</div>
+                        <div style="margin-top: 8px;">Arte</div>
+                    </div>
+                    <div class="type-card" data-type="SLANG_WORD">
+                        <div style="font-size: 36px;">💬</div>
+                        <div style="margin-top: 8px;">Slang</div>
+                    </div>
+                    <div class="type-card" data-type="MIXED_MEDIA">
+                        <div style="font-size: 36px;">🌈</div>
+                        <div style="margin-top: 8px;">Mix</div>
+                    </div>
+                </div>
+            </div>
+
+            <input type="text" class="form-input" id="titleInput" placeholder="Titolo del tuo contenuto">
+            <textarea class="form-textarea" id="descriptionInput" placeholder="Descrizione (opzionale)"></textarea>
+            
+            <div id="textContentSection" style="display: none;">
+                <label style="display: block; margin-bottom: 10px; font-weight: bold;">Testo (poesia, rap, slang):</label>
+                <textarea class="form-textarea" id="textContentInput" placeholder="Scrivi qui il tuo testo..."></textarea>
+            </div>
+
+            <div id="fileUrlSection" style="display: none;">
+                <label style="display: block; margin-bottom: 10px; font-weight: bold;">URL del file (video, audio, immagine):</label>
+                <input type="text" class="form-input" id="fileUrlInput" placeholder="https://...">
+            </div>
+
+            <div>
+                <label style="display: block; margin-bottom: 10px; font-weight: bold;">Tag (premi Enter per aggiungere):</label>
+                <input type="text" class="form-input" id="tagInput" placeholder="Es: hiphop, freestyle, arte digitale...">
+                <div class="tags-input" id="tagsContainer"></div>
+            </div>
+
+            <button class="publish-btn" onclick="publishContent()">🚀 Pubblica</button>
+        </div>
+
+        <div class="content-filter" id="contentFilter">
+            <button class="filter-btn active" onclick="filterContent('all')">Tutti</button>
+            <button class="filter-btn" onclick="filterContent('VIDEO')">🎬 Video</button>
+            <button class="filter-btn" onclick="filterContent('MUSICA')">🎵 Musica</button>
+            <button class="filter-btn" onclick="filterContent('POESIA')">📝 Poesia</button>
+            <button class="filter-btn" onclick="filterContent('RAP')">🎤 Rap</button>
+        </div>
+
+        <div class="content-grid" id="contentGrid">
+            <!-- Popolato dinamicamente -->
+        </div>
+    </div>
+
+    <script>
+        let selectedType = null;
+        let tags = [];
+        let allContent = [];
+
+        const typeEmojis = {
+            'VIDEO': '🎬',
+            'MUSICA': '🎵',
+            'POESIA': '📝',
+            'RAP': '🎤',
+            'COREOGRAFIA': '💃',
+            'DISEGNO': '🎨',
+            'SLANG_WORD': '💬',
+            'MIXED_MEDIA': '🌈'
+        };
+
+        const typeColors = {
+            'VIDEO': '#FF6B6B',
+            'MUSICA': '#4ECDC4',
+            'POESIA': '#95E1D3',
+            'RAP': '#F38181',
+            'COREOGRAFIA': '#AA96DA',
+            'DISEGNO': '#FCBAD3',
+            'SLANG_WORD': '#FFFFD2',
+            'MIXED_MEDIA': '#FFD93D'
+        };
+
+        window.onload = function() {
+            loadContent();
+            setupTypeSelector();
+            setupTagInput();
+        };
+
+        function setupTypeSelector() {
+            document.querySelectorAll('.type-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    document.querySelectorAll('.type-card').forEach(c => c.classList.remove('selected'));
+                    this.classList.add('selected');
+                    selectedType = this.dataset.type;
+                    updateFormSections(selectedType);
+                });
+            });
+        }
+
+        function updateFormSections(type) {
+            const textTypes = ['POESIA', 'RAP', 'SLANG_WORD'];
+            const fileTypes = ['VIDEO', 'MUSICA', 'DISEGNO', 'COREOGRAFIA', 'MIXED_MEDIA'];
+            
+            if (textTypes.includes(type)) {
+                document.getElementById('textContentSection').style.display = 'block';
+                document.getElementById('fileUrlSection').style.display = 'none';
+            } else if (fileTypes.includes(type)) {
+                document.getElementById('textContentSection').style.display = 'none';
+                document.getElementById('fileUrlSection').style.display = 'block';
+            } else {
+                document.getElementById('textContentSection').style.display = 'block';
+                document.getElementById('fileUrlSection').style.display = 'block';
+            }
+        }
+
+        function setupTagInput() {
+            document.getElementById('tagInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    const tag = this.value.trim();
+                    if (tag && !tags.includes(tag)) {
+                        tags.push(tag);
+                        renderTags();
+                        this.value = '';
+                    }
+                }
+            });
+        }
+
+        function renderTags() {
+            const container = document.getElementById('tagsContainer');
+            container.innerHTML = '';
+            tags.forEach(tag => {
+                const chip = document.createElement('div');
+                chip.className = 'tag-chip';
+                chip.innerHTML = `
+                    <span>${tag}</span>
+                    <span class="tag-remove" onclick="removeTag('${tag}')">×</span>
+                `;
+                container.appendChild(chip);
+            });
+        }
+
+        function removeTag(tag) {
+            tags = tags.filter(t => t !== tag);
+            renderTags();
+        }
+
+        async function publishContent() {
+            const title = document.getElementById('titleInput').value.trim();
+            const description = document.getElementById('descriptionInput').value.trim();
+            const textContent = document.getElementById('textContentInput').value.trim();
+            const fileUrl = document.getElementById('fileUrlInput').value.trim();
+
+            if (!title || !selectedType) {
+                alert('⚠️ Inserisci almeno un titolo e seleziona il tipo di contenuto!');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/creative/create', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        title: title,
+                        description: description,
+                        contentType: selectedType,
+                        textContent: textContent || null,
+                        fileUrl: fileUrl || null,
+                        tags: tags
+                    })
+                });
+
+                if (response.ok) {
+                    document.getElementById('titleInput').value = '';
+                    document.getElementById('descriptionInput').value = '';
+                    document.getElementById('textContentInput').value = '';
+                    document.getElementById('fileUrlInput').value = '';
+                    tags = [];
+                    renderTags();
+                    document.querySelectorAll('.type-card').forEach(c => c.classList.remove('selected'));
+                    selectedType = null;
+                    alert('✅ Contenuto pubblicato!');
+                    loadContent();
+                }
+            } catch (error) {
+                console.error('Errore:', error);
+                alert('❌ Errore nella pubblicazione');
+            }
+        }
+
+        async function loadContent() {
+            try {
+                const response = await fetch('/api/creative/all');
+                allContent = await response.json();
+                displayContent(allContent);
+            } catch (error) {
+                console.error('Errore:', error);
+            }
+        }
+
+        function displayContent(contents) {
+            const grid = document.getElementById('contentGrid');
+            grid.innerHTML = '';
+
+            if (contents.length === 0) {
+                grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; opacity: 0.7;">Nessun contenuto ancora. Sii il primo a creare!</p>';
+                return;
+            }
+
+            contents.forEach(content => {
+                const card = document.createElement('div');
+                card.className = 'content-card';
+                
+                let contentDisplay = '';
+                if (content.textContent) {
+                    contentDisplay = `<div class="content-text">${content.textContent}</div>`;
+                } else if (content.fileUrl) {
+                    contentDisplay = `<a href="${content.fileUrl}" target="_blank" style="color: #4ECDC4;">🔗 Apri contenuto</a>`;
+                }
+
+                const tagsList = content.tags && content.tags.length > 0 
+                    ? `<div class="content-tags">${content.tags.map(tag => `<span class="content-tag">#${tag}</span>`).join('')}</div>`
+                    : '';
+                
+                card.innerHTML = `
+                    <div class="content-type-badge" style="background: ${typeColors[content.contentType] || '#667eea'};">
+                        ${typeEmojis[content.contentType]} ${content.contentType}
+                    </div>
+                    <div class="content-title">${content.title}</div>
+                    ${content.description ? `<div class="content-description">${content.description}</div>` : ''}
+                    ${contentDisplay}
+                    ${tagsList}
+                    <div class="content-reactions">
+                        <button class="reaction-btn" onclick="addReaction(${content.id}, 'heart')">
+                            ❤️ ${content.heartReactions || 0}
+                        </button>
+                        <button class="reaction-btn" onclick="addReaction(${content.id}, 'star')">
+                            ⭐ ${content.starReactions || 0}
+                        </button>
+                        <button class="reaction-btn" onclick="addReaction(${content.id}, 'color')">
+                            🌈 ${content.colorReactions || 0}
+                        </button>
+                    </div>
+                    <div style="margin-top: 10px; font-size: 14px; opacity: 0.7;">
+                        👤 ${content.author?.username || 'Utente'}
+                    </div>
+                `;
+                
+                grid.appendChild(card);
+            });
+        }
+
+        async function addReaction(contentId, type) {
+            try {
+                let url;
+                if (type === 'color') {
+                    url = `/api/creative/${contentId}/color-reaction`;
+                    await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ color: '#FF69B4' })
+                    });
+                } else {
+                    url = `/api/creative/${contentId}/${type}`;
+                    await fetch(url, { method: 'POST' });
+                }
+                loadContent();
+            } catch (error) {
+                console.error('Errore:', error);
+            }
+        }
+
+        function filterContent(type) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            if (type === 'all') {
+                displayContent(allContent);
+            } else {
+                const filtered = allContent.filter(c => c.contentType === type);
+                displayContent(filtered);
+            }
+        }
+    </script>
+</body>
+</html>
