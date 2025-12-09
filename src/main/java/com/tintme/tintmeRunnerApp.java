@@ -29,9 +29,10 @@ public class tintmeRunnerApp implements CommandLineRunner {
         if (userRepository.findByUsername("gabriele").isEmpty()) {
             tintmeUserApp user = new tintmeUserApp();
             user.setUsername("gabriele");
+            user.setEmail("gabriele@tintme.com");
             user.setPassword(passwordEncoder.encode("23689"));
             userRepository.save(user);
-            System.out.println("\n✅ Utente predefinito creato: username='gabriele', password='23689'");
+            System.out.println("\n✅ Utente predefinito creato: username='gabriele', email='gabriele@tintme.com', password='23689'");
         }
         
         // Carica alcuni widget di esempio se il database è vuoto

@@ -12,8 +12,10 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.ApplicationContext;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Component;
 import com.tintme.repository.tintmeUserRepositoryApp;
@@ -28,6 +30,18 @@ public class LoginController {
     private PasswordField passwordField;
     
     @FXML
+    private TextField emailField;
+    
+    @FXML
+    private PasswordField confirmPasswordField;
+    
+    @FXML
+    private VBox emailContainer;
+    
+    @FXML
+    private VBox confirmPasswordContainer;
+    
+    @FXML
     private Button loginButton;
     
     @FXML
@@ -35,6 +49,8 @@ public class LoginController {
     
     @FXML
     private CheckBox rememberMeCheckBox;
+    
+    private boolean isRegisterMode = false;
     
     @Autowired
     private tintmeUserRepositoryApp userRepository;
@@ -63,21 +79,65 @@ public class LoginController {
     @Autowired
     private com.tintme.service.tintmeStoryService storyService;
     
+    @Autowired
+    private ApplicationContext applicationContext;
+    
     private BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
     
     private Stage primaryStage;
     
     public void setPrimaryStage(Stage stage) {
         this.primaryStage = stage;
+        // Aggiungi icona alla finestra di login
+        try {
+            var iconUrl = getClass().getResourceAsStream("/images/tintme-logo.png");
+            if (iconUrl != null) {
+                stage.getIcons().add(new javafx.scene.image.Image(iconUrl));
+            }
+        } catch (Exception e) {
+            System.err.println("⚠️ Impossibile caricare l'icona: " + e.getMessage());
+        }
     }
     
     @FXML
     public void initialize() {
         loginButton.setOnAction(event -> handleLogin());
-        registerButton.setOnAction(event -> handleRegister());
+        registerButton.setOnAction(event -> toggleMode());
         
         // Verifica se c'è una sessione salvata e effettua auto-login
         Platform.runLater(this::attemptAutoLogin);
+    }
+    
+    /**
+     * Toggle tra modalità login e registrazione
+     */
+    private void toggleMode() {
+        isRegisterMode = !isRegisterMode;
+        
+        if (isRegisterMode) {
+            // Mostra campi registrazione
+            emailContainer.setVisible(true);
+            emailContainer.setManaged(true);
+            confirmPasswordContainer.setVisible(true);
+            confirmPasswordContainer.setManaged(true);
+            loginButton.setText("Indietro");
+            registerButton.setText("Crea Account");
+            registerButton.setOnAction(event -> handleRegister());
+            rememberMeCheckBox.setVisible(false);
+            rememberMeCheckBox.setManaged(false);
+        } else {
+            // Mostra campi login
+            emailContainer.setVisible(false);
+            emailContainer.setManaged(false);
+            confirmPasswordContainer.setVisible(false);
+            confirmPasswordContainer.setManaged(false);
+            loginButton.setText("Login");
+            registerButton.setText("Registrati");
+            loginButton.setOnAction(event -> handleLogin());
+            registerButton.setOnAction(event -> toggleMode());
+            rememberMeCheckBox.setVisible(true);
+            rememberMeCheckBox.setManaged(true);
+        }
     }
     
     /**
@@ -136,9 +196,30 @@ public class LoginController {
     private void handleRegister() {
         String username = usernameField.getText().trim();
         String password = passwordField.getText();
+        String email = emailField.getText().trim();
+        String confirmPassword = confirmPasswordField.getText();
         
-        if (username.isEmpty() || password.isEmpty()) {
-            showAlert("Errore", "Username e password sono obbligatori", Alert.AlertType.ERROR);
+        // Validazione campi obbligatori
+        if (username.isEmpty() || password.isEmpty() || email.isEmpty() || confirmPassword.isEmpty()) {
+            showAlert("Errore", "Tutti i campi sono obbligatori per la registrazione", Alert.AlertType.ERROR);
+            return;
+        }
+        
+        // Validazione email
+        if (!isValidEmail(email)) {
+            showAlert("Errore", "Inserisci un indirizzo email valido", Alert.AlertType.ERROR);
+            return;
+        }
+        
+        // Controllo password match
+        if (!password.equals(confirmPassword)) {
+            showAlert("Errore", "Le password non corrispondono", Alert.AlertType.ERROR);
+            return;
+        }
+        
+        // Controllo lunghezza minima password
+        if (password.length() < 6) {
+            showAlert("Errore", "La password deve essere di almeno 6 caratteri", Alert.AlertType.ERROR);
             return;
         }
         
@@ -147,73 +228,46 @@ public class LoginController {
             return;
         }
         
+        // Controllo email esistente
+        if (userRepository.findByEmail(email).isPresent()) {
+            showAlert("Errore", "Email già registrata", Alert.AlertType.ERROR);
+            return;
+        }
+        
         tintmeUserApp newUser = new tintmeUserApp();
         newUser.setUsername(username);
+        newUser.setEmail(email);
         newUser.setPassword(passwordEncoder.encode(password));
         userRepository.save(newUser);
         
         showAlert("Successo", "Registrazione completata! Ora puoi effettuare il login.", Alert.AlertType.INFORMATION);
+        
+        // Torna alla modalità login
+        toggleMode();
+        usernameField.clear();
         passwordField.clear();
+        emailField.clear();
+        confirmPasswordField.clear();
+    }
+    
+    /**
+     * Valida formato email
+     */
+    private boolean isValidEmail(String email) {
+        String emailRegex = "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$";
+        return email.matches(emailRegex);
     }
     
     private void openMainWindow(tintmeUserApp user) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/main.fxml"));
+            // Carica la nuova interfaccia moderna
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/modern-home.fxml"));
+            loader.setControllerFactory(applicationContext::getBean);
             Parent root = loader.load();
             
-            MainController mainController = loader.getController();
-            mainController.setServices(chatService, widgetService);
-            mainController.setCurrentUser(user);
-            mainController.setModerationService(moderationService);
-            
-            // Debug: stampa tutti i controller nel namespace
-            System.out.println("=== NAMESPACE KEYS ===");
-            loader.getNamespace().forEach((key, value) -> {
-                if (value != null) {
-                    System.out.println(key + " -> " + value.getClass().getName());
-                } else {
-                    System.out.println(key + " -> null");
-                }
-            });
-            System.out.println("=====================");
-            
-            // Get the private chat controller via the fx:id of the include
-            Object privateChatPaneController = loader.getNamespace().get("privateChatPaneController");
-            if (privateChatPaneController instanceof PrivateChatController) {
-                PrivateChatController privateChatController = (PrivateChatController) privateChatPaneController;
-                privateChatController.setService(privateChatService);
-                privateChatController.setCurrentUser(user);
-                privateChatController.setModerationService(moderationService);
-                System.out.println("✅ PrivateChatController inizializzato correttamente");
-            } else {
-                System.err.println("❌ PrivateChatController non trovato nel namespace. Oggetto trovato: " + privateChatPaneController);
-            }
-            
-            // Get the calls controller
-            Object callsPaneController = loader.getNamespace().get("callsPaneController");
-            if (callsPaneController instanceof CallsController) {
-                CallsController callsController = (CallsController) callsPaneController;
-                callsController.setServices(userRepositoryForControllers, callService);
-                callsController.setCurrentUser(user);
-                System.out.println("✅ CallsController inizializzato correttamente");
-            }
-            
-            // Get the social controller
-            Object socialPaneController = loader.getNamespace().get("socialPaneController");
-            if (socialPaneController instanceof SocialController) {
-                SocialController socialController = (SocialController) socialPaneController;
-                socialController.setServices(socialService, storyService);
-                socialController.setCurrentUser(user);
-                System.out.println("✅ SocialController inizializzato correttamente");
-            }
-            
-            // Get the settings controller
-            Object settingsPaneController = loader.getNamespace().get("settingsPaneController");
-            if (settingsPaneController instanceof SettingsController) {
-                SettingsController settingsController = (SettingsController) settingsPaneController;
-                settingsController.setCurrentUser(user);
-                System.out.println("✅ SettingsController inizializzato correttamente");
-            }
+            // Ottieni il controller e imposta l'utente
+            ModernHomeController modernController = loader.getController();
+            modernController.setUsername(user.getUsername());
             
             // Usa il primaryStage passato dal DesktopLauncher
             if (primaryStage == null && loginButton != null && loginButton.getScene() != null) {
@@ -221,13 +275,28 @@ public class LoginController {
             }
             
             if (primaryStage != null) {
-                Scene scene = new Scene(root, 1000, 700);
-                var cssUrl = getClass().getResource("/css/javafx-styles.css");
+                Scene scene = new Scene(root, 1400, 900);
+                // Carica il CSS moderno
+                var cssUrl = getClass().getResource("/css/modern-theme.css");
                 if (cssUrl != null) {
                     scene.getStylesheets().add(cssUrl.toExternalForm());
                 }
                 primaryStage.setScene(scene);
-                primaryStage.setTitle("Tintme - " + user.getUsername());
+                primaryStage.setTitle("✨ TINTME - " + user.getUsername());
+                
+                // Aggiungi icona alla finestra
+                try {
+                    var iconUrl = getClass().getResourceAsStream("/images/tintme-logo.png");
+                    if (iconUrl != null) {
+                        primaryStage.getIcons().add(new javafx.scene.image.Image(iconUrl));
+                    }
+                } catch (Exception ex) {
+                    System.err.println("⚠️ Impossibile caricare l'icona: " + ex.getMessage());
+                }
+                
+                primaryStage.centerOnScreen();
+                
+                System.out.println("✅ Interfaccia moderna caricata per utente: " + user.getUsername());
             } else {
                 throw new IllegalStateException("Primary stage non disponibile");
             }

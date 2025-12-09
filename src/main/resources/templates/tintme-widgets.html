@@ -2,9 +2,73 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Widgets - tintme</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Widget & Quiz - TintMe</title>
+    <link rel="stylesheet" href="/css/tintme-global.css">
     <link rel="stylesheet" href="/css/tintme-styles.css">
     <style>
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+        
+        /* Navbar */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 0;
+        }
+        
+        .navbar-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+        
+        .navbar-menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .navbar-menu a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+        }
+        
+        .navbar-menu a:hover {
+            color: var(--mood-gioia);
+            background: rgba(255, 215, 0, 0.1);
+        }
+        
+        .navbar-menu a.active {
+            color: var(--mood-gioia);
+            background: rgba(255, 215, 0, 0.15);
+        }
+        
         /* Stili Quiz */
         .quiz-container {
             max-width: 800px;
@@ -189,18 +253,31 @@
         .difficulty.MEDIA { background: #fff3cd; color: #856404; }
         .difficulty.DIFFICILE { background: #f8d7da; color: #721c24; }
     </style>
- </head>
+</head>
 <body>
-    <header>
-        <h1>🎮 Widgets & Quiz TINTME</h1>
-        <nav>
-            <a href="/">Home</a>
-            <a href="/credits">Credits</a>
-            <a href="/xp/leaderboard">🏆 Classifica XP</a>
-        </nav>
-    </header>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="/" class="navbar-brand">
+                <span>🎨</span>
+                <span>TintMe</span>
+            </a>
+            <ul class="navbar-menu">
+                <li><a href="/">Home</a></li>
+                <li><a href="/dashboard">Dashboard</a></li>
+                <li><a href="/widgets" class="active">Widget & Quiz</a></li>
+                <li><a href="/xp/leaderboard">🏆 Classifica</a></li>
+                <li><a href="/credits">Crediti</a></li>
+                <li><a href="/logout" style="color: #ef4444;">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
     
-    <main>
+    <main style="max-width: 1400px; margin: 0 auto; padding: 2rem;">
+        <div style="text-align: center; margin-bottom: 3rem;">
+            <h1 style="font-size: 2.5rem; font-weight: 700; margin-bottom: 0.5rem; background: linear-gradient(135deg, var(--mood-gioia), var(--mood-amore)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">🎮 Widget & Quiz TINTME</h1>
+            <p style="color: var(--text-secondary); font-size: 1.1rem;">Esplora, crea e gioca!</p>
+        </div>
+        
         <!-- Sezione Widget Originali -->
         <section>
             <h2>Create Widget</h2>

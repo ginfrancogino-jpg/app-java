@@ -1,7 +1,9 @@
 package com.tintme.controller;
 
 import com.tintme.model.tintmeWidgetApp;
+import com.tintme.model.tintmeUserApp;
 import com.tintme.repository.tintmeWidgetRepositoryApp;
+import com.tintme.repository.tintmeUserRepositoryApp;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -16,6 +18,9 @@ public class tintmeMainControllerApp {
 
     @Autowired
     private tintmeWidgetRepositoryApp widgetRepository;
+    
+    @Autowired
+    private tintmeUserRepositoryApp userRepository;
 
     @GetMapping("/")
     public String index(HttpSession session, Model model) {
@@ -40,5 +45,42 @@ public class tintmeMainControllerApp {
             return "tintme-widget-detail";
         }
         return "redirect:/";
+    }
+    
+    @GetMapping("/private")
+    public String privateChat(HttpSession session, Model model) {
+        // Ottieni utente loggato
+        Object userObj = session.getAttribute("user");
+        if (userObj != null) {
+            com.tintme.model.tintmeUserApp user = (com.tintme.model.tintmeUserApp) userObj;
+            String inviteLink = "https://tintme.app/invite/" + user.getInviteCode();
+            model.addAttribute("inviteLink", inviteLink);
+            model.addAttribute("username", user.getUsername());
+        } else {
+            // Link generico se non loggato (app desktop)
+            model.addAttribute("inviteLink", "https://tintme.app/invite/XXXXXXXX");
+            model.addAttribute("username", "Ospite");
+        }
+        return "tintme-private-clean";
+    }
+    
+    @GetMapping("/creative")
+    public String creativeStudio(Model model) {
+        // Rimosso controllo sessione per app desktop
+        return "tintme-creative-studio";
+    }
+    
+    // Endpoint per accettare invito
+    @GetMapping("/invite/{code}")
+    public String acceptInvite(@PathVariable String code, HttpSession session, Model model) {
+        Optional<tintmeUserApp> inviter = userRepository.findByInviteCode(code);
+        if (inviter.isPresent()) {
+            model.addAttribute("inviterUsername", inviter.get().getUsername());
+            model.addAttribute("message", "Sei stato invitato da " + inviter.get().getUsername() + "!");
+            // Qui puoi aggiungere logica per connettere gli utenti
+        } else {
+            model.addAttribute("message", "Codice invito non valido");
+        }
+        return "redirect:/private";
     }
 }

@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.tintme.desktop.HomeDashboardController"
+      styleClass="home-fullscreen">
+    
+    <!-- Home View con griglia di schede -->
+    <VBox fx:id="homeGridView" spacing="30" alignment="CENTER">
+        <padding>
+            <Insets top="40" right="60" bottom="20" left="60"/>
+        </padding>
+        
+        <!-- Welcome Header -->
+        <VBox spacing="15" alignment="CENTER">
+            <Label fx:id="welcomeLabel" text="✨ TINTME ✨" styleClass="home-title-large">
+                <font>
+                    <Font name="System Bold" size="48"/>
+                </font>
+            </Label>
+            <Label text="Scegli una sezione per iniziare" styleClass="home-subtitle-large">
+                <font>
+                    <Font size="20"/>
+                </font>
+            </Label>
+        </VBox>
+            
+            <!-- Dashboard Cards Grid -->
+            <GridPane hgap="40" vgap="40" styleClass="cards-grid-fullscreen" alignment="CENTER">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="250" prefWidth="280"/>
+                    <ColumnConstraints minWidth="250" prefWidth="280"/>
+                    <ColumnConstraints minWidth="250" prefWidth="280"/>
+                    <ColumnConstraints minWidth="250" prefWidth="280"/>
+                </columnConstraints>
+        
+        <!-- Row 1 -->
+        <VBox fx:id="dashboardCard" styleClass="dashboard-card" onMouseClicked="#openDashboard" 
+              GridPane.columnIndex="0" GridPane.rowIndex="0">
+            <Label text="📊" styleClass="card-icon">
+                <font><Font size="48"/></font>
+            </Label>
+            <Label text="Dashboard" styleClass="card-title">
+                <font><Font name="System Bold" size="18"/></font>
+            </Label>
+            <Label text="Panoramica generale" styleClass="card-description">
+                <font><Font size="13"/></font>
+            </Label>
+        </VBox>
+        
+        <VBox fx:id="chatCard" styleClass="dashboard-card" onMouseClicked="#openChat"
+              GridPane.columnIndex="1" GridPane.rowIndex="0">
+            <Label text="💬" styleClass="card-icon">
+                <font><Font size="48"/></font>
+            </Label>
+            <Label text="Chat Pubblica" styleClass="card-title">
+                <font><Font name="System Bold" size="18"/></font>
+            </Label>
+            <Label text="Chatta con la community" styleClass="card-description">
+                <font><Font size="13"/></font>
+            </Label>
+        </VBox>
+        
+        <VBox fx:id="privateChatCard" styleClass="dashboard-card" onMouseClicked="#openPrivateChat"
+              GridPane.columnIndex="2" GridPane.rowIndex="0">
+            <Label text="🔒" styleClass="card-icon">
+                <font><Font size="48"/></font>
+            </Label>
+            <Label text="Chat Private" styleClass="card-title">
+                <font><Font name="System Bold" size="18"/></font>
+            </Label>
+            <Label text="Messaggi riservati" styleClass="card-description">
+                <font><Font size="13"/></font>
+            </Label>
+        </VBox>
+        
+        <!-- Row 2 -->
+        <VBox fx:id="vulnerabilityCard" styleClass="dashboard-card" onMouseClicked="#openVulnerability"
+              GridPane.columnIndex="0" GridPane.rowIndex="1">
+            <Label text="💜" styleClass="card-icon">
+                <font><Font size="48"/></font>
+            </Label>
+            <Label text="Spazio Autentico" styleClass="card-title">
+                <font><Font name="System Bold" size="18"/></font>
+            </Label>
+            <Label text="Condividi le tue emozioni" styleClass="card-description">
+                <font><Font size="13"/></font>
+            </Label>
+        </VBox>
+        
+        <VBox fx:id="creativeCard" styleClass="dashboard-card" onMouseClicked="#openCreative"
+              GridPane.columnIndex="1" GridPane.rowIndex="1">
+            <Label text="🎨" styleClass="card-icon">
+                <font><Font size="48"/></font>
+            </Label>
+            <Label text="Creative Studio" styleClass="card-title">
+                <font><Font name="System Bold" size="18"/></font>
+            </Label>
+            <Label text="Esprimi la tua creatività" styleClass="card-description">
+                <font><Font size="13"/></font>
+            </Label>
+        </VBox>
+        
+        <VBox fx:id="kindnessCard" styleClass="dashboard-card" onMouseClicked="#openKindness"
+              GridPane.columnIndex="2" GridPane.rowIndex="1">
+            <Label text="💝" styleClass="card-icon">
+                <font><Font size="48"/></font>
+            </Label>
+            <Label text="Muro Gentilezza" styleClass="card-title">
+                <font><Font name="System Bold" size="18"/></font>
+            </Label>
+            <Label text="Messaggi positivi" styleClass="card-description">
+                <font><Font size="13"/></font>
+            </Label>
+        </VBox>
+        
+        <!-- Row 3 -->
+        <VBox fx:id="challengesCard" styleClass="dashboard-card" onMouseClicked="#openChallenges"
+              GridPane.columnIndex="0" GridPane.rowIndex="2">
+            <Label text="🏆" styleClass="card-icon">
+                <font><Font size="48"/></font>
+            </Label>
+            <Label text="Sfide" styleClass="card-title">
+                <font><Font name="System Bold" size="18"/></font>
+            </Label>
+            <Label text="Completa le sfide" styleClass="card-description">
+                <font><Font size="13"/></font>
+            </Label>
+        </VBox>
+        
+        <VBox fx:id="quizCard" styleClass="dashboard-card" onMouseClicked="#openQuiz"
+              GridPane.columnIndex="1" GridPane.rowIndex="2">
+            <Label text="🎓" styleClass="card-icon">
+                <font><Font size="48"/></font>
+            </Label>
+            <Label text="Quiz" styleClass="card-title">
+                <font><Font name="System Bold" size="18"/></font>
+            </Label>
+            <Label text="Metti alla prova la tua conoscenza" styleClass="card-description">
+                <font><Font size="13"/></font>
+            </Label>
+        </VBox>
+        
+        <VBox fx:id="leaderboardCard" styleClass="dashboard-card" onMouseClicked="#openLeaderboard"
+              GridPane.columnIndex="2" GridPane.rowIndex="2">
+            <Label text="🥇" styleClass="card-icon">
+                <font><Font size="48"/></font>
+            </Label>
+            <Label text="Classifica" styleClass="card-title">
+                <font><Font name="System Bold" size="18"/></font>
+            </Label>
+            <Label text="Scopri i migliori utenti" styleClass="card-description">
+                <font><Font size="13"/></font>
+            </Label>
+        </VBox>
+        
+        <VBox fx:id="socialCard" styleClass="dashboard-card" onMouseClicked="#openSocial"
+              GridPane.columnIndex="3" GridPane.rowIndex="2">
+            <Label text="📱" styleClass="card-icon">
+                <font><Font size="48"/></font>
+            </Label>
+            <Label text="Social" styleClass="card-title">
+                <font><Font name="System Bold" size="18"/></font>
+            </Label>
+            <Label text="Post e storie social" styleClass="card-description">
+                <font><Font size="13"/></font>
+            </Label>
+        </VBox>
+        
+        <!-- Row 4 -->
+        <VBox fx:id="widgetsCard" styleClass="dashboard-card" onMouseClicked="#openWidgets"
+              GridPane.columnIndex="0" GridPane.rowIndex="3">
+            <Label text="🎨" styleClass="card-icon">
+                <font><Font size="48"/></font>
+            </Label>
+            <Label text="Widget" styleClass="card-title">
+                <font><Font name="System Bold" size="18"/></font>
+            </Label>
+            <Label text="Gestisci i tuoi widget" styleClass="card-description">
+                <font><Font size="13"/></font>
+            </Label>
+        </VBox>
+        
+        <VBox fx:id="callsCard" styleClass="dashboard-card" onMouseClicked="#openCalls"
+              GridPane.columnIndex="1" GridPane.rowIndex="3">
+            <Label text="📞" styleClass="card-icon">
+                <font><Font size="48"/></font>
+            </Label>
+            <Label text="Chiamate" styleClass="card-title">
+                <font><Font name="System Bold" size="18"/></font>
+            </Label>
+            <Label text="Video chiamate e audio" styleClass="card-description">
+                <font><Font size="13"/></font>
+            </Label>
+        </VBox>
+        
+        <VBox fx:id="settingsCard" styleClass="dashboard-card" onMouseClicked="#openSettings"
+              GridPane.columnIndex="2" GridPane.rowIndex="3">
+            <Label text="⚙️" styleClass="card-icon">
+                <font><Font size="48"/></font>
+            </Label>
+            <Label text="Impostazioni" styleClass="card-title">
+                <font><Font name="System Bold" size="18"/></font>
+            </Label>
+            <Label text="Configura il tuo profilo" styleClass="card-description">
+                <font><Font size="13"/></font>
+            </Label>
+        </VBox>
+                
+            </GridPane>
+            
+            <!-- Credits Footer -->
+            <VBox styleClass="credits-footer" alignment="CENTER" spacing="8">
+                <padding>
+                    <Insets top="20" right="20" bottom="20" left="20"/>
+                </padding>
+                <Label text="© 2025 TINTME - All Rights Reserved" styleClass="credits-text">
+                    <font>
+                        <Font name="System Bold" size="14"/>
+                    </font>
+                </Label>
+                <Label text="Sviluppato da Gabriele" styleClass="credits-text">
+                    <font>
+                        <Font size="12"/>
+                    </font>
+                </Label>
+                <Label text="✨ Made with 💜 for the community ✨" styleClass="credits-text-accent">
+                    <font>
+                        <Font size="11"/>
+                    </font>
+                </Label>
+            </VBox>
+        </VBox>
+    
+    <!-- Fullscreen Section Views (nascosti di default) -->
+    <VBox fx:id="fullscreenView" visible="false" managed="false" styleClass="fullscreen-section">
+        <!-- Home Button in alto a destra -->
+        <HBox alignment="TOP_RIGHT" spacing="10">
+            <padding>
+                <Insets top="20" right="20" bottom="10" left="20"/>
+            </padding>
+            <Button fx:id="homeButton" text="🏠 Home" styleClass="home-button" onAction="#returnToHome">
+                <font>
+                    <Font name="System Bold" size="14"/>
+                </font>
+            </Button>
+        </HBox>
+        
+        <!-- Container per il contenuto della sezione -->
+        <StackPane fx:id="sectionContainer" VBox.vgrow="ALWAYS">
+            <padding>
+                <Insets top="10" right="20" bottom="20" left="20"/>
+            </padding>
+        </StackPane>
+    </VBox>
+    
+</StackPane>

@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.shape.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.tintme.desktop.MainController"
+            styleClass="futuristic-container"
+            stylesheets="@../css/futuristic-theme.css">
+    
+    <!-- TOP NAVBAR -->
+    <top>
+        <HBox styleClass="navbar" alignment="CENTER_LEFT" spacing="20">
+            <padding>
+                <Insets top="15" right="20" bottom="15" left="20"/>
+            </padding>
+            
+            <!-- Logo -->
+            <Label text="✨ TINTME" styleClass="navbar-logo">
+                <font>
+                    <Font name="System Bold" size="24"/>
+                </font>
+            </Label>
+            
+            <!-- Search Bar -->
+            <Region HBox.hgrow="SOMETIMES"/>
+            <TextField fx:id="searchField" styleClass="search-field" promptText="🔍 Cerca utenti, post, widget..."/>
+            <Region HBox.hgrow="SOMETIMES"/>
+            
+            <!-- Quick Actions -->
+            <Button fx:id="quickPostButton" text="💬 Post" styleClass="quick-action-button" onAction="#createQuickPost"/>
+            <Button fx:id="quickChatButton" text="💌 Chat" styleClass="quick-action-button" onAction="#createQuickChat"/>
+            <Button fx:id="quickWidgetButton" text="🎨 Widget" styleClass="quick-action-button" onAction="#createQuickWidget"/>
+            
+            <!-- User Menu -->
+            <MenuButton fx:id="userMenuButton" styleClass="quick-action-button">
+                <graphic>
+                    <HBox spacing="10" alignment="CENTER">
+                        <Label fx:id="userLabelNav" text="User" textFill="white"/>
+                        <Circle fx:id="userPresence" radius="6" styleClass="presence-online"/>
+                    </HBox>
+                </graphic>
+                <items>
+                    <MenuItem text="👤 Profilo" onAction="#showProfile"/>
+                    <MenuItem text="⚙️ Impostazioni" onAction="#showSettings"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem fx:id="logoutMenuItem" text="🚪 Logout" onAction="#handleLogout"/>
+                </items>
+            </MenuButton>
+        </HBox>
+    </top>
+    
+    <!-- LEFT SIDEBAR -->
+    <left>
+        <VBox fx:id="sidebar" styleClass="sidebar" spacing="5">
+            <padding>
+                <Insets top="20" right="0" bottom="20" left="0"/>
+            </padding>
+            
+            <!-- Main Navigation -->
+            <Button fx:id="navHome" text="🏠  Home" styleClass="sidebar-button active" onAction="#showHome"/>
+            <Button fx:id="navChat" text="💬  Chat Pubblica" styleClass="sidebar-button" onAction="#showChat"/>
+            <Button fx:id="navPrivateChat" text="💌  Chat Private" styleClass="sidebar-button" onAction="#showPrivateChat"/>
+            <Button fx:id="navLeaderboard" text="🏆  Classifica" styleClass="sidebar-button" onAction="#showLeaderboard"/>
+            <Button fx:id="navWidgets" text="🎨  Widget Gallery" styleClass="sidebar-button" onAction="#showWidgetGallery"/>
+            
+            <Region VBox.vgrow="SOMETIMES"/>
+            <Line endX="200" styleClass="sidebar-divider"/>
+            <Region VBox.vgrow="SOMETIMES"/>
+            
+            <!-- Web Features -->
+            <Label text="🌐 FEATURES" textFill="#9ca3af" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-padding: 10 20;">
+                <padding>
+                    <Insets top="10" right="20" bottom="5" left="20"/>
+                </padding>
+            </Label>
+            <Button fx:id="navDashboard" text="📊  Dashboard" styleClass="sidebar-button" onAction="#showDashboard"/>
+            <Button fx:id="navVulnerability" text="🛡️  Spazio Autentico" styleClass="sidebar-button" onAction="#showVulnerability"/>
+            <Button fx:id="navCreative" text="🎭  Creative Studio" styleClass="sidebar-button" onAction="#showCreative"/>
+            <Button fx:id="navKindness" text="💖  Muro Gentilezza" styleClass="sidebar-button" onAction="#showKindness"/>
+            <Button fx:id="navChallenges" text="🎯  Sfide" styleClass="sidebar-button" onAction="#showChallenges"/>
+            <Button fx:id="navColorProfile" text="🎨  Profilo Colore" styleClass="sidebar-button" onAction="#showColorProfile"/>
+            <Button fx:id="navQuiz" text="❓  Quiz" styleClass="sidebar-button" onAction="#showQuiz"/>
+            <Button fx:id="navSocial" text="👥  Social" styleClass="sidebar-button" onAction="#showSocial"/>
+            <Button fx:id="navCalls" text="📞  Chiamate" styleClass="sidebar-button" onAction="#showCalls"/>
+            
+            <Region VBox.vgrow="SOMETIMES"/>
+            <Line endX="200" styleClass="sidebar-divider"/>
+            <Region VBox.vgrow="SOMETIMES"/>
+            
+            <!-- Admin Panel (visible only for admins) -->
+            <Button fx:id="navAdmin" text="⚡  Admin Panel" styleClass="sidebar-button" onAction="#showAdmin" visible="false" managed="false"/>
+        </VBox>
+    </left>
+    
+    <!-- CENTER CONTENT AREA -->
+    <center>
+        <StackPane fx:id="contentStack" styleClass="content-area">
+            <!-- All content views will be loaded here dynamically -->
+            <ScrollPane fx:id="homeView" fitToWidth="true" styleClass="scroll-pane" visible="true">
+                <VBox spacing="20">
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+                    <Label text="🏠 HOME FEED" styleClass="title-large"/>
+                    <Label text="Caricamento..." textFill="white"/>
+                </VBox>
+            </ScrollPane>
+            
+            <VBox fx:id="chatView" visible="false" managed="false"/>
+            <VBox fx:id="privateChatView" visible="false" managed="false"/>
+            <VBox fx:id="leaderboardView" visible="false" managed="false"/>
+            <VBox fx:id="widgetGalleryView" visible="false" managed="false"/>
+            <VBox fx:id="dashboardView" visible="false" managed="false"/>
+            <VBox fx:id="vulnerabilityView" visible="false" managed="false"/>
+            <VBox fx:id="creativeView" visible="false" managed="false"/>
+            <VBox fx:id="kindnessView" visible="false" managed="false"/>
+            <VBox fx:id="challengesView" visible="false" managed="false"/>
+            <VBox fx:id="colorProfileView" visible="false" managed="false"/>
+            <VBox fx:id="quizView" visible="false" managed="false"/>
+            <VBox fx:id="socialView" visible="false" managed="false"/>
+            <VBox fx:id="callsView" visible="false" managed="false"/>
+            <VBox fx:id="adminView" visible="false" managed="false"/>
+            <VBox fx:id="settingsView" visible="false" managed="false"/>
+        </StackPane>
+    </center>
+    
+    <!-- RIGHT PANEL -->
+    <right>
+        <VBox fx:id="rightPanel" styleClass="right-panel" spacing="20">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            
+            <!-- XP Progress Section -->
+            <VBox styleClass="panel-section" spacing="10">
+                <Label text="⚡ IL TUO PROGRESSO" styleClass="panel-title"/>
+                
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <!-- Avatar with level border -->
+                    <StackPane>
+                        <Circle radius="30" fill="#667eea"/>
+                        <Label fx:id="userInitials" text="U" textFill="white" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+                        <Circle fx:id="levelBorder" radius="32" fill="transparent" strokeWidth="3" stroke="#ffd700"/>
+                    </StackPane>
+                    
+                    <VBox spacing="5" HBox.hgrow="ALWAYS">
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <Label fx:id="userLabel" text="Username" textFill="white" style="-fx-font-weight: bold;"/>
+                            <Label fx:id="levelBadge" text="LV 1" styleClass="xp-badge"/>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="5">
+                            <Label fx:id="xpLabel" text="0 / 100 XP" textFill="#9ca3af" style="-fx-font-size: 11px;"/>
+                        </HBox>
+                        <!-- XP Bar -->
+                        <StackPane styleClass="xp-bar-container">
+                            <ProgressBar fx:id="xpProgressBar" progress="0.0" prefWidth="200" prefHeight="8" 
+                                        styleClass="xp-bar-fill" style="-fx-background-color: transparent;"/>
+                        </StackPane>
+                    </VBox>
+                </HBox>
+            </VBox>
+            
+            <!-- Online Users Section -->
+            <VBox styleClass="panel-section" spacing="10">
+                <Label text="🟢 UTENTI ONLINE" styleClass="panel-title"/>
+                
+                <ScrollPane fitToWidth="true" prefHeight="200" styleClass="scroll-pane">
+                    <VBox fx:id="onlineUsersList" spacing="5">
+                        <!-- Populated dynamically -->
+                        <Label text="Nessun utente online" textFill="#6b7280" style="-fx-font-size: 12px;"/>
+                    </VBox>
+                </ScrollPane>
+            </VBox>
+            
+            <!-- Community Rules Section -->
+            <VBox styleClass="panel-section" spacing="10">
+                <Label text="📜 REGOLE COMMUNITY" styleClass="panel-title"/>
+                
+                <VBox spacing="8">
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Label text="✅" style="-fx-font-size: 14px;"/>
+                        <Label text="Rispetta tutti" textFill="#9ca3af" wrapText="true" style="-fx-font-size: 11px;"/>
+                    </HBox>
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Label text="✅" style="-fx-font-size: 14px;"/>
+                        <Label text="No spam o contenuti offensivi" textFill="#9ca3af" wrapText="true" style="-fx-font-size: 11px;"/>
+                    </HBox>
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Label text="✅" style="-fx-font-size: 14px;"/>
+                        <Label text="Aiuta gli altri a crescere" textFill="#9ca3af" wrapText="true" style="-fx-font-size: 11px;"/>
+                    </HBox>
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Label text="✅" style="-fx-font-size: 14px;"/>
+                        <Label text="Guadagna XP contribuendo!" textFill="#10b981" wrapText="true" style="-fx-font-size: 11px; -fx-font-weight: bold;"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+            
+            <!-- Trending Widgets Section -->
+            <VBox styleClass="panel-section" spacing="10">
+                <Label text="🔥 WIDGET POPOLARI" styleClass="panel-title"/>
+                
+                <VBox fx:id="trendingWidgetsList" spacing="8">
+                    <!-- Populated dynamically -->
+                    <Label text="Caricamento..." textFill="#6b7280" style="-fx-font-size: 12px;"/>
+                </VBox>
+            </VBox>
+        </VBox>
+    </right>
+    
+</BorderPane>

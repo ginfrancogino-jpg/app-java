@@ -2,23 +2,209 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Chat - tintme</title>
-    <link rel="stylesheet" href="/css/tintme-styles.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Pubblica - TintMe</title>
+    <link rel="stylesheet" href="/css/tintme-global.css">
+    <style>
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+        
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 0;
+        }
+        
+        .navbar-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+        
+        .navbar-menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .navbar-menu a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+        }
+        
+        .navbar-menu a:hover {
+            color: var(--mood-gioia);
+            background: rgba(255, 215, 0, 0.1);
+        }
+        
+        .navbar-menu a.active {
+            color: var(--mood-gioia);
+            background: rgba(255, 215, 0, 0.15);
+        }
+        
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--mood-gioia), var(--mood-amore));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .page-header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+        
+        .chat-container {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        #messages {
+            height: 500px;
+            overflow-y: auto;
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 16px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--mood-gioia) rgba(0, 0, 0, 0.1);
+        }
+        
+        #messages::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        #messages::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 4px;
+        }
+        
+        #messages::-webkit-scrollbar-thumb {
+            background: var(--mood-gioia);
+            border-radius: 4px;
+        }
+        
+        .message-input-area {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        #messageInput {
+            flex: 1;
+            padding: 1.2rem;
+            border: 2px solid var(--glass-border);
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        #messageInput:focus {
+            outline: none;
+            border-color: var(--mood-gioia);
+            box-shadow: 0 0 0 4px rgba(255, 215, 0, 0.1);
+        }
+        
+        #sendMessage {
+            padding: 1.2rem 2.5rem;
+            background: linear-gradient(135deg, var(--mood-gioia), var(--mood-amore));
+            color: var(--bg-primary);
+            border: none;
+            border-radius: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-md);
+        }
+        
+        #sendMessage:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        #sendMessage:active {
+            transform: translateY(0);
+        }
+    </style>
     <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
-    <script src="/js/tintme-chat.js"></script>
 </head>
 <body>
-    <div class="chat-container">
-        <h1>Public Chat</h1>
-        <div id="messages" class="messages"></div>
-        <input type="text" id="messageInput" placeholder="Type your message here..." />
-        <button id="sendMessage">Send</button>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="/" class="navbar-brand">
+                <span>🎨</span>
+                <span>TintMe</span>
+            </a>
+            <ul class="navbar-menu">
+                <li><a href="/">Home</a></li>
+                <li><a href="/dashboard">Dashboard</a></li>
+                <li><a href="/chat" class="active">Chat</a></li>
+                <li><a href="/widgets">Widget</a></li>
+                <li><a href="/logout" style="color: #ef4444;">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <div class="page-header">
+            <h1>Chat Pubblica 💬</h1>
+            <p>Connettiti con la community TintMe</p>
+        </div>
+
+        <div class="chat-container">
+            <div id="messages" class="messages"></div>
+            <div class="message-input-area">
+                <input type="text" id="messageInput" placeholder="Scrivi il tuo messaggio..." />
+                <button id="sendMessage">Invia ✨</button>
+            </div>
+        </div>
     </div>
-    <div class="credits">
-        <h2>Credits</h2>
-        <p>Gabriele Caselli</p>
-        <p>Andrea Fecondi</p>
-    </div>
+
+    <script src="/js/tintme-chat.js"></script>
 </body>
 </html>

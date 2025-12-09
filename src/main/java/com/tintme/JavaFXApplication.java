@@ -29,11 +29,13 @@ public class JavaFXApplication extends Application {
         loader.setControllerFactory(springContext::getBean);
         rootNode = loader.load();
         
-        Scene scene = new Scene(rootNode, 800, 600);
+        Scene scene = new Scene(rootNode, 1920, 1080);
         scene.getStylesheets().add(getClass().getResource("/css/javafx-styles.css").toExternalForm());
         
-        primaryStage.setTitle("Tintme - Desktop App");
+        primaryStage.setTitle("TINTME - Desktop App");
         primaryStage.setScene(scene);
+        primaryStage.setMaximized(true);
+        primaryStage.setFullScreen(false);
         primaryStage.setOnCloseRequest(event -> {
             Platform.exit();
             springContext.close();

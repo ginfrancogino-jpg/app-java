@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      spacing="20" styleClass="content-area"
+      stylesheets="@../css/futuristic-theme.css">
+    
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+    
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="15">
+        <Label text="💬 CHAT PUBBLICA" styleClass="title-large"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="onlineCount" text="👥 0 online" textFill="#10b981" style="-fx-font-weight: bold;"/>
+    </HBox>
+    
+    <!-- Chat Messages Area -->
+    <ScrollPane fx:id="chatScrollPane" fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="scroll-pane">
+        <VBox fx:id="chatMessagesContainer" spacing="15">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            
+            <!-- Messages will be added dynamically here -->
+            <!-- Example Message Card -->
+            <HBox spacing="15" alignment="TOP_LEFT" styleClass="message-card">
+                <StackPane>
+                    <!-- Avatar with level border -->
+                    <Circle radius="25" fill="#764ba2"/>
+                    <Label text="G" textFill="white" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+                    <Circle radius="27" fill="transparent" strokeWidth="2" stroke="#ffd700" styleClass="avatar-gold"/>
+                    <!-- Presence indicator -->
+                    <Circle radius="6" fill="#10b981" stroke="#1a1f3a" strokeWidth="2" 
+                            translateX="20" translateY="18" styleClass="presence-online"/>
+                </StackPane>
+                
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label text="Gabriele" textFill="white" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+                        <Label text="LV 5" styleClass="xp-badge"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label text="5 min fa" textFill="#6b7280" style="-fx-font-size: 11px;"/>
+                    </HBox>
+                    
+                    <Label text="Benvenuti nella chat pubblica di TINTME! 🎉" 
+                           textFill="white" wrapText="true" style="-fx-font-size: 13px;"/>
+                    
+                    <!-- XP Bar under message -->
+                    <StackPane styleClass="xp-bar-container" maxWidth="200">
+                        <ProgressBar progress="0.65" prefWidth="200" prefHeight="6" styleClass="xp-bar-fill"/>
+                    </StackPane>
+                    
+                    <!-- Message Actions -->
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Button text="👍 5" styleClass="report-button" style="-fx-min-width: 50px;"/>
+                        <Button text="❤️ 2" styleClass="report-button" style="-fx-min-width: 50px;"/>
+                        <Button text="🔗" styleClass="report-button" style="-fx-min-width: 35px;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <MenuButton text="⋮" styleClass="report-button" style="-fx-min-width: 35px;">
+                            <items>
+                                <MenuItem text="🚫 Spam" styleClass="report-spam"/>
+                                <MenuItem text="⚠️ Abuso" styleClass="report-abuse"/>
+                                <MenuItem text="📧 Molestie" styleClass="report-harassment"/>
+                            </items>
+                        </MenuButton>
+                    </HBox>
+                </VBox>
+            </HBox>
+        </VBox>
+    </ScrollPane>
+    
+    <!-- Chat Composer -->
+    <HBox styleClass="chat-composer" spacing="10" alignment="CENTER">
+        <Button text="😊" styleClass="emoji-button"/>
+        <TextField fx:id="messageInput" HBox.hgrow="ALWAYS" styleClass="chat-input" 
+                   promptText="Scrivi un messaggio... (+5 XP)"/>
+        <Button fx:id="sendMessageButton" text="➤" styleClass="send-button"/>
+    </HBox>
+    
+</VBox>

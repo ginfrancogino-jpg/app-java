@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.web.WebView?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      spacing="15" styleClass="content-area"
+      stylesheets="@../css/futuristic-theme.css">
+    
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+    
+    <!-- Header with back button and title -->
+    <HBox alignment="CENTER_LEFT" spacing="15">
+        <Label fx:id="sectionTitle" text="📊 DASHBOARD" styleClass="title-large"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="🔄 Ricarica" styleClass="secondary-button" onAction="#reloadWebView"/>
+        <Button text="🌐 Apri in Browser" styleClass="secondary-button" onAction="#openInBrowser"/>
+    </HBox>
+    
+    <!-- WebView Container with futuristic styling -->
+    <StackPane VBox.vgrow="ALWAYS" styleClass="futuristic-card">
+        <WebView fx:id="contentWebView" prefHeight="800"/>
+    </StackPane>
+    
+</VBox>

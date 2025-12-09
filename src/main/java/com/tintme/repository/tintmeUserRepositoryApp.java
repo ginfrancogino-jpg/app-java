@@ -11,4 +11,5 @@ public interface tintmeUserRepositoryApp extends JpaRepository<tintmeUserApp, Lo
     Optional<tintmeUserApp> findByUsername(String username);
     Optional<tintmeUserApp> findByEmail(String email);
     Optional<tintmeUserApp> findByPhoneNumber(String phoneNumber);
+    Optional<tintmeUserApp> findByInviteCode(String inviteCode);
 }

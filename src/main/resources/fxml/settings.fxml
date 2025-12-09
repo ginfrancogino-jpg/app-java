@@ -8,218 +8,207 @@
 
 <ScrollPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.tintme.desktop.SettingsController"
-            fitToWidth="true" styleClass="settings-scroll">
+            fitToWidth="true" style="-fx-background: linear-gradient(to bottom, #f5f7fa 0%, #e8eef5 100%); -fx-background-color: transparent;">
     
-    <VBox spacing="20" styleClass="settings-container">
+    <VBox spacing="25" style="-fx-background-color: transparent;">
         <padding>
-            <Insets top="20" right="20" bottom="20" left="20"/>
+            <Insets top="30" right="30" bottom="30" left="30"/>
         </padding>
         
         <!-- Header -->
-        <Label text="⚙️ Impostazioni" styleClass="settings-title">
-            <font>
-                <Font name="System Bold" size="24"/>
-            </font>
-        </Label>
+        <HBox alignment="CENTER_LEFT" spacing="15" style="-fx-background-color: white; -fx-background-radius: 15; -fx-padding: 25; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 3);">
+            <Label text="⚙️" style="-fx-font-size: 32px;"/>
+            <VBox>
+                <Label text="Impostazioni" style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #1E3C72;"/>
+                <Label text="Gestisci il tuo account e le preferenze" style="-fx-font-size: 13px; -fx-text-fill: #666;"/>
+            </VBox>
+        </HBox>
+        </HBox>
         
-        <Separator/>
-        
-        <!-- Sezione Profilo -->
-        <VBox spacing="15" styleClass="settings-section">
-            <Label text="👤 Profilo" styleClass="section-header">
-                <font>
-                    <Font name="System Bold" size="18"/>
-                </font>
-            </Label>
+        <!-- Sezione Profilo - Card moderna -->
+        <VBox spacing="20" style="-fx-background-color: white; -fx-background-radius: 15; -fx-padding: 25; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 3);">
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label text="👤" style="-fx-font-size: 20px;"/>
+                <Label text="Profilo Utente" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1E3C72;"/>
+            </HBox>
             
             <!-- Immagine Profilo -->
-            <HBox spacing="15" alignment="CENTER_LEFT">
-                <ImageView fx:id="profileImageView" fitWidth="100" fitHeight="100" 
-                          preserveRatio="true" styleClass="profile-image">
-                    <image>
-                        <Image url="@../images/default-avatar.png"/>
-                    </image>
-                </ImageView>
-                <VBox spacing="10">
-                    <Label fx:id="usernameLabel" text="Username" styleClass="profile-username">
-                        <font>
-                            <Font name="System Bold" size="16"/>
-                        </font>
-                    </Label>
-                    <Button fx:id="changeProfileImageButton" text="Cambia Foto Profilo" 
-                            styleClass="secondary-button"/>
+            <HBox spacing="20" alignment="CENTER_LEFT" style="-fx-background-color: #f8f9fa; -fx-background-radius: 12; -fx-padding: 20;">
+                <StackPane style="-fx-background-color: linear-gradient(135deg, #FF6F61, #FF8A80); -fx-background-radius: 60; -fx-pref-width: 120; -fx-pref-height: 120;">
+                    <ImageView fx:id="profileImageView" fitWidth="116" fitHeight="116" 
+                              preserveRatio="true" style="-fx-background-radius: 58;">
+                        <image>
+                            <Image url="@../images/default-avatar.png"/>
+                        </image>
+                    </ImageView>
+                </StackPane>
+                <VBox spacing="12">
+                    <Label fx:id="usernameLabel" text="Username" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1E3C72;"/>
+                    <HBox spacing="8">
+                        <Button fx:id="changeProfileImageButton" text="📷 Cambia Foto" 
+                                style="-fx-background-color: #FF6F61; -fx-text-fill: white; -fx-background-radius: 8; -fx-padding: 10 20; -fx-font-weight: bold; -fx-cursor: hand;"/>
+                        <Button text="🗑️ Rimuovi" 
+                                style="-fx-background-color: #e0e0e0; -fx-text-fill: #666; -fx-background-radius: 8; -fx-padding: 10 20; -fx-font-weight: bold; -fx-cursor: hand;"/>
+                    </HBox>
                 </VBox>
             </HBox>
             
             <!-- Bio -->
-            <VBox spacing="5">
-                <Label text="Bio:">
-                    <font>
-                        <Font name="System Bold" size="12"/>
-                    </font>
-                </Label>
-                <TextArea fx:id="bioTextArea" promptText="Descrivi te stesso..." 
-                         wrapText="true" prefHeight="80" styleClass="text-input"/>
+            <VBox spacing="8">
+                <Label text="Biografia" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #555;"/>
+                <TextArea fx:id="bioTextArea" promptText="Racconta qualcosa su di te..." 
+                         wrapText="true" prefHeight="100" 
+                         style="-fx-background-color: #f8f9fa; -fx-background-radius: 10; -fx-border-color: #e0e0e0; -fx-border-radius: 10; -fx-padding: 12; -fx-font-size: 13px;"/>
             </VBox>
             
-            <!-- Email -->
-            <VBox spacing="5">
-                <HBox spacing="10" alignment="CENTER_LEFT">
-                    <Label text="Email:">
-                        <font>
-                            <Font name="System Bold" size="12"/>
-                        </font>
-                    </Label>
-                    <Label fx:id="emailVerifiedLabel" text="✅ Verificata" 
-                           styleClass="verified-badge" visible="false"/>
-                </HBox>
-                <TextField fx:id="emailField" promptText="email@example.com" 
-                          styleClass="text-input"/>
-            </VBox>
+            <GridPane hgap="15" vgap="15">
+                <!-- Email -->
+                <VBox spacing="8" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Label text="📧 Email" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #555;"/>
+                        <Label fx:id="emailVerifiedLabel" text="✅ Verificata" 
+                               style="-fx-font-size: 11px; -fx-text-fill: #4CAF50; -fx-font-weight: bold;" visible="false"/>
+                    </HBox>
+                    <TextField fx:id="emailField" promptText="email@example.com" 
+                              style="-fx-background-color: #f8f9fa; -fx-background-radius: 10; -fx-border-color: #e0e0e0; -fx-border-radius: 10; -fx-padding: 12; -fx-font-size: 13px;"/>
+                </VBox>
+                
+                <!-- Telefono -->
+                <VBox spacing="8" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Label text="📱 Telefono" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #555;"/>
+                        <Label fx:id="phoneVerifiedLabel" text="✅ Verificato" 
+                               style="-fx-font-size: 11px; -fx-text-fill: #4CAF50; -fx-font-weight: bold;" visible="false"/>
+                    </HBox>
+                    <TextField fx:id="phoneField" promptText="+39 123 456 7890" 
+                              style="-fx-background-color: #f8f9fa; -fx-background-radius: 10; -fx-border-color: #e0e0e0; -fx-border-radius: 10; -fx-padding: 12; -fx-font-size: 13px;"/>
+                </VBox>
+            </GridPane>
             
-            <!-- Telefono -->
-            <VBox spacing="5">
-                <HBox spacing="10" alignment="CENTER_LEFT">
-                    <Label text="Numero di Telefono:">
-                        <font>
-                            <Font name="System Bold" size="12"/>
-                        </font>
-                    </Label>
-                    <Label fx:id="phoneVerifiedLabel" text="✅ Verificato" 
-                           styleClass="verified-badge" visible="false"/>
-                </HBox>
-                <TextField fx:id="phoneField" promptText="+39 123 456 7890" 
-                          styleClass="text-input"/>
-            </VBox>
-            
-            <HBox spacing="10">
+            <HBox spacing="12">
                 <Button fx:id="saveProfileButton" text="💾 Salva Modifiche" 
-                        styleClass="primary-button" prefWidth="150"/>
-                <Button fx:id="verifyEmailButton" text="📧 Verifica Email" 
-                        styleClass="secondary-button"/>
-                <Button fx:id="verifyPhoneButton" text="📱 Verifica Telefono" 
-                        styleClass="secondary-button"/>
+                        style="-fx-background-color: linear-gradient(to right, #1E3C72, #2A5298); -fx-text-fill: white; -fx-background-radius: 10; -fx-padding: 12 30; -fx-font-size: 14px; -fx-font-weight: bold; -fx-cursor: hand;"/>
+                <Button fx:id="verifyEmailButton" text="Verifica Email" 
+                        style="-fx-background-color: transparent; -fx-text-fill: #1E3C72; -fx-border-color: #1E3C72; -fx-border-width: 2; -fx-background-radius: 10; -fx-border-radius: 10; -fx-padding: 12 25; -fx-font-size: 14px; -fx-font-weight: bold; -fx-cursor: hand;"/>
             </HBox>
         </VBox>
-        
-        <Separator/>
-        
-        <!-- Sezione Tema -->
-        <VBox spacing="15" styleClass="settings-section">
-            <Label text="🎨 Aspetto" styleClass="section-header">
-                <font>
-                    <Font name="System Bold" size="18"/>
-                </font>
-            </Label>
-            
-            <HBox spacing="15" alignment="CENTER_LEFT">
-                <Label text="Tema dell'Applicazione:">
-                    <font>
-                        <Font name="System Bold" size="12"/>
-                    </font>
-                </Label>
-                <ToggleButton fx:id="themeToggle" text="🌙 Scuro" styleClass="theme-toggle" 
-                             prefWidth="120"/>
-            </HBox>
-            
-            <Label text="Il tema verrà applicato immediatamente e salvato per le prossime sessioni." 
-                   styleClass="hint-text">
-                <font>
-                    <Font size="11"/>
-                </font>
-            </Label>
         </VBox>
         
-        <Separator/>
+        <!-- Sezione Aspetto e Sicurezza - Due colonne -->
+        <HBox spacing="25">
+            <!-- Tema -->
+            <VBox spacing="20" HBox.hgrow="ALWAYS" style="-fx-background-color: white; -fx-background-radius: 15; -fx-padding: 25; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 3);">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label text="🎨" style="-fx-font-size: 20px;"/>
+                    <Label text="Aspetto" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1E3C72;"/>
+                </HBox>
+                
+                <VBox spacing="15" style="-fx-background-color: #f8f9fa; -fx-background-radius: 12; -fx-padding: 20;">
+                    <Label text="Tema dell'Applicazione" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #555;"/>
+                    <HBox spacing="12">
+                        <VBox fx:id="lightThemeBox" alignment="CENTER" spacing="8" onMouseClicked="#selectLightTheme"
+                              style="-fx-background-color: white; -fx-background-radius: 10; -fx-padding: 20; -fx-cursor: hand; -fx-border-color: #1E3C72; -fx-border-width: 2; -fx-border-radius: 10;">
+                            <Label text="☀️" style="-fx-font-size: 28px;"/>
+                            <Label text="Chiaro" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #1E3C72;"/>
+                        </VBox>
+                        <VBox fx:id="darkThemeBox" alignment="CENTER" spacing="8" onMouseClicked="#selectDarkTheme"
+                              style="-fx-background-color: #2d2d2d; -fx-background-radius: 10; -fx-padding: 20; -fx-cursor: hand;">
+                            <Label text="🌙" style="-fx-font-size: 28px;"/>
+                            <Label text="Scuro" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                        </VBox>
+                    </HBox>
+                    <Label text="Il tema verrà applicato immediatamente" style="-fx-font-size: 11px; -fx-text-fill: #999;"/>
+                </VBox>
+            </VBox>
+            
+            <!-- Info Account -->
+            <VBox spacing="20" HBox.hgrow="ALWAYS" style="-fx-background-color: white; -fx-background-radius: 15; -fx-padding: 25; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 3);">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label text="ℹ️" style="-fx-font-size: 20px;"/>
+                    <Label text="Info Account" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1E3C72;"/>
+                </HBox>
+                
+                <VBox spacing="15">
+                    <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-background-color: #f8f9fa; -fx-background-radius: 10; -fx-padding: 15;">
+                        <Label text="📅" style="-fx-font-size: 18px;"/>
+                        <VBox spacing="3">
+                            <Label text="Creato il" style="-fx-font-size: 11px; -fx-text-fill: #999;"/>
+                            <Label fx:id="createdAtLabel" text="-" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #333;"/>
+                        </VBox>
+                    </HBox>
+                    
+                    <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-background-color: #f8f9fa; -fx-background-radius: 10; -fx-padding: 15;">
+                        <Label text="🕐" style="-fx-font-size: 18px;"/>
+                        <VBox spacing="3">
+                            <Label text="Ultimo accesso" style="-fx-font-size: 11px; -fx-text-fill: #999;"/>
+                            <Label fx:id="lastLoginLabel" text="-" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #333;"/>
+                        </VBox>
+                    </HBox>
+                    
+                    <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-background-color: #f8f9fa; -fx-background-radius: 10; -fx-padding: 15;">
+                        <Label text="👑" style="-fx-font-size: 18px;"/>
+                        <VBox spacing="3">
+                            <Label text="Ruolo" style="-fx-font-size: 11px; -fx-text-fill: #999;"/>
+                            <Label fx:id="roleLabel" text="-" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #FF6F61;"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+            </VBox>
+        </HBox>
+        </HBox>
         
         <!-- Sezione Sicurezza -->
-        <VBox spacing="15" styleClass="settings-section">
-            <Label text="🔒 Sicurezza" styleClass="section-header">
-                <font>
-                    <Font name="System Bold" size="18"/>
-                </font>
-            </Label>
+        <VBox spacing="20" style="-fx-background-color: white; -fx-background-radius: 15; -fx-padding: 25; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 3);">
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label text="🔒" style="-fx-font-size: 20px;"/>
+                <Label text="Sicurezza e Password" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1E3C72;"/>
+            </HBox>
             
-            <VBox spacing="5">
-                <Label text="Password Attuale:">
-                    <font>
-                        <Font name="System Bold" size="12"/>
-                    </font>
-                </Label>
-                <PasswordField fx:id="currentPasswordField" promptText="Inserisci password attuale" 
-                              styleClass="text-input"/>
+            <VBox spacing="15" style="-fx-background-color: #f8f9fa; -fx-background-radius: 12; -fx-padding: 20;">
+                <Label text="Cambia la tua password" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #555;"/>
+                
+                <VBox spacing="8">
+                    <Label text="Password Attuale" style="-fx-font-size: 12px; -fx-text-fill: #666;"/>
+                    <PasswordField fx:id="currentPasswordField" promptText="Inserisci password attuale" 
+                                  style="-fx-background-color: white; -fx-background-radius: 10; -fx-border-color: #e0e0e0; -fx-border-radius: 10; -fx-padding: 12; -fx-font-size: 13px;"/>
+                </VBox>
+                
+                <HBox spacing="15">
+                    <VBox spacing="8" HBox.hgrow="ALWAYS">
+                        <Label text="Nuova Password" style="-fx-font-size: 12px; -fx-text-fill: #666;"/>
+                        <PasswordField fx:id="newPasswordField" promptText="Inserisci nuova password" 
+                                      style="-fx-background-color: white; -fx-background-radius: 10; -fx-border-color: #e0e0e0; -fx-border-radius: 10; -fx-padding: 12; -fx-font-size: 13px;"/>
+                    </VBox>
+                    
+                    <VBox spacing="8" HBox.hgrow="ALWAYS">
+                        <Label text="Conferma Password" style="-fx-font-size: 12px; -fx-text-fill: #666;"/>
+                        <PasswordField fx:id="confirmPasswordField" promptText="Conferma nuova password" 
+                                      style="-fx-background-color: white; -fx-background-radius: 10; -fx-border-color: #e0e0e0; -fx-border-radius: 10; -fx-padding: 12; -fx-font-size: 13px;"/>
+                    </VBox>
+                </HBox>
+                
+                <Label text="💡 La password deve contenere almeno 8 caratteri" style="-fx-font-size: 11px; -fx-text-fill: #999;"/>
+                
+                <Button fx:id="changePasswordButton" text="🔐 Aggiorna Password" 
+                        style="-fx-background-color: linear-gradient(to right, #1E3C72, #2A5298); -fx-text-fill: white; -fx-background-radius: 10; -fx-padding: 12 30; -fx-font-size: 14px; -fx-font-weight: bold; -fx-cursor: hand;"/>
             </VBox>
-            
-            <VBox spacing="5">
-                <Label text="Nuova Password:">
-                    <font>
-                        <Font name="System Bold" size="12"/>
-                    </font>
-                </Label>
-                <PasswordField fx:id="newPasswordField" promptText="Inserisci nuova password" 
-                              styleClass="text-input"/>
-            </VBox>
-            
-            <VBox spacing="5">
-                <Label text="Conferma Nuova Password:">
-                    <font>
-                        <Font name="System Bold" size="12"/>
-                    </font>
-                </Label>
-                <PasswordField fx:id="confirmPasswordField" promptText="Conferma nuova password" 
-                              styleClass="text-input"/>
-            </VBox>
-            
-            <Button fx:id="changePasswordButton" text="🔐 Cambia Password" 
-                    styleClass="primary-button" prefWidth="150"/>
+        </VBox>
         </VBox>
         
-        <Separator/>
-        
-        <!-- Sezione Informazioni Account -->
-        <VBox spacing="15" styleClass="settings-section">
-            <Label text="ℹ️ Informazioni Account" styleClass="section-header">
-                <font>
-                    <Font name="System Bold" size="18"/>
-                </font>
-            </Label>
+        <!-- Zona Pericolosa -->
+        <VBox spacing="20" style="-fx-background-color: #fff5f5; -fx-background-radius: 15; -fx-padding: 25; -fx-border-color: #ffcccc; -fx-border-width: 2; -fx-border-radius: 15;">
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label text="⚠️" style="-fx-font-size: 20px;"/>
+                <Label text="Zona Pericolosa" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #d32f2f;"/>
+            </HBox>
             
-            <GridPane hgap="20" vgap="10">
-                <Label text="Account creato il:" GridPane.columnIndex="0" GridPane.rowIndex="0">
-                    <font>
-                        <Font name="System Bold" size="12"/>
-                    </font>
-                </Label>
-                <Label fx:id="createdAtLabel" text="-" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
-                
-                <Label text="Ultimo accesso:" GridPane.columnIndex="0" GridPane.rowIndex="1">
-                    <font>
-                        <Font name="System Bold" size="12"/>
-                    </font>
-                </Label>
-                <Label fx:id="lastLoginLabel" text="-" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
-                
-                <Label text="Ruolo:" GridPane.columnIndex="0" GridPane.rowIndex="2">
-                    <font>
-                        <Font name="System Bold" size="12"/>
-                    </font>
-                </Label>
-                <Label fx:id="roleLabel" text="-" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
-            </GridPane>
-        </VBox>
-        
-        <Separator/>
-        
-        <!-- Sezione Azioni Account -->
-        <VBox spacing="15" styleClass="settings-section">
-            <Label text="⚠️ Zona Pericolosa" styleClass="section-header danger">
-                <font>
-                    <Font name="System Bold" size="18"/>
-                </font>
-            </Label>
-            
-            <Button fx:id="deleteAccountButton" text="🗑️ Elimina Account" 
-                    styleClass="danger-button" prefWidth="150"/>
+            <VBox spacing="12" style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 20;">
+                <Label text="Elimina il tuo account" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #333;"/>
+                <Label text="Una volta eliminato, non potrai più recuperare il tuo account. Tutti i tuoi dati verranno cancellati permanentemente." 
+                       wrapText="true" style="-fx-font-size: 12px; -fx-text-fill: #666;"/>
+                <Button fx:id="deleteAccountButton" text="🗑️ Elimina Account Permanentemente" 
+                        style="-fx-background-color: #d32f2f; -fx-text-fill: white; -fx-background-radius: 10; -fx-padding: 12 25; -fx-font-size: 13px; -fx-font-weight: bold; -fx-cursor: hand;"/>
+            </VBox>
         </VBox>
         
     </VBox>

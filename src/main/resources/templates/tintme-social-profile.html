@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artist Profile - TINTME</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #000;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Header con back button */
+        .profile-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .back-button {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            background: rgba(255,255,255,0.2);
+            transform: scale(1.1);
+        }
+
+        .header-username {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .header-actions {
+            width: 36px;
+        }
+
+        /* Profilo info section */
+        .profile-info {
+            margin-top: 60px;
+            padding: 24px 16px;
+            text-align: center;
+        }
+
+        .profile-avatar-large {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            font-weight: bold;
+            border: 3px solid rgba(255,255,255,0.2);
+        }
+
+        .profile-username-large {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .profile-bio {
+            font-size: 14px;
+            opacity: 0.7;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        /* Stats */
+        .profile-stats {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            margin-bottom: 24px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            opacity: 0.6;
+            margin-top: 4px;
+        }
+
+        /* Action buttons */
+        .profile-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .action-btn {
+            flex: 1;
+            max-width: 160px;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .action-btn.primary {
+            background: linear-gradient(135deg, #00F5FF, #FF2D95);
+            color: white;
+        }
+
+        .action-btn.secondary {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,245,255,0.3);
+        }
+
+        /* Tab navigator */
+        .profile-tabs {
+            display: flex;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            position: sticky;
+            top: 60px;
+            background: #000;
+            z-index: 50;
+        }
+
+        .tab-item {
+            flex: 1;
+            padding: 16px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+            opacity: 0.5;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .tab-item.active {
+            opacity: 1;
+        }
+
+        .tab-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #00F5FF, #FF2D95);
+        }
+
+        .tab-icon {
+            font-size: 20px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        /* Grid di post */
+        .posts-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+            padding: 2px;
+        }
+
+        .grid-post {
+            aspect-ratio: 9/16;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .grid-post:nth-child(3n+2) {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .grid-post:nth-child(3n) {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .grid-post-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 50%);
+            display: flex;
+            align-items: flex-end;
+            padding: 12px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .grid-post:hover .grid-post-overlay {
+            opacity: 1;
+        }
+
+        .grid-post-stats {
+            display: flex;
+            gap: 16px;
+        }
+
+        .grid-stat {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+            opacity: 0.5;
+        }
+
+        .empty-icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+        }
+
+        .empty-text {
+            font-size: 16px;
+        }
+
+        /* Bottom nav */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            opacity: 0.6;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item.active {
+            opacity: 1;
+        }
+
+        .nav-icon {
+            font-size: 26px;
+        }
+
+        .nav-label {
+            font-size: 10px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="profile-header">
+        <div class="back-button" onclick="goBack()">←</div>
+        <div class="header-username" th:text="'@' + ${user.username}">@username</div>
+        <div class="header-actions"></div>
+    </div>
+
+    <!-- Profile Info -->
+    <div class="profile-info">
+        <div class="profile-avatar-large" th:text="${#strings.substring(user.username, 0, 2).toUpperCase()}">US</div>
+        <div class="profile-username-large" th:text="'@' + ${user.username}">@username</div>
+        <div class="profile-bio" th:text="${user.bio != null ? user.bio : 'Nessuna biografia'}">Bio dell'utente</div>
+
+        <div class="profile-stats">
+            <div class="stat-item">
+                <div class="stat-number" th:text="${followingCount}">0</div>
+                <div class="stat-label">Seguiti</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" th:text="${followersCount}">0</div>
+                <div class="stat-label">Follower</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" th:text="${likesCount}">0</div>
+                <div class="stat-label">Mi piace</div>
+            </div>
+        </div>
+
+        <div class="profile-actions" th:if="${isOwnProfile}">
+            <button class="action-btn secondary" onclick="editProfile()">Modifica profilo</button>
+            <button class="action-btn secondary" onclick="shareProfile()">Condividi</button>
+        </div>
+
+        <div class="profile-actions" th:unless="${isOwnProfile}">
+            <button class="action-btn primary" onclick="followUser()">Segui</button>
+            <button class="action-btn secondary" onclick="sendMessage()">Messaggio</button>
+        </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="profile-tabs">
+        <div class="tab-item active" onclick="switchTab('posts')">
+            <span class="tab-icon">📹</span>
+            <span>Post</span>
+        </div>
+        <div class="tab-item" onclick="switchTab('likes')">
+            <span class="tab-icon">❤️</span>
+            <span>Mi piace</span>
+        </div>
+    </div>
+
+    <!-- Posts Grid -->
+    <div class="posts-grid" id="postsGrid">
+        <div th:if="${posts.isEmpty()}" class="empty-state" style="grid-column: 1/-1;">
+            <div class="empty-icon">📱</div>
+            <div class="empty-text">Nessun post ancora</div>
+        </div>
+
+        <div th:each="post : ${posts}" class="grid-post" th:onclick="'openPost(' + ${post.id} + ')'">
+            <div class="grid-post-overlay">
+                <div class="grid-post-stats">
+                    <div class="grid-stat">
+                        <span>❤️</span>
+                        <span th:text="${post.likesCount}">0</span>
+                    </div>
+                    <div class="grid-stat">
+                        <span>💬</span>
+                        <span th:text="${post.commentsCount}">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <div class="nav-item" onclick="location.href='/social'">
+            <span class="nav-icon">🎨</span>
+            <span class="nav-label">Colors</span>
+        </div>
+        <div class="nav-item" onclick="location.href='/social/discover'">
+            <span class="nav-icon">🔍</span>
+            <span class="nav-label">Esplora</span>
+        </div>
+        <div class="nav-item" onclick="location.href='/social/create'">
+            <span class="nav-icon">➕</span>
+            <span class="nav-label">Crea</span>
+        </div>
+        <div class="nav-item" onclick="location.href='/private'">
+            <span class="nav-icon">💌</span>
+            <span class="nav-label">Chat</span>
+        </div>
+        <div class="nav-item active">
+            <span class="nav-icon">👤</span>
+            <span class="nav-label">Artist</span>
+        </div>
+    </div>
+
+    <script>
+        function goBack() {
+            window.history.back();
+        }
+
+        function editProfile() {
+            // Implementare modifica profilo
+            alert('Modifica profilo - Coming soon!');
+        }
+
+        function shareProfile() {
+            const username = document.querySelector('.header-username').textContent;
+            alert('Condividi profilo: ' + username);
+        }
+
+        function followUser() {
+            alert('Follow user - Coming soon!');
+        }
+
+        function sendMessage() {
+            alert('Send message - Coming soon!');
+        }
+
+        function switchTab(tab) {
+            const tabs = document.querySelectorAll('.tab-item');
+            tabs.forEach(t => t.classList.remove('active'));
+            event.target.closest('.tab-item').classList.add('active');
+
+            // TODO: Load different content based on tab
+            if (tab === 'likes') {
+                // Load liked posts
+            }
+        }
+
+        function openPost(postId) {
+            location.href = '/social?post=' + postId;
+        }
+    </script>
+</body>
+</html>

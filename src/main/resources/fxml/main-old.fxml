@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.web.WebView?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.tintme.desktop.MainController"
+            styleClass="main-container">
+    
+    <top>
+        <VBox>
+            <!-- Menu Bar -->
+            <MenuBar styleClass="menu-bar">
+                <Menu text="Account">
+                    <MenuItem fx:id="logoutMenuItem" text="Logout"/>
+                </Menu>
+                <Menu text="Impostazioni">
+                    <MenuItem fx:id="clearSessionMenuItem" text="Cancella Sessione Salvata"/>
+                </Menu>
+                <Menu text="Supporto">
+                    <MenuItem fx:id="supportMenuItem" text="🆘 Centro Assistenza"/>
+                </Menu>
+            </MenuBar>
+            
+            <!-- Header -->
+            <HBox styleClass="header" alignment="CENTER_LEFT" spacing="10">
+                <padding>
+                    <Insets top="15" right="20" bottom="15" left="20"/>
+                </padding>
+                <Label text="TINTME" styleClass="header-title">
+                    <font>
+                        <Font name="System Bold" size="20"/>
+                    </font>
+                </Label>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="userLabel" styleClass="user-label">
+                    <font>
+                        <Font size="14"/>
+                    </font>
+                </Label>
+            </HBox>
+        </VBox>
+    </top>    
+    <center>
+        <TabPane fx:id="mainTabPane" styleClass="main-tabs" tabClosingPolicy="UNAVAILABLE">
+            
+            <!-- Chat Tab -->
+            <Tab fx:id="chatTab" text="💬 Chat Pubblica">
+                <VBox spacing="10" styleClass="chat-container">
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10"/>
+                    </padding>
+                    
+                    <Label text="Chat Pubblica" styleClass="section-title">
+                        <font>
+                            <Font name="System Bold" size="18"/>
+                        </font>
+                    </Label>
+                    
+                    <!-- Messages List -->
+                    <ListView fx:id="chatListView" VBox.vgrow="ALWAYS" styleClass="message-list"/>
+                    
+                    <!-- Message Input -->
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <TextField fx:id="messageField" promptText="Scrivi un messaggio..." 
+                                   HBox.hgrow="ALWAYS" styleClass="message-input"/>
+                        <Button fx:id="sendButton" text="Invia" styleClass="send-button" prefWidth="100"/>
+                    </HBox>
+                </VBox>
+            </Tab>
+            
+            <!-- Widgets Tab -->
+            <Tab fx:id="widgetsTab" text="🎨 Widget">
+                <SplitPane dividerPositions="0.4" styleClass="widget-container">
+                    
+                    <!-- Widget List -->
+                    <VBox spacing="10">
+                        <padding>
+                            <Insets top="10" right="10" bottom="10" left="10"/>
+                        </padding>
+                        
+                        <Label text="I Tuoi Widget" styleClass="section-title">
+                            <font>
+                                <Font name="System Bold" size="16"/>
+                            </font>
+                        </Label>
+                        
+                        <ListView fx:id="widgetListView" VBox.vgrow="ALWAYS" styleClass="widget-list"/>
+                    </VBox>
+                    
+                    <!-- Widget Details and Creation -->
+                    <VBox spacing="15">
+                        <padding>
+                            <Insets top="10" right="10" bottom="10" left="10"/>
+                        </padding>
+                        
+                        <Label text="Dettagli Widget" styleClass="section-title">
+                            <font>
+                                <Font name="System Bold" size="16"/>
+                            </font>
+                        </Label>
+                        
+                        <TextArea fx:id="widgetDetailsArea" editable="false" 
+                                  wrapText="true" prefHeight="200" styleClass="widget-details"/>
+                        
+                        <Separator/>
+                        
+                        <Label text="Crea Nuovo Widget" styleClass="section-title">
+                            <font>
+                                <Font name="System Bold" size="16"/>
+                            </font>
+                        </Label>
+                        
+                        <Label text="Nome:">
+                            <font>
+                                <Font name="System Bold" size="12"/>
+                            </font>
+                        </Label>
+                        <TextField fx:id="newWidgetNameField" promptText="Nome del widget" 
+                                   styleClass="text-input"/>
+                        
+                        <Label text="Contenuto:">
+                            <font>
+                                <Font name="System Bold" size="12"/>
+                            </font>
+                        </Label>
+                        <TextArea fx:id="newWidgetContentArea" promptText="Contenuto del widget" 
+                                  wrapText="true" prefHeight="150" VBox.vgrow="ALWAYS" 
+                                  styleClass="widget-content-input"/>
+                        
+                        <Button fx:id="createWidgetButton" text="Crea Widget" 
+                                styleClass="primary-button" prefWidth="150"/>
+                    </VBox>
+                    
+                </SplitPane>
+            </Tab>
+            
+            <!-- Private Chat Tab -->
+            <Tab fx:id="privateChatTab" text="🔒 Chat Private">
+                <fx:include fx:id="privateChatPane" source="private-chat.fxml"/>
+            </Tab>
+            
+            <!-- Social Tab -->
+            <Tab fx:id="socialTab" text="📱 Social">
+                <fx:include fx:id="socialPane" source="social.fxml"/>
+            </Tab>
+            
+            <!-- Calls Tab -->
+            <Tab fx:id="callsTab" text="📞 Chiamate">
+                <fx:include fx:id="callsPane" source="calls.fxml"/>
+            </Tab>
+            
+            <!-- Quiz Tab -->
+            <Tab text="🎓 Quiz">
+                <fx:include source="quiz.fxml"/>
+            </Tab>
+            
+            <!-- Dashboard Tab -->
+            <Tab fx:id="dashboardTab" text="📊 Dashboard">
+                <VBox fx:id="dashboardWebView" styleClass="web-container" VBox.vgrow="ALWAYS">
+                    <WebView styleClass="web-view" VBox.vgrow="ALWAYS"/>
+                </VBox>
+            </Tab>
+            
+            <!-- Vulnerability Tab -->
+            <Tab fx:id="vulnerabilityTab" text="💜 Spazio Autentico">
+                <VBox fx:id="vulnerabilityWebView" styleClass="web-container" VBox.vgrow="ALWAYS">
+                    <WebView styleClass="web-view" VBox.vgrow="ALWAYS"/>
+                </VBox>
+            </Tab>
+            
+            <!-- Creative Studio Tab -->
+            <Tab fx:id="creativeTab" text="🎨 Creative Studio">
+                <VBox fx:id="creativeWebView" styleClass="web-container" VBox.vgrow="ALWAYS">
+                    <WebView styleClass="web-view" VBox.vgrow="ALWAYS"/>
+                </VBox>
+            </Tab>
+            
+            <!-- Kindness Wall Tab -->
+            <Tab fx:id="kindnessTab" text="💝 Muro della Gentilezza">
+                <VBox fx:id="kindnessWebView" styleClass="web-container" VBox.vgrow="ALWAYS">
+                    <WebView styleClass="web-view" VBox.vgrow="ALWAYS"/>
+                </VBox>
+            </Tab>
+            
+            <!-- Challenges Tab -->
+            <Tab fx:id="challengesTab" text="🏆 Sfide">
+                <VBox fx:id="challengesWebView" styleClass="web-container" VBox.vgrow="ALWAYS">
+                    <WebView styleClass="web-view" VBox.vgrow="ALWAYS"/>
+                </VBox>
+            </Tab>
+            
+            <!-- Color Profile Tab -->
+            <Tab fx:id="colorProfileTab" text="🌈 Profilo Colore">
+                <VBox fx:id="colorProfileWebView" styleClass="web-container" VBox.vgrow="ALWAYS">
+                    <WebView styleClass="web-view" VBox.vgrow="ALWAYS"/>
+                </VBox>
+            </Tab>
+            
+            <!-- Leaderboard Tab -->
+            <Tab fx:id="leaderboardTab" text="🥇 Classifica">
+                <VBox fx:id="leaderboardWebView" styleClass="web-container" VBox.vgrow="ALWAYS">
+                    <WebView styleClass="web-view" VBox.vgrow="ALWAYS"/>
+                </VBox>
+            </Tab>
+            
+            <!-- Settings Tab -->
+            <Tab fx:id="settingsTab" text="⚙️ Impostazioni">
+                <fx:include fx:id="settingsPane" source="settings.fxml"/>
+            </Tab>
+            
+        </TabPane>
+    </center>
+    
+    <bottom>
+        <HBox styleClass="footer" alignment="CENTER" spacing="10">
+            <padding>
+                <Insets top="10" right="20" bottom="10" left="20"/>
+            </padding>
+            <Label text="Tintme Desktop v1.0.0" styleClass="footer-text">
+                <font>
+                    <Font size="11"/>
+                </font>
+            </Label>
+        </HBox>
+    </bottom>
+    
+</BorderPane>

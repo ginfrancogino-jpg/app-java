@@ -21,7 +21,7 @@ public class tintmeUserApp {
     private String role = "USER"; // USER or ADMIN
     
     // Nuovi campi per profilo esteso
-    @Column(unique = true)
+    @Column(unique = true, nullable = false)
     private String email;
     
     @Column
@@ -58,11 +58,16 @@ public class tintmeUserApp {
     @Column
     private Integer currentLevelXp = 0; // XP nel livello corrente
     
+    // Codice invito univoco per chat privata
+    @Column(unique = true)
+    private String inviteCode;
+    
     public tintmeUserApp() {
         this.createdAt = LocalDateTime.now();
         this.experiencePoints = 0;
         this.level = 1;
         this.currentLevelXp = 0;
+        this.inviteCode = generateInviteCode();
     }
     
     public tintmeUserApp(String username, String password) {
@@ -199,5 +204,24 @@ public class tintmeUserApp {
     
     public void setCurrentLevelXp(Integer currentLevelXp) {
         this.currentLevelXp = currentLevelXp;
+    }
+    
+    public String getInviteCode() {
+        return inviteCode;
+    }
+    
+    public void setInviteCode(String inviteCode) {
+        this.inviteCode = inviteCode;
+    }
+    
+    // Genera codice invito univoco (8 caratteri alfanumerici)
+    private String generateInviteCode() {
+        String chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+        StringBuilder code = new StringBuilder();
+        java.util.Random random = new java.util.Random();
+        for (int i = 0; i < 8; i++) {
+            code.append(chars.charAt(random.nextInt(chars.length())));
+        }
+        return code.toString();
     }
 }

@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Color Story - TINTME</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #000;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .create-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .header-btn {
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .header-btn.cancel {
+            background: transparent;
+            color: white;
+        }
+
+        .header-btn.publish {
+            background: linear-gradient(135deg, #00F5FF, #FF2D95);
+            color: white;
+        }
+
+        .header-btn.publish:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .header-title {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        /* Main Content */
+        .create-content {
+            margin-top: 60px;
+            padding: 20px;
+            min-height: calc(100vh - 60px);
+        }
+
+        /* Preview Area */
+        .preview-container {
+            aspect-ratio: 9/16;
+            max-width: 400px;
+            margin: 0 auto 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+
+        .preview-gradient-selector {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            right: 16px;
+            display: flex;
+            gap: 8px;
+            z-index: 10;
+        }
+
+        .gradient-option {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .gradient-option.active {
+            border-color: white;
+            transform: scale(1.1);
+        }
+
+        .gradient-option:nth-child(1) {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .gradient-option:nth-child(2) {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .gradient-option:nth-child(3) {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .gradient-option:nth-child(4) {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        .gradient-option:nth-child(5) {
+            background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+        }
+
+        .preview-text {
+            position: absolute;
+            bottom: 80px;
+            left: 20px;
+            right: 20px;
+            font-size: 16px;
+            line-height: 1.5;
+            z-index: 10;
+        }
+
+        .preview-music {
+            position: absolute;
+            bottom: 30px;
+            left: 20px;
+            right: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            opacity: 0.8;
+            z-index: 10;
+        }
+
+        /* Form Section */
+        .form-section {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            opacity: 0.7;
+        }
+
+        .form-input {
+            width: 100%;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 14px 16px;
+            color: white;
+            font-size: 16px;
+            font-family: inherit;
+            resize: vertical;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #00F5FF;
+            background: rgba(255,255,255,0.08);
+        }
+
+        .form-input::placeholder {
+            color: rgba(255,255,255,0.3);
+        }
+
+        textarea.form-input {
+            min-height: 120px;
+            max-height: 200px;
+        }
+
+        /* Character Counter */
+        .char-counter {
+            text-align: right;
+            font-size: 12px;
+            opacity: 0.5;
+            margin-top: 4px;
+        }
+
+        .char-counter.warning {
+            color: #FF6F61;
+        }
+
+        /* Hashtag Suggestions */
+        .hashtag-suggestions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .hashtag-chip {
+            padding: 6px 12px;
+            background: rgba(0,245,255,0.2);
+            border: 1px solid rgba(0,245,255,0.3);
+            border-radius: 16px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .hashtag-chip:hover {
+            background: rgba(0,245,255,0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Music Selector */
+        .music-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .music-item {
+            padding: 12px 16px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .music-item:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: #00F5FF;
+        }
+
+        .music-item.selected {
+            border-color: #00F5FF;
+            background: rgba(0,245,255,0.1);
+        }
+
+        .music-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #00F5FF, #FF2D95);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .music-info {
+            flex: 1;
+        }
+
+        .music-name {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .music-artist {
+            font-size: 12px;
+            opacity: 0.6;
+            margin-top: 2px;
+        }
+
+        /* Tips */
+        .tips-section {
+            background: rgba(0,245,255,0.1);
+            border: 1px solid rgba(0,245,255,0.2);
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 24px;
+        }
+
+        .tips-title {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tips-list {
+            font-size: 13px;
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        .tips-list li {
+            margin-left: 20px;
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="create-header">
+        <button class="header-btn cancel" onclick="goBack()">Annulla</button>
+        <div class="header-title">Nuova Color Story</div>
+        <button class="header-btn publish" id="publishBtn" onclick="publishPost()">Pubblica</button>
+    </div>
+
+    <!-- Main Content -->
+    <div class="create-content">
+        <!-- Preview -->
+        <div class="preview-container" id="previewContainer">
+            <div class="preview-gradient-selector">
+                <div class="gradient-option active" data-gradient="0" onclick="selectGradient(0)"></div>
+                <div class="gradient-option" data-gradient="1" onclick="selectGradient(1)"></div>
+                <div class="gradient-option" data-gradient="2" onclick="selectGradient(2)"></div>
+                <div class="gradient-option" data-gradient="3" onclick="selectGradient(3)"></div>
+                <div class="gradient-option" data-gradient="4" onclick="selectGradient(4)"></div>
+            </div>
+            <div class="preview-text" id="previewText">La tua palette apparirà qui...</div>
+            <div class="preview-music" id="previewMusic" style="display: none;">
+                <span>♪</span>
+                <span id="previewMusicName">Nessuna musica selezionata</span>
+            </div>
+        </div>
+
+        <!-- Form -->
+        <form class="form-section" id="createForm" onsubmit="return false;">
+            <div class="form-group">
+                <label class="form-label">Descrivi la tua palette</label>
+                <textarea class="form-input" id="description" 
+                          placeholder="Racconta l'ispirazione dietro i tuoi colori... 🎨✨" 
+                          maxlength="500"
+                          oninput="updatePreview()"></textarea>
+                <div class="char-counter" id="charCounter">0/500</div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Hashtag popolari</label>
+                <div class="hashtag-suggestions">
+                    <div class="hashtag-chip" onclick="addHashtag('#arte')">#arte</div>
+                    <div class="hashtag-chip" onclick="addHashtag('#colori')">#colori</div>
+                    <div class="hashtag-chip" onclick="addHashtag('#creatività')">#creatività</div>
+                    <div class="hashtag-chip" onclick="addHashtag('#design')">#design</div>
+                    <div class="hashtag-chip" onclick="addHashtag('#tintme')">#tintme</div>
+                    <div class="hashtag-chip" onclick="addHashtag('#tutorial')">#tutorial</div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Musica di sottofondo (opzionale)</label>
+                <div class="music-list">
+                    <div class="music-item" onclick="selectMusic('Original Audio', 'TINTME')">
+                        <div class="music-icon">🎵</div>
+                        <div class="music-info">
+                            <div class="music-name">Original Audio</div>
+                            <div class="music-artist">TINTME</div>
+                        </div>
+                    </div>
+                    <div class="music-item" onclick="selectMusic('Chill Vibes', 'Lofi Beats')">
+                        <div class="music-icon">🎶</div>
+                        <div class="music-info">
+                            <div class="music-name">Chill Vibes</div>
+                            <div class="music-artist">Lofi Beats</div>
+                        </div>
+                    </div>
+                    <div class="music-item" onclick="selectMusic('Creative Flow', 'Ambient')">
+                        <div class="music-icon">🎼</div>
+                        <div class="music-info">
+                            <div class="music-name">Creative Flow</div>
+                            <div class="music-artist">Ambient</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tips-section">
+                <div class="tips-title">
+                    <span>💡</span>
+                    <span>Consigli per una Color Story di successo</span>
+                </div>
+                <ul class="tips-list">
+                    <li>Spiega la teoria dei colori dietro la tua palette</li>
+                    <li>Condividi l'ispirazione (natura, arte, emozioni)</li>
+                    <li>Usa hashtag relativi ai colori e mood</li>
+                    <li>Sperimenta con combinazioni uniche di gradienti</li>
+                </ul>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        const gradients = [
+            'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+            'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+            'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
+            'linear-gradient(135deg, #fa709a 0%, #fee140 100%)',
+            'linear-gradient(135deg, #30cfd0 0%, #330867 100%)'
+        ];
+
+        let selectedGradient = 0;
+        let selectedMusic = null;
+
+        function updatePreview() {
+            const description = document.getElementById('description').value;
+            const previewText = document.getElementById('previewText');
+            const charCounter = document.getElementById('charCounter');
+            const publishBtn = document.getElementById('publishBtn');
+
+            previewText.textContent = description || 'La tua palette apparirà qui...';
+            charCounter.textContent = description.length + '/500';
+            
+            if (description.length > 450) {
+                charCounter.classList.add('warning');
+            } else {
+                charCounter.classList.remove('warning');
+            }
+
+            publishBtn.disabled = description.trim().length === 0;
+        }
+
+        function selectGradient(index) {
+            selectedGradient = index;
+            const container = document.getElementById('previewContainer');
+            container.style.background = gradients[index];
+
+            document.querySelectorAll('.gradient-option').forEach((opt, i) => {
+                opt.classList.toggle('active', i === index);
+            });
+        }
+
+        function selectMusic(name, artist) {
+            selectedMusic = name;
+            const previewMusic = document.getElementById('previewMusic');
+            const previewMusicName = document.getElementById('previewMusicName');
+            
+            previewMusic.style.display = 'flex';
+            previewMusicName.textContent = name + ' - ' + artist;
+
+            document.querySelectorAll('.music-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+            event.currentTarget.classList.add('selected');
+        }
+
+        function addHashtag(tag) {
+            const description = document.getElementById('description');
+            const currentValue = description.value;
+            
+            if (!currentValue.includes(tag)) {
+                description.value = currentValue + (currentValue.endsWith(' ') ? '' : ' ') + tag + ' ';
+                updatePreview();
+            }
+        }
+
+        function publishPost() {
+            const description = document.getElementById('description').value.trim();
+            
+            if (!description) {
+                alert('Inserisci una descrizione per la tua Color Story!');
+                return;
+            }
+
+            const postData = {
+                description: description,
+                gradient: selectedGradient,
+                musicTrack: selectedMusic
+            };
+
+            fetch('/social/create', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(postData)
+            })
+            .then(response => response.json())
+            .then(data => {
+                alert('Color Story pubblicata con successo! 🌈');
+                location.href = '/social';
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Errore nella pubblicazione della Color Story');
+            });
+        }
+
+        function goBack() {
+            if (confirm('Sei sicuro di voler annullare? Le modifiche andranno perse.')) {
+                window.history.back();
+            }
+        }
+    </script>
+</body>
+</html>

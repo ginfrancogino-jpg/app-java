@@ -4,6 +4,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
+<?import javafx.scene.web.WebView?>
 
 <BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
             fx:controller="com.tintme.desktop.MainController"
@@ -155,6 +156,55 @@
             <!-- Quiz Tab -->
             <Tab text="🎓 Quiz">
                 <fx:include source="quiz.fxml"/>
+            </Tab>
+            
+            <!-- Dashboard Tab -->
+            <Tab fx:id="dashboardTab" text="📊 Dashboard">
+                <VBox fx:id="dashboardWebView" styleClass="web-container" VBox.vgrow="ALWAYS">
+                    <WebView VBox.vgrow="ALWAYS"/>
+                </VBox>
+            </Tab>
+            
+            <!-- Vulnerability Tab -->
+            <Tab fx:id="vulnerabilityTab" text="💜 Spazio Autentico">
+                <VBox fx:id="vulnerabilityWebView" styleClass="web-container" VBox.vgrow="ALWAYS">
+                    <WebView VBox.vgrow="ALWAYS"/>
+                </VBox>
+            </Tab>
+            
+            <!-- Creative Studio Tab -->
+            <Tab fx:id="creativeTab" text="🎨 Creative Studio">
+                <VBox fx:id="creativeWebView" styleClass="web-container" VBox.vgrow="ALWAYS">
+                    <WebView VBox.vgrow="ALWAYS"/>
+                </VBox>
+            </Tab>
+            
+            <!-- Kindness Wall Tab -->
+            <Tab fx:id="kindnessTab" text="💝 Muro della Gentilezza">
+                <VBox fx:id="kindnessWebView" styleClass="web-container" VBox.vgrow="ALWAYS">
+                    <WebView VBox.vgrow="ALWAYS"/>
+                </VBox>
+            </Tab>
+            
+            <!-- Challenges Tab -->
+            <Tab fx:id="challengesTab" text="🏆 Sfide">
+                <VBox fx:id="challengesWebView" styleClass="web-container" VBox.vgrow="ALWAYS">
+                    <WebView VBox.vgrow="ALWAYS"/>
+                </VBox>
+            </Tab>
+            
+            <!-- Color Profile Tab -->
+            <Tab fx:id="colorProfileTab" text="🌈 Profilo Colore">
+                <VBox fx:id="colorProfileWebView" styleClass="web-container" VBox.vgrow="ALWAYS">
+                    <WebView VBox.vgrow="ALWAYS"/>
+                </VBox>
+            </Tab>
+            
+            <!-- Leaderboard Tab -->
+            <Tab fx:id="leaderboardTab" text="🥇 Classifica">
+                <VBox fx:id="leaderboardWebView" styleClass="web-container" VBox.vgrow="ALWAYS">
+                    <WebView VBox.vgrow="ALWAYS"/>
+                </VBox>
             </Tab>
             
             <!-- Settings Tab -->

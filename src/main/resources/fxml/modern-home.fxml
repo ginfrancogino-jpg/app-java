@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.tintme.desktop.ModernHomeController"
+      styleClass="modern-root">
+    
+    <!-- HOME VIEW - Griglia di cartelle -->
+    <VBox fx:id="homeView" styleClass="home-container">
+        
+        <!-- Header -->
+        <HBox styleClass="header-bar" alignment="CENTER">
+            <padding>
+                <Insets top="20" right="30" bottom="20" left="30"/>
+            </padding>
+            
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <!-- Logo Image -->
+                <javafx.scene.image.ImageView fitHeight="50" fitWidth="50" preserveRatio="true">
+                    <image>
+                        <javafx.scene.image.Image url="@../images/tintme-logo.png"/>
+                    </image>
+                </javafx.scene.image.ImageView>
+                
+                <VBox alignment="CENTER_LEFT">
+                    <Label text="TINTME" styleClass="app-logo">
+                        <font><Font name="System Bold" size="32"/></font>
+                    </Label>
+                    <Label text="Scegli una sezione" styleClass="app-subtitle">
+                        <font><Font size="14"/></font>
+                    </Label>
+                </VBox>
+            </HBox>
+            
+            <Region HBox.hgrow="ALWAYS"/>
+            
+            <!-- Search Bar -->
+            <TextField fx:id="searchField" promptText="🔍 Cerca..." styleClass="search-field">
+                <font><Font size="14"/></font>
+            </TextField>
+        </HBox>
+        
+        <!-- Grid di Cartelle -->
+        <ScrollPane fitToWidth="true" styleClass="folders-scroll" VBox.vgrow="ALWAYS">
+            <padding>
+                <Insets top="20" right="40" bottom="20" left="40"/>
+            </padding>
+            
+            <GridPane fx:id="foldersGrid" hgap="30" vgap="30" styleClass="folders-grid" alignment="CENTER">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="200" prefWidth="250"/>
+                    <ColumnConstraints minWidth="200" prefWidth="250"/>
+                    <ColumnConstraints minWidth="200" prefWidth="250"/>
+                    <ColumnConstraints minWidth="200" prefWidth="250"/>
+                </columnConstraints>
+                
+                <!-- Dashboard -->
+                <VBox styleClass="folder-card" onMouseClicked="#openDashboard" 
+                      GridPane.columnIndex="0" GridPane.rowIndex="0">
+                    <Label text="📊" styleClass="folder-icon">
+                        <font><Font size="72"/></font>
+                    </Label>
+                    <Label text="Dashboard" styleClass="folder-title">
+                        <font><Font name="System Bold" size="20"/></font>
+                    </Label>
+                    <Label text="Panoramica completa" styleClass="folder-desc">
+                        <font><Font size="12"/></font>
+                    </Label>
+                </VBox>
+                
+                <!-- Chat Pubblica -->
+                <VBox styleClass="folder-card" onMouseClicked="#openChat"
+                      GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <Label text="💬" styleClass="folder-icon">
+                        <font><Font size="72"/></font>
+                    </Label>
+                    <Label text="Chat Pubblica" styleClass="folder-title">
+                        <font><Font name="System Bold" size="20"/></font>
+                    </Label>
+                    <Label text="Comunica con tutti" styleClass="folder-desc">
+                        <font><Font size="12"/></font>
+                    </Label>
+                </VBox>
+                
+                <!-- Chat Private -->
+                <VBox styleClass="folder-card" onMouseClicked="#openPrivateChat"
+                      GridPane.columnIndex="2" GridPane.rowIndex="0">
+                    <Label text="🔒" styleClass="folder-icon">
+                        <font><Font size="72"/></font>
+                    </Label>
+                    <Label text="Chat Private" styleClass="folder-title">
+                        <font><Font name="System Bold" size="20"/></font>
+                    </Label>
+                    <Label text="Messaggi riservati" styleClass="folder-desc">
+                        <font><Font size="12"/></font>
+                    </Label>
+                </VBox>
+                
+                <!-- Spazio Autentico -->
+                <VBox styleClass="folder-card" onMouseClicked="#openVulnerability"
+                      GridPane.columnIndex="3" GridPane.rowIndex="0">
+                    <Label text="💜" styleClass="folder-icon">
+                        <font><Font size="72"/></font>
+                    </Label>
+                    <Label text="Spazio Autentico" styleClass="folder-title">
+                        <font><Font name="System Bold" size="20"/></font>
+                    </Label>
+                    <Label text="Condividi emozioni" styleClass="folder-desc">
+                        <font><Font size="12"/></font>
+                    </Label>
+                </VBox>
+                
+                <!-- Creative Studio -->
+                <VBox styleClass="folder-card" onMouseClicked="#openCreative"
+                      GridPane.columnIndex="0" GridPane.rowIndex="1">
+                    <Label text="🎨" styleClass="folder-icon">
+                        <font><Font size="72"/></font>
+                    </Label>
+                    <Label text="Creative Studio" styleClass="folder-title">
+                        <font><Font name="System Bold" size="20"/></font>
+                    </Label>
+                    <Label text="Esprimi creatività" styleClass="folder-desc">
+                        <font><Font size="12"/></font>
+                    </Label>
+                </VBox>
+                
+                <!-- Muro Gentilezza -->
+                <VBox styleClass="folder-card" onMouseClicked="#openKindness"
+                      GridPane.columnIndex="1" GridPane.rowIndex="1">
+                    <Label text="💝" styleClass="folder-icon">
+                        <font><Font size="72"/></font>
+                    </Label>
+                    <Label text="Muro Gentilezza" styleClass="folder-title">
+                        <font><Font name="System Bold" size="20"/></font>
+                    </Label>
+                    <Label text="Messaggi positivi" styleClass="folder-desc">
+                        <font><Font size="12"/></font>
+                    </Label>
+                </VBox>
+                
+                <!-- Sfide -->
+                <VBox styleClass="folder-card" onMouseClicked="#openChallenges"
+                      GridPane.columnIndex="2" GridPane.rowIndex="1">
+                    <Label text="🏆" styleClass="folder-icon">
+                        <font><Font size="72"/></font>
+                    </Label>
+                    <Label text="Sfide" styleClass="folder-title">
+                        <font><Font name="System Bold" size="20"/></font>
+                    </Label>
+                    <Label text="Completa obiettivi" styleClass="folder-desc">
+                        <font><Font size="12"/></font>
+                    </Label>
+                </VBox>
+                
+                <!-- Quiz -->
+                <VBox styleClass="folder-card" onMouseClicked="#openQuiz"
+                      GridPane.columnIndex="3" GridPane.rowIndex="1">
+                    <Label text="🎓" styleClass="folder-icon">
+                        <font><Font size="72"/></font>
+                    </Label>
+                    <Label text="Quiz" styleClass="folder-title">
+                        <font><Font name="System Bold" size="20"/></font>
+                    </Label>
+                    <Label text="Metti alla prova" styleClass="folder-desc">
+                        <font><Font size="12"/></font>
+                    </Label>
+                </VBox>
+                
+                <!-- Leaderboard -->
+                <VBox styleClass="folder-card" onMouseClicked="#openLeaderboard"
+                      GridPane.columnIndex="0" GridPane.rowIndex="2">
+                    <Label text="🥇" styleClass="folder-icon">
+                        <font><Font size="72"/></font>
+                    </Label>
+                    <Label text="Classifica" styleClass="folder-title">
+                        <font><Font name="System Bold" size="20"/></font>
+                    </Label>
+                    <Label text="Top utenti" styleClass="folder-desc">
+                        <font><Font size="12"/></font>
+                    </Label>
+                </VBox>
+                
+                <!-- Social -->
+                <VBox styleClass="folder-card" onMouseClicked="#openSocial"
+                      GridPane.columnIndex="1" GridPane.rowIndex="2">
+                    <Label text="👥" styleClass="folder-icon">
+                        <font><Font size="72"/></font>
+                    </Label>
+                    <Label text="Social" styleClass="folder-title">
+                        <font><Font name="System Bold" size="20"/></font>
+                    </Label>
+                    <Label text="Connettiti" styleClass="folder-desc">
+                        <font><Font size="12"/></font>
+                    </Label>
+                </VBox>
+                
+                <!-- Widget Gallery -->
+                <VBox styleClass="folder-card" onMouseClicked="#openWidgets"
+                      GridPane.columnIndex="2" GridPane.rowIndex="2">
+                    <Label text="🎁" styleClass="folder-icon">
+                        <font><Font size="72"/></font>
+                    </Label>
+                    <Label text="Widget Gallery" styleClass="folder-title">
+                        <font><Font name="System Bold" size="20"/></font>
+                    </Label>
+                    <Label text="Esplora widget" styleClass="folder-desc">
+                        <font><Font size="12"/></font>
+                    </Label>
+                </VBox>
+                
+                <!-- Impostazioni -->
+                <VBox styleClass="folder-card" onMouseClicked="#openSettings"
+                      GridPane.columnIndex="3" GridPane.rowIndex="2">
+                    <Label text="⚙️" styleClass="folder-icon">
+                        <font><Font size="72"/></font>
+                    </Label>
+                    <Label text="Impostazioni" styleClass="folder-title">
+                        <font><Font name="System Bold" size="20"/></font>
+                    </Label>
+                    <Label text="Configura app" styleClass="folder-desc">
+                        <font><Font size="12"/></font>
+                    </Label>
+                </VBox>
+                
+            </GridPane>
+        </ScrollPane>
+        
+        <!-- Footer con azioni rapide -->
+        <HBox styleClass="footer-bar" alignment="CENTER" spacing="20">
+            <padding>
+                <Insets top="15" right="30" bottom="15" left="30"/>
+            </padding>
+            
+            <Label fx:id="userLabel" text="👤 Utente" styleClass="footer-label">
+                <font><Font name="System Bold" size="12"/></font>
+            </Label>
+            
+            <Region HBox.hgrow="ALWAYS"/>
+            
+            <Button text="ℹ️ Info" styleClass="footer-btn" onAction="#showInfo"/>
+            <Button text="🔔 Notifiche" styleClass="footer-btn" onAction="#showNotifications"/>
+            <Button text="🚪 Esci" styleClass="footer-btn-danger" onAction="#logout"/>
+        </HBox>
+    </VBox>
+    
+    <!-- SECTION VIEW - Vista dettaglio sezione -->
+    <BorderPane fx:id="sectionView" visible="false" managed="false" styleClass="section-container">
+        
+        <!-- Navigation Bar -->
+        <top>
+            <HBox styleClass="nav-bar" alignment="CENTER_LEFT" spacing="20">
+                <padding>
+                    <Insets top="15" right="25" bottom="15" left="25"/>
+                </padding>
+                
+                <Label fx:id="sectionTitle" text="Sezione" styleClass="section-title">
+                    <font><Font name="System Bold" size="22"/></font>
+                </Label>
+                
+                <Region HBox.hgrow="ALWAYS"/>
+                
+                <!-- Pulsante Back in alto a destra -->
+                <Button fx:id="backButton" text="←" styleClass="back-button" onAction="#returnHome">
+                    <font><Font name="System Bold" size="24"/></font>
+                </Button>
+            </HBox>
+        </top>
+        
+        <!-- Contenuto sezione -->
+        <center>
+            <StackPane fx:id="sectionContent" styleClass="section-content"/>
+        </center>
+        
+    </BorderPane>
+    
+</StackPane>

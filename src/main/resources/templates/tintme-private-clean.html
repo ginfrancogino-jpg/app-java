@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Privata - TINTME</title>
+    <link rel="stylesheet" th:href="@{/css/tintme-global.css}">
+    <link rel="stylesheet" th:href="@{/css/tintme-styles.css}">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1E3C72 0%, #2A5298 100%);
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .main-container {
+            display: flex;
+            height: 100vh;
+            width: 100%;
+        }
+
+        /* PAGINA CONTATTI */
+        .contacts-page {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.98);
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s ease;
+        }
+
+        .contacts-page.hidden {
+            display: none;
+        }
+
+        .contacts-header {
+            background: linear-gradient(135deg, #1E3C72, #2A5298);
+            color: white;
+            padding: 25px;
+            border-bottom: 3px solid #FF6F61;
+        }
+
+        .contacts-header h1 {
+            margin: 0 0 20px 0;
+            font-size: 1.8rem;
+        }
+
+        .invite-section {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 12px;
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+        }
+
+        .invite-section h3 {
+            margin: 0 0 10px 0;
+            font-size: 1.1rem;
+            color: #FF6F61;
+        }
+
+        .invite-link-container {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .invite-link {
+            flex: 1;
+            padding: 10px 15px;
+            background: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: #1E3C72;
+            font-weight: 600;
+        }
+
+        .copy-button {
+            padding: 10px 20px;
+            background: #FF6F61;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .copy-button:hover {
+            background: #FF8A80;
+            transform: translateY(-2px);
+        }
+
+        .contacts-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .contact-card {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            margin-bottom: 12px;
+            background: white;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .contact-card:hover {
+            transform: translateX(8px);
+            border-color: #FF6F61;
+            box-shadow: 0 4px 16px rgba(255, 111, 97, 0.3);
+        }
+
+        .contact-avatar {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FF6F61, #FF8A80);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 15px;
+            font-size: 1.4rem;
+            flex-shrink: 0;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-info h4 {
+            margin: 0 0 5px 0;
+            color: #1E3C72;
+            font-size: 1.1rem;
+        }
+
+        .contact-info p {
+            margin: 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .status-online {
+            color: #4CAF50;
+            font-weight: 600;
+        }
+
+        .status-offline {
+            color: #999;
+        }
+
+        /* PAGINA CHAT */
+        .chat-page {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.98);
+            display: none;
+            flex-direction: column;
+        }
+
+        .chat-page.active {
+            display: flex;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #1E3C72, #2A5298);
+            color: white;
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 3px solid #FF6F61;
+            min-height: 70px;
+        }
+
+        .chat-header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex: 1;
+        }
+
+        .back-button {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+
+        .chat-user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .chat-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FF6F61, #FF8A80);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .chat-user-details h3 {
+            margin: 0;
+            font-size: 1.2rem;
+        }
+
+        .chat-user-details p {
+            margin: 3px 0 0 0;
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .chat-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .action-button {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid white;
+            color: white;
+            cursor: pointer;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .action-button:hover {
+            background: #FF6F61;
+            transform: scale(1.1);
+        }
+
+        .messages-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            background: #f8f9fa;
+        }
+
+        .message-bubble {
+            max-width: 70%;
+            margin-bottom: 15px;
+            padding: 12px 18px;
+            border-radius: 18px;
+            word-wrap: break-word;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message-bubble.own {
+            background: linear-gradient(135deg, #FF6F61, #FF8A80);
+            color: white;
+            margin-left: auto;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message-bubble.other {
+            background: white;
+            color: #333;
+            border: 2px solid #1E3C72;
+            border-bottom-left-radius: 4px;
+        }
+
+        .message-sender {
+            font-weight: bold;
+            font-size: 0.85rem;
+            margin-bottom: 4px;
+            opacity: 0.9;
+        }
+
+        .message-text {
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
+        .input-container {
+            display: flex;
+            padding: 20px;
+            background: white;
+            border-top: 2px solid #FF6F61;
+            gap: 10px;
+        }
+
+        #messageInput {
+            flex: 1;
+            padding: 12px 18px;
+            border: 2px solid #1E3C72;
+            border-radius: 25px;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        #messageInput:focus {
+            border-color: #FF6F61;
+            box-shadow: 0 0 0 3px rgba(255, 111, 97, 0.1);
+        }
+
+        #sendButton {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #FF6F61, #FF8A80);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        #sendButton:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 111, 97, 0.4);
+        }
+
+        #sendButton:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <!-- PAGINA CONTATTI -->
+        <div class="contacts-page" id="contactsPage">
+            <div class="contacts-header">
+                <h1>💬 Chat Privata</h1>
+                <div class="invite-section">
+                    <h3>🔗 Invita Amici</h3>
+                    <div class="invite-link-container">
+                        <input type="text" class="invite-link" id="inviteLink" 
+                               th:value="${inviteLink != null ? inviteLink : 'https://tintme.app/invite/XXXXXXXX'}" readonly>
+                        <button class="copy-button" onclick="copyInviteLink()">Copia Link</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contacts-list">
+                <div class="contact-card" onclick="openChat('Mario Rossi', 'MR', 'online')">
+                    <div class="contact-avatar">MR</div>
+                    <div class="contact-info">
+                        <h4>Mario Rossi</h4>
+                        <p class="status-online">● Online</p>
+                    </div>
+                </div>
+                <div class="contact-card" onclick="openChat('Giulia Bianchi', 'GB', 'online')">
+                    <div class="contact-avatar">GB</div>
+                    <div class="contact-info">
+                        <h4>Giulia Bianchi</h4>
+                        <p class="status-online">● Online</p>
+                    </div>
+                </div>
+                <div class="contact-card" onclick="openChat('Luca Verdi', 'LV', 'offline')">
+                    <div class="contact-avatar">LV</div>
+                    <div class="contact-info">
+                        <h4>Luca Verdi</h4>
+                        <p class="status-offline">Offline - 2h fa</p>
+                    </div>
+                </div>
+                <div class="contact-card" onclick="openChat('Anna Neri', 'AN', 'online')">
+                    <div class="contact-avatar">AN</div>
+                    <div class="contact-info">
+                        <h4>Anna Neri</h4>
+                        <p class="status-online">● Online</p>
+                    </div>
+                </div>
+                <div class="contact-card" onclick="openChat('Paolo Gialli', 'PG', 'offline')">
+                    <div class="contact-avatar">PG</div>
+                    <div class="contact-info">
+                        <h4>Paolo Gialli</h4>
+                        <p class="status-offline">Offline - 1 giorno fa</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGINA CHAT -->
+        <div class="chat-page" id="chatPage">
+            <div class="chat-header">
+                <div class="chat-header-left">
+                    <button class="back-button" onclick="backToContacts()">←</button>
+                    <div class="chat-user-info">
+                        <div class="chat-avatar" id="chatAvatar">MR</div>
+                        <div class="chat-user-details">
+                            <h3 id="chatUsername">Mario Rossi</h3>
+                            <p id="chatStatus">● Online</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-actions">
+                    <button class="action-button" onclick="startVideoCall()" title="Videochiamata">📹</button>
+                    <button class="action-button" onclick="startVoiceCall()" title="Chiamata vocale">📞</button>
+                </div>
+            </div>
+
+            <div class="messages-container" id="messagesContainer">
+                <div class="message-bubble other">
+                    <div class="message-sender">Mario Rossi</div>
+                    <div class="message-text">Ciao! Come stai?</div>
+                </div>
+                <div class="message-bubble own">
+                    <div class="message-text">Tutto bene, grazie! Tu?</div>
+                </div>
+                <div class="message-bubble other">
+                    <div class="message-sender">Mario Rossi</div>
+                    <div class="message-text">Benissimo! Hai visto il nuovo progetto?</div>
+                </div>
+            </div>
+
+            <div class="input-container">
+                <input type="text" id="messageInput" placeholder="Scrivi un messaggio...">
+                <button id="sendButton">Invia</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentChat = null;
+
+        function openChat(username, avatar, status) {
+            currentChat = username;
+            document.getElementById('chatUsername').textContent = username;
+            document.getElementById('chatAvatar').textContent = avatar;
+            document.getElementById('chatStatus').textContent = status === 'online' ? '● Online' : 'Offline';
+            document.getElementById('chatStatus').className = status === 'online' ? 'status-online' : 'status-offline';
+            
+            // Nascondi contatti, mostra chat
+            document.getElementById('contactsPage').classList.add('hidden');
+            document.getElementById('chatPage').classList.add('active');
+            
+            // Carica messaggi (esempio)
+            loadMessages(username);
+        }
+
+        function backToContacts() {
+            document.getElementById('contactsPage').classList.remove('hidden');
+            document.getElementById('chatPage').classList.remove('active');
+            currentChat = null;
+        }
+
+        function loadMessages(username) {
+            const messagesContainer = document.getElementById('messagesContainer');
+            messagesContainer.innerHTML = `
+                <div class="message-bubble other">
+                    <div class="message-sender">${username}</div>
+                    <div class="message-text">Ciao! Come stai?</div>
+                </div>
+                <div class="message-bubble own">
+                    <div class="message-text">Tutto bene, grazie! Tu?</div>
+                </div>
+            `;
+        }
+
+        function startVideoCall() {
+            alert('Avvio videochiamata con ' + currentChat);
+        }
+
+        function startVoiceCall() {
+            alert('Avvio chiamata vocale con ' + currentChat);
+        }
+
+        function copyInviteLink() {
+            const inviteLink = document.getElementById('inviteLink');
+            inviteLink.select();
+            document.execCommand('copy');
+            alert('Link copiato negli appunti!');
+        }
+
+        document.getElementById('sendButton').addEventListener('click', function() {
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+            
+            if (message) {
+                const messagesContainer = document.getElementById('messagesContainer');
+                const messageBubble = document.createElement('div');
+                messageBubble.className = 'message-bubble own';
+                messageBubble.innerHTML = `<div class="message-text">${message}</div>`;
+                messagesContainer.appendChild(messageBubble);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                input.value = '';
+            }
+        });
+
+        document.getElementById('messageInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('sendButton').click();
+            }
+        });
+    </script>
+</body>
+</html>

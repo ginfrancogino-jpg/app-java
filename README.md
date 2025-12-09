@@ -10,7 +10,7 @@
 
 ## 🚀 Overview
 
-**TINTME™** is a proprietary Java-based desktop application that provides a comprehensive platform for real-time communication and widget management. Built with Spring Boot and JavaFX, it offers a modern, secure, and feature-rich user experience.
+**TINTME™** is a proprietary Java-based desktop application that provides a comprehensive platform for creative color-focused social interaction and real-time communication. Built with Spring Boot and JavaFX, it offers a modern, secure, and feature-rich user experience centered around color expression and artistic collaboration.
 
 **Official Website**: https://www.tintme.com  
 **Owner**: Gabriele  

@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      spacing="20" styleClass="content-area"
+      stylesheets="@../css/futuristic-theme.css">
+    
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+    
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="15">
+        <Label text="🎨 WIDGET GALLERY" styleClass="title-large"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="➕ Crea Widget" styleClass="primary-button"/>
+    </HBox>
+    
+    <!-- Filter Tabs -->
+    <HBox spacing="10">
+        <ToggleGroup fx:id="widgetFilter"/>
+        <ToggleButton text="🔥 Tutti" toggleGroup="$widgetFilter" selected="true" styleClass="secondary-button"/>
+        <ToggleButton text="⭐ I Miei" toggleGroup="$widgetFilter" styleClass="secondary-button"/>
+        <ToggleButton text="📈 Popolari" toggleGroup="$widgetFilter" styleClass="secondary-button"/>
+        <ToggleButton text="🆕 Recenti" toggleGroup="$widgetFilter" styleClass="secondary-button"/>
+    </HBox>
+    
+    <!-- Widget Grid -->
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="scroll-pane">
+        <GridPane fx:id="widgetGrid" styleClass="widget-gallery-grid" hgap="20" vgap="20">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            
+            <!-- Example Widget Card (Row 0, Col 0) -->
+            <VBox spacing="12" styleClass="widget-card" GridPane.rowIndex="0" GridPane.columnIndex="0"
+                  prefWidth="280" prefHeight="320">
+                
+                <!-- Widget Preview -->
+                <StackPane style="-fx-background-color: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+                                  -fx-background-radius: 10; -fx-min-height: 150px;">
+                    <Label text="🎯" style="-fx-font-size: 60px;"/>
+                </StackPane>
+                
+                <!-- Widget Info -->
+                <VBox spacing="8">
+                    <Label text="Task Tracker Pro" textFill="white" 
+                           style="-fx-font-weight: bold; -fx-font-size: 15px;"/>
+                    
+                    <Label text="Organizza le tue attività con stile" textFill="#9ca3af" 
+                           wrapText="true" style="-fx-font-size: 12px;"/>
+                    
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="👤 Gabriele" textFill="#9ca3af" style="-fx-font-size: 11px;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label text="⭐ 4.8" textFill="#ffd700" style="-fx-font-size: 11px; -fx-font-weight: bold;"/>
+                    </HBox>
+                    
+                    <HBox spacing="10">
+                        <Button text="➕ Aggiungi" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="widget-add-button"/>
+                        <Button text="👁️" styleClass="secondary-button" style="-fx-min-width: 45px;"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+            
+            <!-- Example Widget Card 2 (Row 0, Col 1) -->
+            <VBox spacing="12" styleClass="widget-card" GridPane.rowIndex="0" GridPane.columnIndex="1"
+                  prefWidth="280" prefHeight="320">
+                
+                <StackPane style="-fx-background-color: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); 
+                                  -fx-background-radius: 10; -fx-min-height: 150px;">
+                    <Label text="💬" style="-fx-font-size: 60px;"/>
+                </StackPane>
+                
+                <VBox spacing="8">
+                    <Label text="Quick Notes" textFill="white" 
+                           style="-fx-font-weight: bold; -fx-font-size: 15px;"/>
+                    
+                    <Label text="Appunti veloci sempre a portata di mano" textFill="#9ca3af" 
+                           wrapText="true" style="-fx-font-size: 12px;"/>
+                    
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="👤 User123" textFill="#9ca3af" style="-fx-font-size: 11px;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label text="⭐ 4.5" textFill="#ffd700" style="-fx-font-size: 11px; -fx-font-weight: bold;"/>
+                    </HBox>
+                    
+                    <HBox spacing="10">
+                        <Button text="➕ Aggiungi" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="widget-add-button"/>
+                        <Button text="👁️" styleClass="secondary-button" style="-fx-min-width: 45px;"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+            
+            <!-- Example Widget Card 3 (Row 0, Col 2) -->
+            <VBox spacing="12" styleClass="widget-card" GridPane.rowIndex="0" GridPane.columnIndex="2"
+                  prefWidth="280" prefHeight="320">
+                
+                <StackPane style="-fx-background-color: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); 
+                                  -fx-background-radius: 10; -fx-min-height: 150px;">
+                    <Label text="📊" style="-fx-font-size: 60px;"/>
+                </StackPane>
+                
+                <VBox spacing="8">
+                    <Label text="Analytics Dashboard" textFill="white" 
+                           style="-fx-font-weight: bold; -fx-font-size: 15px;"/>
+                    
+                    <Label text="Monitora le tue statistiche in tempo reale" textFill="#9ca3af" 
+                           wrapText="true" style="-fx-font-size: 12px;"/>
+                    
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="👤 DataPro" textFill="#9ca3af" style="-fx-font-size: 11px;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label text="⭐ 4.9" textFill="#ffd700" style="-fx-font-size: 11px; -fx-font-weight: bold;"/>
+                    </HBox>
+                    
+                    <HBox spacing="10">
+                        <Button text="➕ Aggiungi" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="widget-add-button"/>
+                        <Button text="👁️" styleClass="secondary-button" style="-fx-min-width: 45px;"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+            
+            <!-- More widget cards will be added dynamically -->
+            
+        </GridPane>
+    </ScrollPane>
+    
+</VBox>

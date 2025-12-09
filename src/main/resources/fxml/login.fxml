@@ -34,6 +34,16 @@
                 <Insets top="30" right="30" bottom="30" left="30"/>
             </padding>
             
+            <!-- Campo Email (visibile solo in registrazione) -->
+            <VBox fx:id="emailContainer" spacing="5" visible="false" managed="false">
+                <Label text="Email:">
+                    <font>
+                        <Font name="System Bold" size="14"/>
+                    </font>
+                </Label>
+                <TextField fx:id="emailField" promptText="tuo@email.com" styleClass="text-input"/>
+            </VBox>
+            
             <Label text="Username:">
                 <font>
                     <Font name="System Bold" size="14"/>
@@ -47,6 +57,16 @@
                 </font>
             </Label>
             <PasswordField fx:id="passwordField" promptText="Inserisci password" styleClass="text-input"/>
+            
+            <!-- Campo Conferma Password (visibile solo in registrazione) -->
+            <VBox fx:id="confirmPasswordContainer" spacing="5" visible="false" managed="false">
+                <Label text="Conferma Password:">
+                    <font>
+                        <Font name="System Bold" size="14"/>
+                    </font>
+                </Label>
+                <PasswordField fx:id="confirmPasswordField" promptText="Conferma password" styleClass="text-input"/>
+            </VBox>
             
             <CheckBox fx:id="rememberMeCheckBox" text="Ricordami" selected="true" styleClass="remember-checkbox">
                 <font>

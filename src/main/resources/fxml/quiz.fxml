@@ -9,6 +9,11 @@
       fx:controller="com.tintme.desktop.QuizController"
       spacing="15" styleClass="quiz-container">
     
+    <fx:define>
+        <ToggleGroup fx:id="categoryToggleGroup"/>
+        <ToggleGroup fx:id="answerToggleGroup"/>
+    </fx:define>
+    
     <padding>
         <Insets top="15" right="15" bottom="15" left="15"/>
     </padding>
@@ -37,7 +42,6 @@
                 <Font name="System Bold" size="14"/>
             </font>
         </Label>
-        <ToggleGroup fx:id="categoryToggleGroup"/>
         <RadioButton fx:id="scolasticaRadio" text="📚 Scolastica" toggleGroup="$categoryToggleGroup" selected="true">
             <font>
                 <Font size="13"/>
@@ -92,7 +96,6 @@
         
         <!-- Answer Options -->
         <VBox spacing="10" fx:id="optionsBox">
-            <ToggleGroup fx:id="answerToggleGroup"/>
             
             <RadioButton fx:id="option1Radio" toggleGroup="$answerToggleGroup" 
                          wrapText="true" styleClass="quiz-option">

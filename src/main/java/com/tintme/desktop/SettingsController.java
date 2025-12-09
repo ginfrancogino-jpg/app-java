@@ -7,6 +7,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.VBox;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -46,6 +47,8 @@ public class SettingsController {
     @FXML private Label lastLoginLabel;
     @FXML private Label roleLabel;
     @FXML private Button deleteAccountButton;
+    @FXML private VBox lightThemeBox;
+    @FXML private VBox darkThemeBox;
     
     @Autowired
     private tintmeUserRepositoryApp userRepository;
@@ -65,10 +68,11 @@ public class SettingsController {
         changeProfileImageButton.setOnAction(event -> handleChangeProfileImage());
         saveProfileButton.setOnAction(event -> handleSaveProfile());
         verifyEmailButton.setOnAction(event -> handleVerifyEmail());
-        verifyPhoneButton.setOnAction(event -> handleVerifyPhone());
-        themeToggle.setOnAction(event -> handleThemeChange());
         changePasswordButton.setOnAction(event -> handleChangePassword());
         deleteAccountButton.setOnAction(event -> handleDeleteAccount());
+        
+        // Aggiorna stile tema iniziale
+        updateThemeSelection("LIGHT");
     }
     
     public void setCurrentUser(tintmeUserApp user) {
@@ -103,14 +107,9 @@ public class SettingsController {
                 phoneVerifiedLabel.setVisible(currentUser.getPhoneVerified());
             }
             
-            // Tema
-            if ("DARK".equals(currentUser.getTheme())) {
-                themeToggle.setSelected(true);
-                themeToggle.setText("☀️ Chiaro");
-            } else {
-                themeToggle.setSelected(false);
-                themeToggle.setText("🌙 Scuro");
-            }
+            // Tema - aggiorna selezione visuale
+            String theme = currentUser.getTheme() != null ? currentUser.getTheme() : "LIGHT";
+            updateThemeSelection(theme);
             
             // Immagine profilo
             if (currentUser.getProfileImagePath() != null) {
@@ -246,6 +245,36 @@ public class SettingsController {
         currentUser.setPhoneVerified(true);
         userRepository.save(currentUser);
         phoneVerifiedLabel.setVisible(true);
+    }
+    
+    @FXML
+    private void selectLightTheme() {
+        currentUser.setTheme("LIGHT");
+        userRepository.save(currentUser);
+        updateThemeSelection("LIGHT");
+        applyLightTheme();
+        showAlert("Tema Chiaro", "Il tema chiaro è stato applicato!", Alert.AlertType.INFORMATION);
+    }
+    
+    @FXML
+    private void selectDarkTheme() {
+        currentUser.setTheme("DARK");
+        userRepository.save(currentUser);
+        updateThemeSelection("DARK");
+        applyDarkTheme();
+        showAlert("Tema Scuro", "Il tema scuro è stato applicato!", Alert.AlertType.INFORMATION);
+    }
+    
+    private void updateThemeSelection(String theme) {
+        if ("DARK".equals(theme)) {
+            // Tema scuro selezionato
+            darkThemeBox.setStyle("-fx-background-color: #2d2d2d; -fx-background-radius: 10; -fx-padding: 20; -fx-cursor: hand; -fx-border-color: #FF6F61; -fx-border-width: 3; -fx-border-radius: 10;");
+            lightThemeBox.setStyle("-fx-background-color: white; -fx-background-radius: 10; -fx-padding: 20; -fx-cursor: hand;");
+        } else {
+            // Tema chiaro selezionato
+            lightThemeBox.setStyle("-fx-background-color: white; -fx-background-radius: 10; -fx-padding: 20; -fx-cursor: hand; -fx-border-color: #1E3C72; -fx-border-width: 3; -fx-border-radius: 10;");
+            darkThemeBox.setStyle("-fx-background-color: #2d2d2d; -fx-background-radius: 10; -fx-padding: 20; -fx-cursor: hand;");
+        }
     }
     
     private void handleThemeChange() {

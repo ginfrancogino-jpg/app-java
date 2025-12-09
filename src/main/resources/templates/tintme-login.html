@@ -2,91 +2,217 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Login - tintme</title>
-    <link rel="stylesheet" href="/css/tintme-styles.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - TintMe</title>
+    <link rel="stylesheet" href="/css/tintme-global.css">
     <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--mood-gioia) 0%, var(--mood-amore) 50%, var(--mood-ispirazione) 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        body::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: float 20s ease-in-out infinite;
+        }
+        
         .login-container {
-            max-width: 400px;
-            margin: 100px auto;
-            padding: 30px;
-            border: 2px solid rgba(0, 128, 0, 0.3);
-            border-radius: 10px;
-            background: rgba(0, 255, 0, 0.05);
-            box-shadow: 0 4px 12px rgba(0, 128, 0, 0.2);
+            position: relative;
+            z-index: 1;
+            max-width: 450px;
+            width: 90%;
+            padding: 3rem;
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            box-shadow: var(--shadow-lg);
+            animation: slideIn 0.6s ease;
         }
-        .login-container h2 {
+        
+        .login-header {
             text-align: center;
-            color: #2d5016;
-            margin-bottom: 30px;
+            margin-bottom: 2rem;
         }
+        
+        .login-header .logo {
+            font-size: 4rem;
+            margin-bottom: 0.5rem;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        .login-header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--mood-gioia), var(--mood-amore));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .login-header p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        
+        .error-message {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #ef4444;
+            padding: 1rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-weight: 500;
+            animation: slideIn 0.3s ease;
+        }
+        
         .form-group {
-            margin-bottom: 20px;
+            margin-bottom: 1.5rem;
         }
+        
         .form-group label {
             display: block;
-            margin-bottom: 8px;
-            color: #2d5016;
-            font-weight: bold;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-primary);
         }
+        
+        .input-wrapper {
+            position: relative;
+        }
+        
+        .input-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.2rem;
+            opacity: 0.6;
+        }
+        
         .form-group input {
             width: 100%;
-            padding: 10px;
-            border: 2px solid rgba(0, 128, 0, 0.3);
-            border-radius: 5px;
-            font-size: 16px;
+            padding: 1rem 1rem 1rem 3rem;
+            border: 2px solid var(--glass-border);
+            border-radius: 12px;
+            font-size: 1rem;
             box-sizing: border-box;
-        }
-        .form-group input:focus {
-            outline: none;
-            border-color: rgba(0, 180, 0, 0.6);
-        }
-        .login-button {
-            width: 100%;
-            padding: 12px;
-            background: rgba(0, 180, 0, 0.8);
-            color: white;
-            border: none;
-            border-radius: 5px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
             transition: all 0.3s ease;
         }
-        .login-button:hover {
-            background: rgba(0, 200, 0, 0.9);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(0, 180, 0, 0.3);
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--mood-gioia);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 0 4px rgba(255, 215, 0, 0.1);
         }
-        .error-message {
-            background: rgba(255, 0, 0, 0.1);
-            border: 2px solid rgba(255, 0, 0, 0.3);
-            color: #d32f2f;
-            padding: 10px;
-            border-radius: 5px;
-            margin-bottom: 20px;
+        
+        .form-group input::placeholder {
+            color: var(--text-tertiary);
+        }
+        
+        .login-button {
+            width: 100%;
+            padding: 1.2rem;
+            background: linear-gradient(135deg, var(--mood-gioia), var(--mood-amore));
+            color: var(--bg-primary);
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-md);
+            margin-top: 0.5rem;
+        }
+        
+        .login-button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .login-button:active {
+            transform: translateY(0);
+        }
+        
+        .login-footer {
             text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--glass-border);
+        }
+        
+        .login-footer p {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+        
+        .login-footer a {
+            color: var(--mood-gioia);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        
+        .login-footer a:hover {
+            color: var(--mood-amore);
         }
     </style>
 </head>
 <body>
     <div class="login-container">
-        <h2>🔐 Accedi a tintme</h2>
+        <div class="login-header">
+            <div class="logo">🎨</div>
+            <h1>TintMe</h1>
+            <p>Entra nel tuo spazio emotivo</p>
+        </div>
         
-        <div th:if="${error}" class="error-message" th:text="${error}"></div>
+        <div th:if="${error}" class="error-message">
+            <span th:text="${error}"></span>
+        </div>
         
         <form method="POST" action="/login">
             <div class="form-group">
-                <label for="username">Username:</label>
-                <input type="text" id="username" name="username" required autofocus>
+                <label for="username">Username</label>
+                <div class="input-wrapper">
+                    <span class="input-icon">👤</span>
+                    <input type="text" id="username" name="username" placeholder="Inserisci il tuo username" required autofocus>
+                </div>
             </div>
             
             <div class="form-group">
-                <label for="password">Password:</label>
-                <input type="password" id="password" name="password" required>
+                <label for="password">Password</label>
+                <div class="input-wrapper">
+                    <span class="input-icon">🔒</span>
+                    <input type="password" id="password" name="password" placeholder="Inserisci la password" required>
+                </div>
             </div>
             
-            <button type="submit" class="login-button">Accedi</button>
+            <button type="submit" class="login-button">Accedi ✨</button>
         </form>
+        
+        <div class="login-footer">
+            <p>Non hai un account? <a href="/register">Registrati</a></p>
+            <p style="margin-top: 1rem; font-size: 0.75rem; opacity: 0.7;">© 2025 TintMe - Il tuo benessere emotivo</p>
+        </div>
     </div>
 </body>
 </html>

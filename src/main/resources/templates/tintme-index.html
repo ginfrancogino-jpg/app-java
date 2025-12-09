@@ -2,25 +2,311 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>tintme</title>
-    <link rel="stylesheet" href="/css/tintme-styles.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TintMe - Dashboard</title>
+    <link rel="stylesheet" href="/css/tintme-global.css">
+    <style>
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+        
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 0;
+        }
+        
+        .navbar-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+        
+        .navbar-brand span {
+            font-size: 2rem;
+        }
+        
+        .navbar-menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .navbar-menu a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+        }
+        
+        .navbar-menu a:hover {
+            color: var(--mood-gioia);
+            background: rgba(255, 215, 0, 0.1);
+        }
+        
+        .navbar-menu a.active {
+            color: var(--mood-gioia);
+            background: rgba(255, 215, 0, 0.15);
+        }
+        
+        .navbar-menu a.logout {
+            color: #ef4444;
+        }
+        
+        .navbar-menu a.logout:hover {
+            background: rgba(239, 68, 68, 0.1);
+        }
+        
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--mood-gioia) 0%, var(--mood-amore) 100%);
+            border-radius: 24px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-content h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--bg-primary);
+            margin-bottom: 1rem;
+        }
+        
+        .hero-content p {
+            font-size: 1.2rem;
+            color: rgba(26, 26, 26, 0.8);
+            margin-bottom: 2rem;
+        }
+        
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .section {
+            margin-bottom: 3rem;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        
+        .widget-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .widget-card-link {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .widget-card {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .widget-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--mood-gioia);
+        }
+        
+        .widget-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+        
+        .widget-card p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        
+        .chat-container {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 2rem;
+            max-width: 800px;
+        }
+        
+        #messages {
+            height: 400px;
+            overflow-y: auto;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+        }
+        
+        .message-input-area {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        #message-input {
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid var(--glass-border);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+        
+        #message-input:focus {
+            outline: none;
+            border-color: var(--mood-gioia);
+        }
+        
+        #send-button {
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--mood-gioia), var(--mood-amore));
+            color: var(--bg-primary);
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        #send-button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-tertiary);
+            border-top: 1px solid var(--glass-border);
+            margin-top: 4rem;
+        }
+        
+        @media (max-width: 768px) {
+            .navbar-menu {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .hero-section {
+                padding: 2rem;
+            }
+            
+            .hero-content h1 {
+                font-size: 1.75rem;
+            }
+            
+            .widget-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 <body>
-    <header>
-        <h1>Welcome to tintme</h1>
-        <nav>
-            <ul>
-                <li><a href="/">Home</a></li>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="/" class="navbar-brand">
+                <span>🎨</span>
+                <span>TintMe</span>
+            </a>
+            <ul class="navbar-menu">
+                <li><a href="/" class="active">Home</a></li>
+                <li><a href="/dashboard">Dashboard</a></li>
                 <li><a href="/chat">Chat</a></li>
-                <li><a href="/invite">Private Chat (Invite)</a></li>
-                <li><a href="/credits">Credits</a></li>
-                <li><a href="/logout" style="color: #d32f2f;">Logout</a></li>
+                <li><a href="/widgets">Widget</a></li>
+                <li><a href="/invite">Inviti</a></li>
+                <li><a href="/credits">Crediti</a></li>
+                <li><a href="/logout" class="logout">Logout</a></li>
             </ul>
-        </nav>
-    </header>
-    <main>
-        <section>
-            <h2>Your Widgets</h2>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1>Benvenuto su TintMe! 🎨</h1>
+                <p>Esplora il tuo mondo emotivo attraverso colori, condivisioni e connessioni autentiche</p>
+                <div class="hero-actions">
+                    <a href="/dashboard" class="btn btn-large">
+                        Vai alla Dashboard →
+                    </a>
+                    <a href="/color-profile" class="btn btn-ghost btn-large">
+                        Il Mio Colore 🎨
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">I Tuoi Widget</h2>
+                <a href="/widgets" class="btn btn-primary">Vedi Tutti</a>
+            </div>
             <div class="widget-grid">
                 <div th:each="w : ${widgets}" class="widget-card-wrapper">
                     <a th:href="@{/widgets/{id}(id=${w.id})}" class="widget-card-link">
@@ -30,22 +316,35 @@
                         </div>
                     </a>
                 </div>
+                
+                <!-- Fallback se non ci sono widget -->
+                <div th:if="${widgets == null or widgets.isEmpty()}" class="widget-card">
+                    <h3>🎯 Nessun Widget</h3>
+                    <p>Inizia a creare i tuoi widget personalizzati!</p>
+                </div>
             </div>
         </section>
-        <section>
-            <h2>Public Chat</h2>
-            <div id="chat-container">
+
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">Chat Pubblica 💬</h2>
+            </div>
+            <div class="chat-container">
                 <div id="messages">
                     <!-- Chat messages will be displayed here -->
                 </div>
-                <input type="text" id="message-input" placeholder="Type your message here...">
-                <button id="send-button">Send</button>
+                <div class="message-input-area">
+                    <input type="text" id="message-input" placeholder="Scrivi un messaggio...">
+                    <button id="send-button">Invia ✨</button>
+                </div>
             </div>
         </section>
-    </main>
+    </div>
+
     <footer>
-        <p>&copy; 2023 tintme. All rights reserved.</p>
+        <p>© 2025 TintMe - Il tuo benessere emotivo | Tutti i diritti riservati</p>
     </footer>
+
     <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
     <script src="/js/tintme-script.js"></script>
