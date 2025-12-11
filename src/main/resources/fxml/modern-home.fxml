@@ -226,6 +226,20 @@
                     </Label>
                 </VBox>
                 
+                <!-- Crediti -->
+                <VBox styleClass="folder-card folder-card-special" onMouseClicked="#openCredits"
+                      GridPane.columnIndex="0" GridPane.rowIndex="3">
+                    <Label text="⭐" styleClass="folder-icon">
+                        <font><Font size="72"/></font>
+                    </Label>
+                    <Label text="Crediti" styleClass="folder-title">
+                        <font><Font name="System Bold" size="20"/></font>
+                    </Label>
+                    <Label text="Team TINTME™" styleClass="folder-desc">
+                        <font><Font size="12"/></font>
+                    </Label>
+                </VBox>
+                
             </GridPane>
         </ScrollPane>
         

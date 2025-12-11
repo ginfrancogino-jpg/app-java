@@ -275,6 +275,11 @@ public class ModernHomeController {
         openSection("⚙️ Impostazioni", "/fxml/settings.fxml");
     }
     
+    @FXML
+    private void openCredits(MouseEvent event) {
+        openWebSection("⭐ Crediti", "http://localhost:8080/credits");
+    }
+    
     // === FOOTER ACTIONS ===
     
     @FXML

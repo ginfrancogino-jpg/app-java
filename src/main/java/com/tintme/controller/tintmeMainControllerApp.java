@@ -33,7 +33,8 @@ public class tintmeMainControllerApp {
 
     @GetMapping("/credits")
     public String credits(Model model) {
-        model.addAttribute("credits", new String[]{"Gabriele Caselli", "Andrea Fecondi"});
+        model.addAttribute("programmers", new String[]{"Gabriele Caselli", "Andrea Fecondi"});
+        model.addAttribute("designer", "Tommaso Ciappi");
         return "tintme-credits";
     }
 
