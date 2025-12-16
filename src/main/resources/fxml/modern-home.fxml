@@ -240,6 +240,34 @@
                     </Label>
                 </VBox>
                 
+                <!-- Admin Panel (solo per amministratori) -->
+                <VBox fx:id="adminCard" styleClass="folder-card folder-card-admin" onMouseClicked="#openAdminPanel"
+                      GridPane.columnIndex="1" GridPane.rowIndex="3" visible="false" managed="false">
+                    <Label text="👑" styleClass="folder-icon">
+                        <font><Font size="72"/></font>
+                    </Label>
+                    <Label text="Gestione Utenti" styleClass="folder-title">
+                        <font><Font name="System Bold" size="20"/></font>
+                    </Label>
+                    <Label text="Pannello Admin" styleClass="folder-desc">
+                        <font><Font size="12"/></font>
+                    </Label>
+                </VBox>
+                
+                <!-- Segnala Bug -->
+                <VBox styleClass="folder-card" onMouseClicked="#openBugReport"
+                      GridPane.columnIndex="2" GridPane.rowIndex="3">
+                    <Label text="🐛" styleClass="folder-icon">
+                        <font><Font size="72"/></font>
+                    </Label>
+                    <Label text="Segnala Bug" styleClass="folder-title">
+                        <font><Font name="System Bold" size="20"/></font>
+                    </Label>
+                    <Label text="Aiutaci a migliorare" styleClass="folder-desc">
+                        <font><Font size="12"/></font>
+                    </Label>
+                </VBox>
+                
             </GridPane>
         </ScrollPane>
         

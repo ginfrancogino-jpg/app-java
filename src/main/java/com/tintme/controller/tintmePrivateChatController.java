@@ -22,12 +22,18 @@ public class tintmePrivateChatController {
     }
 
     @GetMapping("/invite")
-    public String invitePage() {
+    public String invitePage(javax.servlet.http.HttpSession session) {
+        if (session.getAttribute("user") == null) {
+            return "redirect:/login";
+        }
         return "tintme-invite";
     }
 
     @PostMapping("/invite")
-    public String createInvite(Model model) {
+    public String createInvite(Model model, javax.servlet.http.HttpSession session) {
+        if (session.getAttribute("user") == null) {
+            return "redirect:/login";
+        }
         String roomId = UUID.randomUUID().toString();
         String link = "http://localhost:8080/private/" + roomId;
         model.addAttribute("inviteLink", link);
@@ -36,7 +42,10 @@ public class tintmePrivateChatController {
     }
 
     @GetMapping("/private/{roomId}")
-    public String privateRoom(@PathVariable String roomId, Model model) {
+    public String privateRoom(@PathVariable String roomId, Model model, javax.servlet.http.HttpSession session) {
+        if (session.getAttribute("user") == null) {
+            return "redirect:/login";
+        }
         model.addAttribute("roomId", roomId);
         return "tintme-private";
     }

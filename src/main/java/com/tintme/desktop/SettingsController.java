@@ -249,6 +249,9 @@ public class SettingsController {
     
     @FXML
     private void selectLightTheme() {
+        if (currentUser == null) {
+            return;
+        }
         currentUser.setTheme("LIGHT");
         userRepository.save(currentUser);
         updateThemeSelection("LIGHT");
@@ -258,6 +261,9 @@ public class SettingsController {
     
     @FXML
     private void selectDarkTheme() {
+        if (currentUser == null) {
+            return;
+        }
         currentUser.setTheme("DARK");
         userRepository.save(currentUser);
         updateThemeSelection("DARK");

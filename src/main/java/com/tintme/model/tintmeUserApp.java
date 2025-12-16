@@ -18,7 +18,7 @@ public class tintmeUserApp {
     private String password; // BCrypt hash
 
     @Column(nullable = false)
-    private String role = "USER"; // USER or ADMIN
+    private String role = "USER"; // USER, ADMIN, BETA_TESTER, MODERATOR
     
     // Nuovi campi per profilo esteso
     @Column(unique = true, nullable = false)

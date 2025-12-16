@@ -23,7 +23,6 @@
                 <Label text="Gestisci il tuo account e le preferenze" style="-fx-font-size: 13px; -fx-text-fill: #666;"/>
             </VBox>
         </HBox>
-        </HBox>
         
         <!-- Sezione Profilo - Card moderna -->
         <VBox spacing="20" style="-fx-background-color: white; -fx-background-radius: 15; -fx-padding: 25; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 3);">
@@ -92,7 +91,6 @@
                         style="-fx-background-color: transparent; -fx-text-fill: #1E3C72; -fx-border-color: #1E3C72; -fx-border-width: 2; -fx-background-radius: 10; -fx-border-radius: 10; -fx-padding: 12 25; -fx-font-size: 14px; -fx-font-weight: bold; -fx-cursor: hand;"/>
             </HBox>
         </VBox>
-        </VBox>
         
         <!-- Sezione Aspetto e Sicurezza - Due colonne -->
         <HBox spacing="25">
@@ -155,7 +153,6 @@
                 </VBox>
             </VBox>
         </HBox>
-        </HBox>
         
         <!-- Sezione Sicurezza -->
         <VBox spacing="20" style="-fx-background-color: white; -fx-background-radius: 15; -fx-padding: 25; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 3);">
@@ -192,7 +189,6 @@
                 <Button fx:id="changePasswordButton" text="🔐 Aggiorna Password" 
                         style="-fx-background-color: linear-gradient(to right, #1E3C72, #2A5298); -fx-text-fill: white; -fx-background-radius: 10; -fx-padding: 12 30; -fx-font-size: 14px; -fx-font-weight: bold; -fx-cursor: hand;"/>
             </VBox>
-        </VBox>
         </VBox>
         
         <!-- Zona Pericolosa -->

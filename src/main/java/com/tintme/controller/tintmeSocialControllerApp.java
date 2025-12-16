@@ -30,38 +30,13 @@ public class tintmeSocialControllerApp {
     
     @GetMapping("")
     public String social(Model model, HttpSession session) {
-        // Ottieni tutti i post ordinati per data
-        List<tintmeSocialPostApp> posts = postRepository.findAllByOrderByCreatedAtDesc();
-        
-        // Prepara dati per il template
-        List<Map<String, Object>> postsData = new ArrayList<>();
-        
-        for (tintmeSocialPostApp post : posts) {
-            Map<String, Object> postData = new HashMap<>();
-            postData.put("id", post.getId());
-            postData.put("username", post.getUser().getUsername());
-            postData.put("description", post.getDescription());
-            postData.put("musicTrack", post.getMusicTrack());
-            postData.put("gradient", post.getGradient() != null ? post.getGradient() : 0);
-            postData.put("likesCount", post.getLikesCount());
-            postData.put("commentsCount", post.getCommentsCount());
-            postData.put("sharesCount", post.getSharesCount());
-            postData.put("mediaUrl", post.getMediaUrl() != null ? post.getMediaUrl() : "");
-            
-            // Check se l'utente ha messo like
-            Object userObj = session.getAttribute("user");
-            boolean liked = false;
-            if (userObj != null) {
-                tintmeUserApp currentUser = (tintmeUserApp) userObj;
-                liked = likeRepository.existsByPostAndUser(post, currentUser);
-            }
-            postData.put("liked", liked);
-            
-            postsData.add(postData);
+        // Verifica se l'utente è loggato
+        if (session.getAttribute("user") == null) {
+            return "redirect:/login";
         }
         
-        model.addAttribute("posts", postsData);
-        return "tintme-social";
+        // Reindirizza alla dashboard invece di mostrare la pagina social
+        return "redirect:/";
     }
     
     @PostMapping("/like/{postId}")

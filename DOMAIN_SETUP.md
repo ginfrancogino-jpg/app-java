@@ -1,10 +1,28 @@
-# TINTME™ - Domain Configuration & Deployment Guide
+# TINTME™ - Domain Configuration & Bug Reporting System
 
 ## 🌐 Official Domain
 
 **Primary Domain**: `https://www.tintme.com`  
-**Owner**: Gabriele  
-**Contact**: gabriele@tintme.com
+**Owner**: Gabriele Caselli  
+**Contact Email**: Per segnalazioni bug → https://www.tintme.com/support/report
+
+---
+
+## 🐛 Sistema di Segnalazione Bug
+
+### URL Pubblici
+- **Form Segnalazione**: `https://www.tintme.com/support/report`
+- **Le Mie Segnalazioni**: `https://www.tintme.com/support/my-reports` (richiede login)
+- **Pannello Admin**: `https://www.tintme.com/support/admin/reports` (solo admin)
+
+### Caratteristiche
+- ✅ Form accessibile anche senza login
+- ✅ Email obbligatoria per ricevere aggiornamenti
+- ✅ Categorie: Bug, Crash, UI Issue, Performance, Feature Request
+- ✅ Priorità: Low, Medium, High, Critical
+- ✅ Stati: Open, In Progress, Resolved, Closed
+- ✅ Auto-detect browser e sistema operativo
+- ✅ Pannello admin completo per gestire segnalazioni
 
 ---
 

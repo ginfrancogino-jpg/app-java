@@ -147,6 +147,41 @@
     -fx-opacity: 0.95;
 }
 
+/* === FOLDER CARD ADMIN (Pannello Admin) === */
+.folder-card-admin {
+    -fx-background: linear-gradient(to bottom right, #FF1493, #8B008B);
+    -fx-background-radius: 20;
+    -fx-padding: 30 20;
+    -fx-alignment: center;
+    -fx-spacing: 10;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(255, 20, 147, 0.5), 12, 0.7, 0, 3);
+    -fx-min-height: 220;
+    -fx-pref-height: 220;
+}
+
+.folder-card-admin:hover {
+    -fx-background: linear-gradient(to bottom right, #8B008B, #FF1493);
+    -fx-effect: dropshadow(gaussian, #FF1493, 20, 0.8, 0, 5);
+    -fx-scale-x: 1.08;
+    -fx-scale-y: 1.08;
+}
+
+.folder-card-admin .folder-icon {
+    -fx-text-fill: white;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.5), 8, 0.5, 0, 2);
+}
+
+.folder-card-admin .folder-title {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.folder-card-admin .folder-desc {
+    -fx-text-fill: white;
+    -fx-opacity: 0.95;
+}
+
 /* === FOOTER BAR === */
 .footer-bar {
     -fx-background-color: rgba(255, 255, 255, 0.1);

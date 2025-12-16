@@ -39,7 +39,10 @@ public class tintmeMainControllerApp {
     }
 
     @GetMapping("/widgets/{id}")
-    public String widgetDetail(@PathVariable Long id, Model model) {
+    public String widgetDetail(@PathVariable Long id, Model model, HttpSession session) {
+        if (session.getAttribute("user") == null) {
+            return "redirect:/login";
+        }
         Optional<tintmeWidgetApp> widget = widgetRepository.findById(id);
         if (widget.isPresent()) {
             model.addAttribute("widget", widget.get());
@@ -50,6 +53,9 @@ public class tintmeMainControllerApp {
     
     @GetMapping("/private")
     public String privateChat(HttpSession session, Model model) {
+        if (session.getAttribute("user") == null) {
+            return "redirect:/login";
+        }
         // Ottieni utente loggato
         Object userObj = session.getAttribute("user");
         if (userObj != null) {
@@ -57,17 +63,15 @@ public class tintmeMainControllerApp {
             String inviteLink = "https://tintme.app/invite/" + user.getInviteCode();
             model.addAttribute("inviteLink", inviteLink);
             model.addAttribute("username", user.getUsername());
-        } else {
-            // Link generico se non loggato (app desktop)
-            model.addAttribute("inviteLink", "https://tintme.app/invite/XXXXXXXX");
-            model.addAttribute("username", "Ospite");
         }
         return "tintme-private-clean";
     }
     
     @GetMapping("/creative")
-    public String creativeStudio(Model model) {
-        // Rimosso controllo sessione per app desktop
+    public String creativeStudio(Model model, HttpSession session) {
+        if (session.getAttribute("user") == null) {
+            return "redirect:/login";
+        }
         return "tintme-creative-studio";
     }
     

@@ -268,6 +268,7 @@ public class LoginController {
             // Ottieni il controller e imposta l'utente
             ModernHomeController modernController = loader.getController();
             modernController.setUsername(user.getUsername());
+            modernController.setUserRole(user.getRole()); // Mostra card admin se è ADMIN
             
             // Usa il primaryStage passato dal DesktopLauncher
             if (primaryStage == null && loginButton != null && loginButton.getScene() != null) {

@@ -1,257 +1,197 @@
 #!/bin/bash
 
-# Script per creare un installer completo di Tintme
-# Crea un file .dmg pronto per la distribuzione
+# TINTME Installer Creator - Crea un pacchetto ZIP distribuibile
 
 set -e
 
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-echo "  📦 Creazione Installer di TINTME"
+echo "  📦 Creazione Installer TINTME"
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 echo ""
 
-# Colori
-GREEN='\033[0;32m'
-YELLOW='\033[1;33m'
-RED='\033[0;31m'
-NC='\033[0m'
+# Directory temporanea
+TEMP_DIR="/tmp/tintme-installer-$(date +%s)"
+mkdir -p "$TEMP_DIR"
 
-APP_NAME="TINTME"
-VERSION="1.0.0"
-DMG_NAME="${APP_NAME}-${VERSION}-Installer.dmg"
-DIST_DIR="dist"
-STAGING_DIR="${DIST_DIR}/staging"
+echo "📁 Copiando progetto..."
+# Copia tutto il progetto
+cp -r . "$TEMP_DIR/tintme-java"
 
-# Verifica che app.jar esista
-if [ ! -f "app.jar" ]; then
-    echo -e "${RED}❌ app.jar non trovato!${NC}"
-    echo "Esegui prima ./setup.sh per compilare il progetto"
+# Rimuovi file non necessari
+rm -rf "$TEMP_DIR/tintme-java/target"
+rm -rf "$TEMP_DIR/tintme-java/.git"
+rm -rf "$TEMP_DIR/tintme-java/TINTME.app"
+
+echo "📝 Creando script di installazione..."
+
+# Crea script di installazione interattivo
+cat > "$TEMP_DIR/INSTALLA.command" << 'INSTALLER'
+#!/bin/bash
+
+echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+echo "  🚀 INSTALLAZIONE TINTME"
+echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+echo ""
+
+# Rileva utente
+CURRENT_USER=$(whoami)
+INSTALL_DIR="/Users/$CURRENT_USER/tintme-java"
+DESKTOP_DIR="/Users/$CURRENT_USER/Desktop"
+
+# Verifica Java
+if ! command -v java &> /dev/null; then
+    echo "❌ Java non trovato!"
+    echo "Installa Java 17+ da: https://adoptium.net/"
+    read -p "Premi INVIO per uscire..."
     exit 1
 fi
 
-# Pulizia e creazione directory
-echo -e "${YELLOW}🗑️  Pulizia directory precedenti...${NC}"
-rm -rf "$DIST_DIR"
-mkdir -p "$STAGING_DIR"
-
-# Copia file necessari
-echo -e "${YELLOW}📋 Copia file necessari...${NC}"
-
-# Copia TINTME.app
-cp -R TINTME.app "$STAGING_DIR/"
-
-# Copia app.jar e tutti i file dentro TINTME.app/Contents/Resources
-cp app.jar "$STAGING_DIR/TINTME.app/Contents/Resources/"
-cp pom.xml "$STAGING_DIR/TINTME.app/Contents/Resources/"
-
-# Copia il codice sorgente dentro l'app per compilazione standalone
-if [ -d "src" ]; then
-    cp -R src "$STAGING_DIR/TINTME.app/Contents/Resources/"
+# Verifica Maven
+if ! command -v mvn &> /dev/null; then
+    echo "❌ Maven non trovato!"
+    echo "Installa Maven con: brew install maven"
+    read -p "Premi INVIO per uscire..."
+    exit 1
 fi
 
-# Copia la documentazione dentro l'app
-mkdir -p "$STAGING_DIR/TINTME.app/Contents/Resources/docs"
-cp README.md "$STAGING_DIR/TINTME.app/Contents/Resources/docs/" 2>/dev/null || true
-cp INSTALL.md "$STAGING_DIR/TINTME.app/Contents/Resources/docs/" 2>/dev/null || true
-cp LICENSE.md "$STAGING_DIR/TINTME.app/Contents/Resources/docs/" 2>/dev/null || true
-cp COPYRIGHT.md "$STAGING_DIR/TINTME.app/Contents/Resources/docs/" 2>/dev/null || true
-cp PRIVACY_POLICY.md "$STAGING_DIR/TINTME.app/Contents/Resources/docs/" 2>/dev/null || true
-cp TERMS_OF_SERVICE.md "$STAGING_DIR/TINTME.app/Contents/Resources/docs/" 2>/dev/null || true
+# Chiedi conferma se esiste già
+if [ -d "$INSTALL_DIR" ]; then
+    echo "⚠️  TINTME è già installato in: $INSTALL_DIR"
+    read -p "Vuoi sovrascrivere? (s/n): " -n 1 -r
+    echo ""
+    if [[ ! $REPLY =~ ^[Ss]$ ]]; then
+        echo "❌ Installazione annullata."
+        read -p "Premi INVIO per uscire..."
+        exit 1
+    fi
+    rm -rf "$INSTALL_DIR"
+fi
 
-# Crea un README visibile quando si apre il contenuto dell'app
-cat > "$STAGING_DIR/TINTME.app/Contents/Resources/docs/LEGGIMI.txt" << 'EOF'
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  TINTME™ - Benvenuto!
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# Percorso dello script
+SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 
-Copyright © 2025 Gabriele. All Rights Reserved.
+# Copia progetto
+echo "📁 Installando in: $INSTALL_DIR"
+cp -r "$SCRIPT_DIR/tintme-java" "$INSTALL_DIR"
 
-🎉 INSTALLAZIONE COMPLETATA!
+# Rendi eseguibili
+chmod +x "$INSTALL_DIR"/*.sh
 
-Hai già tutto il necessario. Basta un doppio click su TINTME.app!
+# Compila progetto
+echo "⚙️  Compilando progetto (può richiedere qualche minuto)..."
+cd "$INSTALL_DIR"
+mvn clean package -DskipTests > /tmp/tintme-install.log 2>&1
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  🚀 COME USARE TINTME
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+if [ $? -ne 0 ]; then
+    echo "❌ Errore durante la compilazione!"
+    echo "Log salvato in: /tmp/tintme-install.log"
+    read -p "Premi INVIO per uscire..."
+    exit 1
+fi
 
-1. Doppio click su TINTME.app
-2. Al primo avvio, l'app installerà automaticamente:
-   - Java 21 (se necessario)
-   - Maven (se necessario)
-   - Compilerà il progetto (se necessario)
-3. Vedrai delle notifiche durante il setup
-4. L'interfaccia desktop si aprirà automaticamente!
+# Crea applicazione Desktop
+echo "🎨 Creando icona Desktop..."
+mkdir -p "$DESKTOP_DIR/TINTME.app/Contents/MacOS"
+mkdir -p "$DESKTOP_DIR/TINTME.app/Contents/Resources"
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  📱 SUGGERIMENTO
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# Script launcher
+cat > "$DESKTOP_DIR/TINTME.app/Contents/MacOS/TINTME" << LAUNCHER
+#!/bin/bash
+cd "$INSTALL_DIR"
+./avvia-tintme.sh > /tmp/tintme.log 2>&1 &
+LAUNCHER
 
-Trascina TINTME.app nella cartella Applicazioni
-per un accesso ancora più facile!
+chmod +x "$DESKTOP_DIR/TINTME.app/Contents/MacOS/TINTME"
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  📖 DOCUMENTAZIONE
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# Info.plist
+cat > "$DESKTOP_DIR/TINTME.app/Contents/Info.plist" << PLIST
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleExecutable</key>
+    <string>TINTME</string>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
+    <key>CFBundleIdentifier</key>
+    <string>com.tintme.app</string>
+    <key>CFBundleName</key>
+    <string>TINTME</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleVersion</key>
+    <string>1.0.0</string>
+</dict>
+</plist>
+PLIST
 
-Tutti i documenti sono in questa cartella:
-- README.md: Documentazione completa
-- INSTALL.md: Istruzioni dettagliate
-- LICENSE.md: Termini di licenza
-- COPYRIGHT.md: Informazioni sul copyright
+# Copia icona se presente
+if [ -f "$SCRIPT_DIR/app-icon.icns" ]; then
+    cp "$SCRIPT_DIR/app-icon.icns" "$DESKTOP_DIR/TINTME.app/Contents/Resources/AppIcon.icns"
+fi
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  📞 SUPPORTO
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+echo ""
+echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+echo "  ✅ INSTALLAZIONE COMPLETATA!"
+echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+echo ""
+echo "📱 Troverai l'icona TINTME sul Desktop"
+echo "🌐 Dopo l'avvio: http://localhost:8080"
+echo ""
+read -p "Premi INVIO per chiudere..."
 
-Email: gabriele@tintme.com
-Web: https://www.tintme.com
+INSTALLER
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-EOF
+chmod +x "$TEMP_DIR/INSTALLA.command"
 
-# Crea un README per l'installer
-cat > "$STAGING_DIR/LEGGIMI.txt" << 'EOF'
+# Copia icona se esiste
+if [ -f ~/Desktop/TINTME.app/Contents/Resources/AppIcon.icns ]; then
+    cp ~/Desktop/TINTME.app/Contents/Resources/AppIcon.icns "$TEMP_DIR/app-icon.icns"
+    echo "✅ Icona copiata"
+fi
+
+# Crea README
+cat > "$TEMP_DIR/LEGGIMI.txt" << 'README'
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   TINTME™ - Installazione
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-Copyright © 2025 Gabriele. All Rights Reserved.
+🚀 INSTALLAZIONE SEMPLICE:
 
+1. Fai doppio click su INSTALLA.command
+2. Segui le istruzioni (compila automaticamente)
+3. Troverai l'icona TINTME sul Desktop
+4. Fai doppio click per avviare!
+
+⚠️  REQUISITI:
+- macOS 10.14+
+- Java 17+ (https://adoptium.net/)
+- Maven (brew install maven)
+
+📧 Supporto: gabriele@tintme.com
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  🚀 INSTALLAZIONE ULTRA-RAPIDA (1 CLICK!)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+README
 
-SEMPLICISSIMO - Come installare un'app dall'App Store:
-──────────────────────────────────────────────────────
+# Crea archivio ZIP
+echo "📦 Creando archivio ZIP..."
+cd /tmp
+OUTPUT_ZIP=~/Desktop/TINTME-Installer.zip
+zip -r "$OUTPUT_ZIP" "$(basename "$TEMP_DIR")" > /dev/null
 
-1. Estrai questo file ZIP
-2. Doppio click su TINTME.app
-3. FATTO! 🎉
-
-L'app installerà AUTOMATICAMENTE tutto ciò che serve:
-✅ Java 21 (se mancante)
-✅ Maven (se mancante)
-✅ Compilerà il progetto
-✅ Si avvierà automaticamente
-
-Vedrai delle notifiche durante il setup automatico.
-La prima volta potrebbe richiedere qualche minuto.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  📱 AGGIUNGERE AL DOCK (Opzionale)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-1. Trascina TINTME.app nella cartella Applicazioni
-2. Trascina dalla cartella Applicazioni al Dock
-3. Avvia con un click dal Dock!
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  💡 METODI ALTERNATIVI
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-Se preferisci usare il terminale:
-
-macOS/Linux:
-  ./setup.sh
-  ./run-app.sh
-
-Linux (Ubuntu/Debian/Fedora/Arch):
-  ./setup-linux.sh
-  ./run-app.sh
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  🔍 VERIFICA FUNZIONAMENTO
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-Dopo l'avvio, l'app sarà disponibile su:
-👉 http://localhost:8080
-
-Vedrai una notifica quando l'app è pronta!
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  📖 DOCUMENTAZIONE
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-- README.md: Documentazione completa delle funzionalità
-- INSTALL.md: Istruzioni dettagliate di installazione
-- LICENSE.md: Termini di licenza
-- COPYRIGHT.md: Informazioni sul copyright
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  🆘 RISOLUZIONE PROBLEMI
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-Se l'app non si avvia:
-- Controlla il file /tmp/tintme-launch.log per i dettagli
-- Assicurati di avere una connessione internet attiva
-- Su macOS: Preferenze > Privacy > Autorizza l'app
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  📞 SUPPORTO
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-Email: gabriele@tintme.com
-Web: https://www.tintme.com
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-EOF
-
-# Rendi eseguibili gli script
-chmod +x "$STAGING_DIR/TINTME.app/Contents/MacOS/TINTME"
-
-echo -e "${GREEN}✅ File copiati${NC}"
-
-# Crea il ZIP solo con TINTME.app
-if [[ "$OSTYPE" == "darwin"* ]]; then
-    echo ""
-    echo -e "${YELLOW}📦 Creazione archivio ZIP...${NC}"
-    
-    # Rimuovi ZIP esistente
-    ZIP_NAME="${APP_NAME}-${VERSION}.zip"
-    rm -f "$DIST_DIR/$ZIP_NAME"
-    
-    # Crea il ZIP direttamente con TINTME.app (senza cartella contenitore)
-    cd "$STAGING_DIR"
-    zip -r "../../$DIST_DIR/$ZIP_NAME" TINTME.app -x "*.DS_Store"
-    cd ../..
-    
-    if [ $? -eq 0 ]; then
-        echo -e "${GREEN}✅ ZIP creato: $DIST_DIR/$ZIP_NAME${NC}"
-        
-        # Mostra dimensione
-        SIZE=$(du -h "$DIST_DIR/$ZIP_NAME" | cut -f1)
-        echo -e "${GREEN}📊 Dimensione: $SIZE${NC}"
-    else
-        echo -e "${RED}❌ Errore nella creazione del ZIP${NC}"
-        exit 1
-    fi
-else
-    # Per Linux/Windows crea un tar.gz
-    echo ""
-    echo -e "${YELLOW}📦 Creazione archivio tar.gz...${NC}"
-    
-    TAR_NAME="${APP_NAME}-${VERSION}-Installer.tar.gz"
-    tar -czf "$DIST_DIR/$TAR_NAME" -C "$STAGING_DIR" .
-    
-    if [ $? -eq 0 ]; then
-        echo -e "${GREEN}✅ Archivio creato: $DIST_DIR/$TAR_NAME${NC}"
-        
-        # Mostra dimensione
-        SIZE=$(du -h "$DIST_DIR/$TAR_NAME" | cut -f1)
-        echo -e "${GREEN}📊 Dimensione: $SIZE${NC}"
-    else
-        echo -e "${RED}❌ Errore nella creazione dell'archivio${NC}"
-        exit 1
-    fi
-fi
+# Pulizia
+rm -rf "$TEMP_DIR"
 
 echo ""
-echo -e "${GREEN}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
-echo -e "${GREEN}  🎉 Installer creato con successo!${NC}"
-echo -e "${GREEN}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
+echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+echo "  ✅ INSTALLER CREATO!"
+echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 echo ""
-echo "Cartella di output: $DIST_DIR/"
+echo "📦 File: ~/Desktop/TINTME-Installer.zip"
 echo ""
-echo "Puoi ora distribuire questo file agli utenti!"
+echo "📤 CONDIVIDI QUESTO FILE!"
+echo ""
+echo "Il tuo amico deve:"
+echo "  1️⃣  Estrarre lo ZIP"
+echo "  2️⃣  Doppio click su INSTALLA.command"
+echo "  3️⃣  L'app si installerà automaticamente!"
 echo ""

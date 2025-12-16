@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestione Segnalazioni - Admin TINTME</title>
+    <style>
+        :root {
+            --primary: #FF1493;
+            --secondary: #8B008B;
+            --bg-dark: #0a0e27;
+            --bg-card: #1a1f3a;
+            --text-primary: #ffffff;
+            --text-secondary: #b8c1ec;
+            --success: #10b981;
+            --error: #ef4444;
+            --warning: #f59e0b;
+            --info: #3b82f6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-card) 100%);
+            min-height: 100vh;
+            color: var(--text-primary);
+            padding: 2rem;
+        }
+        
+        .header {
+            max-width: 1400px;
+            margin: 0 auto 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .header h1 {
+            font-size: 2rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            max-width: 1400px;
+            margin: 0 auto 2rem;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+        }
+        
+        .filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 0.7rem 1.2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        .filter-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--primary);
+        }
+        
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-color: var(--primary);
+        }
+        
+        .reports-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .reports-table th {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            text-align: left;
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .reports-table td {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .reports-table tr:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .badge.status-OPEN {
+            background: rgba(59, 130, 246, 0.2);
+            color: var(--info);
+        }
+        
+        .badge.status-IN_PROGRESS {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--warning);
+        }
+        
+        .badge.status-RESOLVED {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--success);
+        }
+        
+        .badge.status-CLOSED {
+            background: rgba(156, 163, 175, 0.2);
+            color: #9ca3af;
+        }
+        
+        .badge.priority-LOW {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--success);
+        }
+        
+        .badge.priority-MEDIUM {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--warning);
+        }
+        
+        .badge.priority-HIGH {
+            background: rgba(251, 146, 60, 0.2);
+            color: #fb923c;
+        }
+        
+        .badge.priority-CRITICAL {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--error);
+        }
+        
+        .badge.category {
+            background: rgba(139, 0, 139, 0.2);
+            color: #c77dff;
+        }
+        
+        .menu-btn {
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            position: relative;
+        }
+        
+        .dropdown-menu {
+            position: absolute;
+            right: 0;
+            top: 100%;
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 0.5rem;
+            min-width: 200px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            display: none;
+        }
+        
+        .dropdown-menu.show {
+            display: block;
+            animation: slideDown 0.2s ease;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .dropdown-item {
+            padding: 0.7rem 1rem;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: background 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .dropdown-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .dropdown-divider {
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+            margin: 0.5rem 0;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        
+        .modal.show {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .modal-header h2 {
+            font-size: 1.5rem;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .detail-row {
+            margin-bottom: 1rem;
+        }
+        
+        .detail-label {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .detail-value {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.8rem;
+            border-radius: 8px;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            background: var(--bg-card);
+            border: 2px solid var(--success);
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+            display: none;
+            z-index: 3000;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(100%);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .notification.show {
+            display: block;
+        }
+        
+        .notification.error {
+            border-color: var(--error);
+        }
+        
+        .back-btn {
+            padding: 0.7rem 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            color: var(--text-primary);
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🐛 Gestione Segnalazioni Bug</h1>
+        <a href="/" class="back-btn">← Torna alla Home</a>
+    </div>
+    
+    <div class="stats">
+        <div class="stat-card">
+            <div class="stat-number" style="color: var(--info);" th:text="${#lists.size(reports)}">0</div>
+            <div class="stat-label">Totale Segnalazioni</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number" style="color: var(--warning);" id="openCount">0</div>
+            <div class="stat-label">Aperte</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number" style="color: var(--success);" id="resolvedCount">0</div>
+            <div class="stat-label">Risolte</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number" style="color: var(--error);" id="criticalCount">0</div>
+            <div class="stat-label">Critiche</div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterReports('ALL')">Tutte</button>
+            <button class="filter-btn" onclick="filterReports('OPEN')">🔵 Aperte</button>
+            <button class="filter-btn" onclick="filterReports('IN_PROGRESS')">🟡 In Lavorazione</button>
+            <button class="filter-btn" onclick="filterReports('RESOLVED')">🟢 Risolte</button>
+            <button class="filter-btn" onclick="filterReports('CRITICAL')">🔴 Critiche</button>
+        </div>
+        
+        <table class="reports-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Categoria</th>
+                    <th>Titolo</th>
+                    <th>Utente</th>
+                    <th>Priorità</th>
+                    <th>Stato</th>
+                    <th>Data</th>
+                    <th>Azioni</th>
+                </tr>
+            </thead>
+            <tbody id="reportsBody">
+                <tr th:each="report : ${reports}" th:attr="data-status=${report.status}, data-priority=${report.priority}">
+                    <td><strong>#<span th:text="${report.id}">1</span></strong></td>
+                    <td>
+                        <span class="badge category" th:text="${report.category}">BUG</span>
+                    </td>
+                    <td>
+                        <strong th:text="${report.title}">Titolo</strong>
+                        <br>
+                        <small style="color: var(--text-secondary);" th:text="${#strings.abbreviate(report.description, 50)}">Descrizione...</small>
+                    </td>
+                    <td>
+                        <div th:if="${report.user != null}">
+                            <strong th:text="${report.user.username}">User</strong>
+                            <br>
+                            <small style="color: var(--text-secondary);" th:text="${report.reporterEmail}">email</small>
+                        </div>
+                        <div th:unless="${report.user != null}">
+                            <small style="color: var(--text-secondary);">Anonimo</small>
+                            <br>
+                            <small style="color: var(--text-secondary);" th:text="${report.reporterEmail}">email</small>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="badge" th:classappend="${'priority-' + report.priority}" th:text="${report.priority}">MEDIUM</span>
+                    </td>
+                    <td>
+                        <span class="badge" th:classappend="${'status-' + report.status}" th:text="${report.status}">OPEN</span>
+                    </td>
+                    <td>
+                        <small th:text="${#temporals.format(report.createdAt, 'dd/MM/yyyy HH:mm')}">01/01/2025</small>
+                    </td>
+                    <td style="position: relative;">
+                        <button class="menu-btn" th:onclick="'toggleMenu(' + ${report.id} + ')'">⋮</button>
+                        <div class="dropdown-menu" th:id="'menu-' + ${report.id}">
+                            <div class="dropdown-item" th:onclick="'viewReport(' + ${report.id} + ')'">👁️ Visualizza</div>
+                            <div class="dropdown-divider"></div>
+                            <div class="dropdown-item" th:onclick="'changeStatus(' + ${report.id} + ', \'IN_PROGRESS\')'">🔄 In Lavorazione</div>
+                            <div class="dropdown-item" th:onclick="'changeStatus(' + ${report.id} + ', \'RESOLVED\')'">✅ Risolto</div>
+                            <div class="dropdown-item" th:onclick="'changeStatus(' + ${report.id} + ', \'CLOSED\')'">🔒 Chiudi</div>
+                            <div class="dropdown-divider"></div>
+                            <div class="dropdown-item" th:onclick="'changePriority(' + ${report.id} + ', \'CRITICAL\')'">🔴 Critica</div>
+                            <div class="dropdown-item" th:onclick="'changePriority(' + ${report.id} + ', \'HIGH\')'">🟠 Alta</div>
+                            <div class="dropdown-item" th:onclick="'changePriority(' + ${report.id} + ', \'MEDIUM\')'">🟡 Media</div>
+                            <div class="dropdown-item" th:onclick="'changePriority(' + ${report.id} + ', \'LOW\')'">🟢 Bassa</div>
+                            <div class="dropdown-divider"></div>
+                            <div class="dropdown-item" style="color: var(--error);" th:onclick="'deleteReport(' + ${report.id} + ')'">🗑️ Elimina</div>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <div id="notification" class="notification"></div>
+    
+    <script th:inline="javascript">
+        const allReports = /*[[${reports}]]*/ [];
+        
+        // Calculate stats
+        let openCount = 0, resolvedCount = 0, criticalCount = 0;
+        allReports.forEach(report => {
+            if (report.status === 'OPEN') openCount++;
+            if (report.status === 'RESOLVED' || report.status === 'CLOSED') resolvedCount++;
+            if (report.priority === 'CRITICAL') criticalCount++;
+        });
+        
+        document.getElementById('openCount').textContent = openCount;
+        document.getElementById('resolvedCount').textContent = resolvedCount;
+        document.getElementById('criticalCount').textContent = criticalCount;
+        
+        function toggleMenu(reportId) {
+            const menu = document.getElementById('menu-' + reportId);
+            const allMenus = document.querySelectorAll('.dropdown-menu');
+            
+            allMenus.forEach(m => {
+                if (m !== menu) m.classList.remove('show');
+            });
+            
+            menu.classList.toggle('show');
+        }
+        
+        // Close menus when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.menu-btn') && !e.target.closest('.dropdown-menu')) {
+                document.querySelectorAll('.dropdown-menu').forEach(m => m.classList.remove('show'));
+            }
+        });
+        
+        function filterReports(filter) {
+            const rows = document.querySelectorAll('#reportsBody tr');
+            const buttons = document.querySelectorAll('.filter-btn');
+            
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            rows.forEach(row => {
+                const status = row.getAttribute('data-status');
+                const priority = row.getAttribute('data-priority');
+                
+                if (filter === 'ALL') {
+                    row.style.display = '';
+                } else if (filter === 'CRITICAL') {
+                    row.style.display = priority === 'CRITICAL' ? '' : 'none';
+                } else {
+                    row.style.display = status === filter ? '' : 'none';
+                }
+            });
+        }
+        
+        async function changeStatus(reportId, newStatus) {
+            const formData = new FormData();
+            formData.append('status', newStatus);
+            
+            try {
+                const response = await fetch(`/support/admin/reports/${reportId}/status`, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showNotification('✅ ' + data.message, 'success');
+                    setTimeout(() => location.reload(), 1000);
+                } else {
+                    showNotification('❌ ' + data.message, 'error');
+                }
+            } catch (error) {
+                showNotification('❌ Errore di connessione', 'error');
+            }
+        }
+        
+        async function changePriority(reportId, newPriority) {
+            const formData = new FormData();
+            formData.append('priority', newPriority);
+            
+            try {
+                const response = await fetch(`/support/admin/reports/${reportId}/priority`, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showNotification('✅ Priorità aggiornata', 'success');
+                    setTimeout(() => location.reload(), 1000);
+                } else {
+                    showNotification('❌ ' + data.message, 'error');
+                }
+            } catch (error) {
+                showNotification('❌ Errore di connessione', 'error');
+            }
+        }
+        
+        async function deleteReport(reportId) {
+            if (!confirm('Sei sicuro di voler eliminare questa segnalazione?')) return;
+            
+            try {
+                const response = await fetch(`/support/admin/reports/${reportId}`, {
+                    method: 'DELETE'
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showNotification('✅ Segnalazione eliminata', 'success');
+                    setTimeout(() => location.reload(), 1000);
+                } else {
+                    showNotification('❌ ' + data.message, 'error');
+                }
+            } catch (error) {
+                showNotification('❌ Errore di connessione', 'error');
+            }
+        }
+        
+        function showNotification(message, type) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = 'notification show ' + type;
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+        
+        function viewReport(reportId) {
+            // Trova il report nei dati
+            const report = allReports.find(r => r.id === reportId);
+            if (report) {
+                alert(`Dettagli Report #${reportId}\n\nTitolo: ${report.title}\nDescrizione: ${report.description}\nEmail: ${report.reporterEmail}`);
+            }
+        }
+    </script>
+</body>
+</html>

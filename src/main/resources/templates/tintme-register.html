@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrati - TintMe</title>
+    <style>
+        :root {
+            --bg-primary: #0a0e27;
+            --bg-secondary: #1a1f3a;
+            --text-primary: #ffffff;
+            --text-secondary: #b8c1ec;
+            --text-tertiary: #7982a9;
+            --mood-gioia: #FFD700;
+            --mood-amore: #FF69B4;
+            --mood-calma: #87CEEB;
+            --mood-energia: #FF6347;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.2);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #2a1f3a 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            color: var(--text-primary);
+        }
+        
+        .register-container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 3rem;
+            width: 100%;
+            max-width: 480px;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .register-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+        
+        .logo {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .register-header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, var(--mood-gioia), var(--mood-amore));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+        
+        .register-header p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+        
+        .error-message {
+            background: rgba(255, 99, 71, 0.1);
+            border: 2px solid rgba(255, 99, 71, 0.5);
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            color: #ff6347;
+            text-align: center;
+            font-weight: 600;
+            animation: shake 0.5s ease-in-out;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+        
+        .success-message {
+            background: rgba(135, 206, 235, 0.1);
+            border: 2px solid rgba(135, 206, 235, 0.5);
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            color: #87CEEB;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .input-wrapper {
+            position: relative;
+        }
+        
+        .input-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.2rem;
+            opacity: 0.6;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3rem;
+            border: 2px solid var(--glass-border);
+            border-radius: 12px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--mood-gioia);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 0 4px rgba(255, 215, 0, 0.1);
+        }
+        
+        .form-group input::placeholder {
+            color: var(--text-tertiary);
+        }
+        
+        .form-group input:invalid {
+            border-color: rgba(255, 99, 71, 0.5);
+        }
+        
+        .form-group input:valid {
+            border-color: rgba(135, 206, 235, 0.5);
+        }
+        
+        .required {
+            color: var(--mood-energia);
+            margin-left: 0.2rem;
+        }
+        
+        .password-strength {
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--text-tertiary);
+        }
+        
+        .strength-bar {
+            height: 4px;
+            background: var(--glass-border);
+            border-radius: 2px;
+            margin-top: 0.5rem;
+            overflow: hidden;
+        }
+        
+        .strength-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ff6347, #ffd700, #87ceeb);
+            transition: width 0.3s ease;
+        }
+        
+        .register-button {
+            width: 100%;
+            padding: 1.2rem;
+            background: linear-gradient(135deg, var(--mood-gioia), var(--mood-amore));
+            color: var(--bg-primary);
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-md);
+            margin-top: 0.5rem;
+        }
+        
+        .register-button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .register-button:active {
+            transform: translateY(0);
+        }
+        
+        .register-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .register-footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--glass-border);
+        }
+        
+        .register-footer p {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+        
+        .register-footer a {
+            color: var(--mood-gioia);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        
+        .register-footer a:hover {
+            color: var(--mood-amore);
+        }
+        
+        .info-text {
+            font-size: 0.8rem;
+            color: var(--text-tertiary);
+            margin-top: 0.3rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <div class="register-header">
+            <div class="logo">🎨</div>
+            <h1>TintMe</h1>
+            <p>Crea il tuo spazio emotivo</p>
+        </div>
+        
+        <div th:if="${error}" class="error-message">
+            <span th:text="${error}"></span>
+        </div>
+        
+        <div th:if="${success}" class="success-message">
+            <span th:text="${success}"></span>
+        </div>
+        
+        <form method="POST" action="/register" id="registerForm">
+            <div class="form-group">
+                <label for="username">Username <span class="required">*</span></label>
+                <div class="input-wrapper">
+                    <span class="input-icon">👤</span>
+                    <input type="text" id="username" name="username" 
+                           placeholder="Scegli un username univoco" 
+                           required 
+                           minlength="3"
+                           maxlength="20"
+                           pattern="[a-zA-Z0-9_]+"
+                           autofocus>
+                </div>
+                <div class="info-text">Solo lettere, numeri e underscore (min 3 caratteri)</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email <span class="required">*</span></label>
+                <div class="input-wrapper">
+                    <span class="input-icon">📧</span>
+                    <input type="email" id="email" name="email" 
+                           placeholder="la-tua-email@esempio.com" 
+                           required>
+                </div>
+                <div class="info-text">Richiesta per recupero account e notifiche</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password <span class="required">*</span></label>
+                <div class="input-wrapper">
+                    <span class="input-icon">🔒</span>
+                    <input type="password" id="password" name="password" 
+                           placeholder="Scegli una password sicura" 
+                           required
+                           minlength="6">
+                </div>
+                <div class="strength-bar">
+                    <div class="strength-fill" id="strengthBar"></div>
+                </div>
+                <div class="password-strength" id="strengthText">Almeno 6 caratteri</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="confirmPassword">Conferma Password <span class="required">*</span></label>
+                <div class="input-wrapper">
+                    <span class="input-icon">🔐</span>
+                    <input type="password" id="confirmPassword" name="confirmPassword" 
+                           placeholder="Ripeti la password" 
+                           required>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="inviteCode">Codice Invito (opzionale)</label>
+                <div class="input-wrapper">
+                    <span class="input-icon">🎫</span>
+                    <input type="text" id="inviteCode" name="inviteCode" 
+                           placeholder="Hai ricevuto un codice invito?">
+                </div>
+            </div>
+            
+            <button type="submit" class="register-button" id="submitBtn">Registrati ✨</button>
+        </form>
+        
+        <div class="register-footer">
+            <p>Hai già un account? <a href="/login">Accedi</a></p>
+            <p style="margin-top: 1rem; font-size: 0.75rem; opacity: 0.7;">© 2025 TintMe - Il tuo benessere emotivo</p>
+        </div>
+    </div>
+    
+    <script>
+        const passwordInput = document.getElementById('password');
+        const confirmPasswordInput = document.getElementById('confirmPassword');
+        const strengthBar = document.getElementById('strengthBar');
+        const strengthText = document.getElementById('strengthText');
+        const submitBtn = document.getElementById('submitBtn');
+        const form = document.getElementById('registerForm');
+        
+        // Password strength indicator
+        passwordInput.addEventListener('input', function() {
+            const password = this.value;
+            let strength = 0;
+            
+            if (password.length >= 6) strength += 25;
+            if (password.length >= 10) strength += 25;
+            if (/[a-z]/.test(password) && /[A-Z]/.test(password)) strength += 25;
+            if (/[0-9]/.test(password)) strength += 15;
+            if (/[^a-zA-Z0-9]/.test(password)) strength += 10;
+            
+            strengthBar.style.width = strength + '%';
+            
+            if (strength < 25) {
+                strengthText.textContent = 'Password debole';
+                strengthText.style.color = '#ff6347';
+            } else if (strength < 50) {
+                strengthText.textContent = 'Password media';
+                strengthText.style.color = '#ffd700';
+            } else if (strength < 75) {
+                strengthText.textContent = 'Password buona';
+                strengthText.style.color = '#87ceeb';
+            } else {
+                strengthText.textContent = 'Password forte';
+                strengthText.style.color = '#90ee90';
+            }
+        });
+        
+        // Password match validation
+        function checkPasswordMatch() {
+            if (confirmPasswordInput.value === '') return;
+            
+            if (passwordInput.value !== confirmPasswordInput.value) {
+                confirmPasswordInput.setCustomValidity('Le password non coincidono');
+            } else {
+                confirmPasswordInput.setCustomValidity('');
+            }
+        }
+        
+        passwordInput.addEventListener('change', checkPasswordMatch);
+        confirmPasswordInput.addEventListener('input', checkPasswordMatch);
+        
+        // Form validation
+        form.addEventListener('submit', function(e) {
+            if (passwordInput.value !== confirmPasswordInput.value) {
+                e.preventDefault();
+                alert('Le password non coincidono!');
+                return false;
+            }
+        });
+    </script>
+</body>
+</html>

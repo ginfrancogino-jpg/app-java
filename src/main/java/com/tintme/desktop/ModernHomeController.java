@@ -41,19 +41,42 @@ public class ModernHomeController {
     @FXML
     private GridPane foldersGrid;
     
+    @FXML
+    private VBox adminCard;
+    
     @Autowired
     private ApplicationContext applicationContext;
+    
+    private String currentUserRole = "USER"; // Di default
     
     public void initialize() {
         // Aggiungi animazione di entrata alle cartelle
         if (foldersGrid != null) {
             animateGridEntrance();
         }
+        
+        // Nascondi la card admin di default
+        if (adminCard != null) {
+            adminCard.setVisible(false);
+            adminCard.setManaged(false);
+        }
     }
     
     public void setUsername(String username) {
         if (userLabel != null) {
             userLabel.setText("👤 " + username);
+        }
+    }
+    
+    /**
+     * Imposta il ruolo dell'utente e mostra/nasconde la card admin
+     */
+    public void setUserRole(String role) {
+        this.currentUserRole = role;
+        if (adminCard != null) {
+            boolean isAdmin = "ADMIN".equalsIgnoreCase(role);
+            adminCard.setVisible(isAdmin);
+            adminCard.setManaged(isAdmin);
         }
     }
     
@@ -278,6 +301,16 @@ public class ModernHomeController {
     @FXML
     private void openCredits(MouseEvent event) {
         openWebSection("⭐ Crediti", "http://localhost:8080/credits");
+    }
+    
+    @FXML
+    private void openAdminPanel(MouseEvent event) {
+        openWebSection("👑 Gestione Utenti", "http://localhost:8080/admin/users");
+    }
+    
+    @FXML
+    private void openBugReport(MouseEvent event) {
+        openWebSection("🐛 Segnala Bug", "http://localhost:8080/support/report");
     }
     
     // === FOOTER ACTIONS ===

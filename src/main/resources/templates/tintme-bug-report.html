@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Segnala Bug - TintMe Support</title>
+    <meta name="description" content="Segnala bug e problemi di TINTME. Aiutaci a migliorare l'app!">
+    <link rel="canonical" href="https://www.tintme.com/support/report">
+    <style>
+        :root {
+            --primary: #FF1493;
+            --secondary: #8B008B;
+            --accent: #FFD700;
+            --bg-dark: #0a0e27;
+            --bg-card: #1a1f3a;
+            --text-primary: #ffffff;
+            --text-secondary: #b8c1ec;
+            --success: #10b981;
+            --error: #ef4444;
+            --warning: #f59e0b;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-card) 100%);
+            min-height: 100vh;
+            color: var(--text-primary);
+            padding: 2rem 1rem;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .logo {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+        
+        .header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        
+        .required {
+            color: var(--error);
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 0 4px rgba(255, 20, 147, 0.1);
+        }
+        
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+            font-family: inherit;
+        }
+        
+        .form-group select {
+            cursor: pointer;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+        
+        .category-option {
+            position: relative;
+        }
+        
+        .category-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+        }
+        
+        .category-label {
+            display: block;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .category-label .icon {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        
+        .category-label .text {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+        
+        .category-option input:checked + .category-label {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+        
+        .category-option input:checked + .category-label .text {
+            color: white;
+            font-weight: 600;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 16px rgba(255, 20, 147, 0.3);
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(255, 20, 147, 0.5);
+        }
+        
+        .submit-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .alert {
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .alert.success {
+            background: rgba(16, 185, 129, 0.1);
+            border: 2px solid var(--success);
+            color: var(--success);
+        }
+        
+        .alert.error {
+            background: rgba(239, 68, 68, 0.1);
+            border: 2px solid var(--error);
+            color: var(--error);
+        }
+        
+        .info-box {
+            background: rgba(255, 215, 0, 0.1);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            color: var(--accent);
+        }
+        
+        .info-box h3 {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .info-box p {
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 3rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .char-count {
+            text-align: right;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">🐛</div>
+            <h1>Segnala un Problema</h1>
+            <p>Aiutaci a migliorare TINTME segnalando bug e suggerendo miglioramenti</p>
+        </div>
+        
+        <div class="card">
+            <div class="info-box">
+                <h3>💡 Prima di segnalare</h3>
+                <p>Fornisci il maggior numero di dettagli possibili: ci aiuterà a risolvere il problema più velocemente. Riceverai aggiornamenti via email.</p>
+            </div>
+            
+            <div id="alertBox" class="alert"></div>
+            
+            <form id="bugReportForm">
+                <div class="form-group">
+                    <label>Tipo di Segnalazione <span class="required">*</span></label>
+                    <div class="category-grid">
+                        <div class="category-option">
+                            <input type="radio" name="category" value="BUG" id="cat-bug" required>
+                            <label for="cat-bug" class="category-label">
+                                <span class="icon">🐛</span>
+                                <span class="text">Bug</span>
+                            </label>
+                        </div>
+                        <div class="category-option">
+                            <input type="radio" name="category" value="CRASH" id="cat-crash">
+                            <label for="cat-crash" class="category-label">
+                                <span class="icon">💥</span>
+                                <span class="text">Crash</span>
+                            </label>
+                        </div>
+                        <div class="category-option">
+                            <input type="radio" name="category" value="UI_ISSUE" id="cat-ui">
+                            <label for="cat-ui" class="category-label">
+                                <span class="icon">🎨</span>
+                                <span class="text">Problema UI</span>
+                            </label>
+                        </div>
+                        <div class="category-option">
+                            <input type="radio" name="category" value="PERFORMANCE" id="cat-perf">
+                            <label for="cat-perf" class="category-label">
+                                <span class="icon">⚡</span>
+                                <span class="text">Performance</span>
+                            </label>
+                        </div>
+                        <div class="category-option">
+                            <input type="radio" name="category" value="FEATURE_REQUEST" id="cat-feature">
+                            <label for="cat-feature" class="category-label">
+                                <span class="icon">✨</span>
+                                <span class="text">Richiesta</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="title">Titolo <span class="required">*</span></label>
+                    <input type="text" id="title" name="title" 
+                           placeholder="Breve descrizione del problema" 
+                           maxlength="200" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="description">Descrizione Dettagliata <span class="required">*</span></label>
+                    <textarea id="description" name="description" 
+                              placeholder="Descrivi il problema in dettaglio..." 
+                              maxlength="2000" required></textarea>
+                    <div class="char-count"><span id="descCount">0</span>/2000</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="stepsToReproduce">Passi per Riprodurre il Problema</label>
+                    <textarea id="stepsToReproduce" name="stepsToReproduce" 
+                              placeholder="1. Apri l'app&#10;2. Vai su...&#10;3. Clicca su...&#10;4. Il problema si verifica" 
+                              maxlength="1000"></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="expectedBehavior">Comportamento Atteso</label>
+                        <textarea id="expectedBehavior" name="expectedBehavior" 
+                                  placeholder="Cosa ti aspettavi che succedesse?" 
+                                  maxlength="500" rows="3"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="actualBehavior">Comportamento Effettivo</label>
+                        <textarea id="actualBehavior" name="actualBehavior" 
+                                  placeholder="Cosa è successo realmente?" 
+                                  maxlength="500" rows="3"></textarea>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="reporterEmail">La Tua Email <span class="required">*</span></label>
+                    <input type="email" id="reporterEmail" name="reporterEmail" 
+                           placeholder="email@esempio.com" 
+                           th:value="${email}" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="priority">Priorità</label>
+                    <select id="priority" name="priority">
+                        <option value="LOW">🟢 Bassa - Problema minore</option>
+                        <option value="MEDIUM" selected>🟡 Media - Problema normale</option>
+                        <option value="HIGH">🟠 Alta - Problema importante</option>
+                        <option value="CRITICAL">🔴 Critica - App inutilizzabile</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    📤 Invia Segnalazione
+                </button>
+            </form>
+        </div>
+        
+        <div class="footer">
+            <p>TINTME™ Support Center | <a href="/login">Accedi all'app</a></p>
+            <p style="margin-top: 0.5rem; opacity: 0.7;">© 2025 TintMe - Tutti i diritti riservati</p>
+        </div>
+    </div>
+    
+    <script>
+        // Auto-detect browser and OS info
+        const browserInfo = navigator.userAgent;
+        const osInfo = navigator.platform;
+        
+        // Character counter
+        const descTextarea = document.getElementById('description');
+        const descCount = document.getElementById('descCount');
+        
+        descTextarea.addEventListener('input', function() {
+            descCount.textContent = this.value.length;
+        });
+        
+        // Form submission
+        const form = document.getElementById('bugReportForm');
+        const alertBox = document.getElementById('alertBox');
+        const submitBtn = document.getElementById('submitBtn');
+        
+        function showAlert(message, type) {
+            alertBox.textContent = message;
+            alertBox.className = 'alert ' + type;
+            alertBox.style.display = 'block';
+            
+            // Scroll to alert
+            alertBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            
+            // Auto-hide success messages
+            if (type === 'success') {
+                setTimeout(() => {
+                    alertBox.style.display = 'none';
+                }, 5000);
+            }
+        }
+        
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            submitBtn.disabled = true;
+            submitBtn.textContent = '⏳ Invio in corso...';
+            
+            const formData = new FormData(form);
+            formData.append('browserInfo', browserInfo);
+            formData.append('osInfo', osInfo);
+            
+            try {
+                const response = await fetch('/support/report', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showAlert('✅ ' + data.message, 'success');
+                    form.reset();
+                    descCount.textContent = '0';
+                    
+                    // Redirect dopo 3 secondi
+                    setTimeout(() => {
+                        window.location.href = '/';
+                    }, 3000);
+                } else {
+                    showAlert('❌ ' + data.message, 'error');
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = '📤 Invia Segnalazione';
+                }
+            } catch (error) {
+                showAlert('❌ Errore di connessione. Riprova più tardi.', 'error');
+                submitBtn.disabled = false;
+                submitBtn.textContent = '📤 Invia Segnalazione';
+            }
+        });
+    </script>
+</body>
+</html>

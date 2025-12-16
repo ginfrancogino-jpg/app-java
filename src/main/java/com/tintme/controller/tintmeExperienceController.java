@@ -34,7 +34,11 @@ public class tintmeExperienceController {
      * Pagina classifica utenti per livello/XP
      */
     @GetMapping("/leaderboard")
-    public String showLeaderboard(Model model) {
+    public String showLeaderboard(Model model, javax.servlet.http.HttpSession session) {
+        if (session.getAttribute("user") == null) {
+            return "redirect:/login";
+        }
+        
         List<tintmeUserApp> allUsers = userRepository.findAll();
         
         // Ordina per livello e XP totali

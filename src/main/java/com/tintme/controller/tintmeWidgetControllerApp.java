@@ -18,7 +18,10 @@ public class tintmeWidgetControllerApp {
     private tintmeWidgetServiceApp widgetService;
 
     @GetMapping("/widgets")
-    public String getAllWidgets(Model model) {
+    public String getAllWidgets(Model model, javax.servlet.http.HttpSession session) {
+        if (session.getAttribute("user") == null) {
+            return "redirect:/login";
+        }
         List<tintmeWidgetApp> widgets = widgetService.getAllWidgets();
         model.addAttribute("widgets", widgets);
         return "tintme-widgets"; // Assuming there is a widgets.html template
