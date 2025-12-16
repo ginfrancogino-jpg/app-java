@@ -74,12 +74,6 @@ public class LoginController {
     private com.tintme.service.tintmeCallService callService;
     
     @Autowired
-    private com.tintme.service.tintmeSocialService socialService;
-    
-    @Autowired
-    private com.tintme.service.tintmeStoryService storyService;
-    
-    @Autowired
     private ApplicationContext applicationContext;
     
     private BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();

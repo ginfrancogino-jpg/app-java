@@ -745,7 +745,7 @@ public class MainController {
         setActiveNav(navPrivateChat);
         hideAllViews();
         if (privateChatView == null || privateChatView.getChildren().isEmpty()) {
-            loadPrivateChatView();
+            loadWebView(privateChatView, "http://localhost:8080/private", "💬 CHAT PRIVATA");
         }
         if (privateChatView != null) {
             privateChatView.setVisible(true);
@@ -758,7 +758,7 @@ public class MainController {
         setActiveNav(navLeaderboard);
         hideAllViews();
         if (leaderboardView == null || leaderboardView.getChildren().isEmpty()) {
-            loadLeaderboardView();
+            loadWebView(leaderboardView, "http://localhost:8080/leaderboard", "🏆 CLASSIFICA");
         }
         if (leaderboardView != null) {
             leaderboardView.setVisible(true);
@@ -771,7 +771,7 @@ public class MainController {
         setActiveNav(navWidgets);
         hideAllViews();
         if (widgetGalleryView == null || widgetGalleryView.getChildren().isEmpty()) {
-            loadWidgetGalleryView();
+            loadWebView(widgetGalleryView, "http://localhost:8080/widgets", "🎨 WIDGET");
         }
         if (widgetGalleryView != null) {
             widgetGalleryView.setVisible(true);
@@ -963,71 +963,7 @@ public class MainController {
         }
     }
     
-    private void loadPrivateChatView() {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/private-chat.fxml"));
-            // Set controller factory to use Spring context
-            loader.setControllerFactory(param -> {
-                try {
-                    // Get the bean from Spring context if available
-                    if (param.equals(com.tintme.desktop.PrivateChatController.class)) {
-                        // Create a new instance since Spring context might not be directly accessible
-                        com.tintme.desktop.PrivateChatController controller = new com.tintme.desktop.PrivateChatController();
-                        // Initialize the controller with necessary services
-                        if (currentUser != null) {
-                            controller.setCurrentUser(currentUser);
-                        }
-                        return controller;
-                    }
-                } catch (Exception e) {
-                    e.printStackTrace();
-                }
-                return null;
-            });
-            privateChatView = loader.load();
-            contentStack.getChildren().add(privateChatView);
-            
-            // Get the controller and initialize it
-            Object controller = loader.getController();
-            if (controller instanceof com.tintme.desktop.PrivateChatController) {
-                com.tintme.desktop.PrivateChatController privateChatController = 
-                    (com.tintme.desktop.PrivateChatController) controller;
-                if (currentUser != null) {
-                    privateChatController.setCurrentUser(currentUser);
-                }
-                if (privateChatService != null) {
-                    privateChatController.setService(privateChatService);
-                }
-                if (moderationService != null) {
-                    privateChatController.setModerationService(moderationService);
-                }
-                System.out.println("✅ PrivateChatController inizializzato nella vista futuristica");
-            }
-        } catch (Exception e) {
-            System.err.println("Error loading private chat view: " + e.getMessage());
-            e.printStackTrace();
-        }
-    }
-    
-    private void loadLeaderboardView() {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/leaderboard-futuristic.fxml"));
-            leaderboardView = loader.load();
-            contentStack.getChildren().add(leaderboardView);
-        } catch (Exception e) {
-            System.err.println("Error loading leaderboard view: " + e.getMessage());
-        }
-    }
-    
-    private void loadWidgetGalleryView() {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/widget-gallery-futuristic.fxml"));
-            widgetGalleryView = loader.load();
-            contentStack.getChildren().add(widgetGalleryView);
-        } catch (Exception e) {
-            System.err.println("Error loading widget gallery view: " + e.getMessage());
-        }
-    }
+
     
     private void loadWebView(VBox container, String url, String title) {
         try {
