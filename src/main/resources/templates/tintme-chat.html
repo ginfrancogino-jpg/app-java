@@ -1,210 +1,236 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" lang="it">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chat Pubblica - TintMe</title>
-    <link rel="stylesheet" href="/css/tintme-global.css">
+    <title>Chat - TintMe</title>
+    <link rel="stylesheet" th:href="@{/css/tintme-global.css}">
     <style>
-        body {
-            background: var(--bg-primary);
-            color: var(--text-primary);
+        .dashboard-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            min-height: 100vh;
         }
-        
-        .navbar {
+
+        .sidebar {
+            background: var(--bg-dark-secondary);
+            border-right: 1px solid var(--glass-border);
+            padding: var(--space-xl);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-lg);
             position: sticky;
             top: 0;
-            z-index: 100;
-            background: var(--glass-bg);
-            backdrop-filter: var(--glass-blur);
-            border-bottom: 1px solid var(--glass-border);
-            padding: 1rem 0;
+            height: 100vh;
+            overflow-y: auto;
         }
-        
-        .navbar-container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        .navbar-brand {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            font-size: 1.5rem;
-            font-weight: 700;
-            text-decoration: none;
-            color: var(--text-primary);
-        }
-        
-        .navbar-menu {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
-            margin: 0;
-            padding: 0;
-        }
-        
-        .navbar-menu a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s ease;
-            padding: 0.5rem 1rem;
-            border-radius: 8px;
-        }
-        
-        .navbar-menu a:hover {
-            color: var(--mood-gioia);
-            background: rgba(255, 215, 0, 0.1);
-        }
-        
-        .navbar-menu a.active {
-            color: var(--mood-gioia);
-            background: rgba(255, 215, 0, 0.15);
-        }
-        
-        .main-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 2rem;
-        }
-        
-        .page-header {
+
+        .sidebar-header {
             text-align: center;
-            margin-bottom: 3rem;
+            padding-bottom: var(--space-lg);
+            border-bottom: 1px solid var(--glass-border);
         }
-        
-        .page-header h1 {
-            font-size: 2.5rem;
+
+        .logo {
+            font-size: 2rem;
             font-weight: 700;
-            margin-bottom: 0.5rem;
-            background: linear-gradient(135deg, var(--mood-gioia), var(--mood-amore));
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            background-clip: text;
+            margin-bottom: var(--space-sm);
         }
-        
-        .page-header p {
-            color: var(--text-secondary);
-            font-size: 1.1rem;
+
+        .user-profile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-md);
+            padding: var(--space-lg);
+            background: var(--glass-bg);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--space-lg);
         }
-        
+
+        .nav-menu {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            padding: var(--space-md) var(--space-lg);
+            border-radius: var(--radius-md);
+            color: var(--text-dark-secondary);
+            text-decoration: none;
+            transition: all var(--transition-fast);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .nav-item:hover {
+            background: var(--glass-bg);
+            color: var(--text-dark);
+            transform: translateX(5px);
+        }
+
+        .nav-item.active {
+            background: var(--glass-bg);
+            color: var(--text-dark);
+            border-left: 3px solid var(--primary);
+        }
+
+        .nav-icon {
+            font-size: 1.5rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        .main-content {
+            padding: var(--space-xl);
+            max-width: 1400px;
+        }
+
         .chat-container {
             background: var(--glass-bg);
             backdrop-filter: var(--glass-blur);
             border: 1px solid var(--glass-border);
-            border-radius: 24px;
-            padding: 2rem;
-            box-shadow: var(--shadow-lg);
+            border-radius: var(--radius-xl);
+            padding: var(--space-xl);
+            height: calc(100vh - 200px);
+            display: flex;
+            flex-direction: column;
         }
-        
+
         #messages {
-            height: 500px;
+            flex: 1;
             overflow-y: auto;
-            margin-bottom: 1.5rem;
-            padding: 1.5rem;
+            margin-bottom: var(--space-lg);
+            padding: var(--space-lg);
             background: rgba(0, 0, 0, 0.2);
-            border-radius: 16px;
-            scrollbar-width: thin;
-            scrollbar-color: var(--mood-gioia) rgba(0, 0, 0, 0.1);
+            border-radius: var(--radius-lg);
         }
-        
-        #messages::-webkit-scrollbar {
-            width: 8px;
+
+        .message {
+            margin-bottom: var(--space-md);
+            padding: var(--space-md);
+            background: var(--glass-bg);
+            border-radius: var(--radius-md);
         }
-        
-        #messages::-webkit-scrollbar-track {
-            background: rgba(0, 0, 0, 0.1);
-            border-radius: 4px;
-        }
-        
-        #messages::-webkit-scrollbar-thumb {
-            background: var(--mood-gioia);
-            border-radius: 4px;
-        }
-        
+
         .message-input-area {
             display: flex;
-            gap: 1rem;
+            gap: var(--space-md);
         }
-        
+
         #messageInput {
             flex: 1;
-            padding: 1.2rem;
+            padding: var(--space-md);
             border: 2px solid var(--glass-border);
-            border-radius: 16px;
+            border-radius: var(--radius-lg);
             background: rgba(255, 255, 255, 0.05);
-            color: var(--text-primary);
-            font-size: 1rem;
-            transition: all 0.3s ease;
+            color: var(--text-dark);
         }
-        
-        #messageInput:focus {
-            outline: none;
-            border-color: var(--mood-gioia);
-            box-shadow: 0 0 0 4px rgba(255, 215, 0, 0.1);
-        }
-        
-        #sendMessage {
-            padding: 1.2rem 2.5rem;
-            background: linear-gradient(135deg, var(--mood-gioia), var(--mood-amore));
-            color: var(--bg-primary);
-            border: none;
-            border-radius: 16px;
-            font-weight: 700;
+
+        .theme-toggle {
+            position: fixed;
+            top: var(--space-xl);
+            right: var(--space-xl);
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-full);
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
             cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: var(--shadow-md);
-        }
-        
-        #sendMessage:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-lg);
-        }
-        
-        #sendMessage:active {
-            transform: translateY(0);
+            z-index: 100;
         }
     </style>
-    <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
 </head>
 <body>
-    <nav class="navbar">
-        <div class="navbar-container">
-            <a href="/" class="navbar-brand">
-                <span>🎨</span>
-                <span>TintMe</span>
-            </a>
-            <ul class="navbar-menu">
-                <li><a href="/">Home</a></li>
-                <li><a href="/dashboard">Dashboard</a></li>
-                <li><a href="/chat" class="active">Chat</a></li>
-                <li><a href="/widgets">Widget</a></li>
-                <li><a href="/logout" style="color: #ef4444;">Logout</a></li>
-            </ul>
-        </div>
-    </nav>
+    <div class="animated-bg"></div>
 
-    <div class="main-container">
-        <div class="page-header">
-            <h1>Chat Pubblica 💬</h1>
-            <p>Connettiti con la community TintMe</p>
-        </div>
-
-        <div class="chat-container">
-            <div id="messages" class="messages"></div>
-            <div class="message-input-area">
-                <input type="text" id="messageInput" placeholder="Scrivi il tuo messaggio..." />
-                <button id="sendMessage">Invia ✨</button>
-            </div>
-        </div>
+    <div class="theme-toggle" onclick="toggleTheme()">
+        <span id="themeIcon">🌙</span>
     </div>
 
-    <script src="/js/tintme-chat.js"></script>
+    <div class="dashboard-layout">
+        <div th:replace="fragments/sidebar :: sidebar('chat')"></div>
+
+        <main class="main-content">
+            <h1 style="margin-bottom: var(--space-xl);">💬 Chat Pubblica</h1>
+
+            <div class="chat-container">
+                <div id="messages"></div>
+                
+                <div class="message-input-area">
+                    <input type="text" id="messageInput" placeholder="Scrivi un messaggio..." />
+                    <button class="btn btn-primary" onclick="sendMessage()">Invia</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/webjars/sockjs-client/sockjs.min.js"></script>
+    <script src="/webjars/stomp-websocket/stomp.min.js"></script>
+    <script>
+        let stompClient = null;
+
+        function connect() {
+            const socket = new SockJS('/ws');
+            stompClient = Stomp.over(socket);
+            stompClient.connect({}, function (frame) {
+                console.log('Connected: ' + frame);
+                stompClient.subscribe('/topic/messages', function (message) {
+                    showMessage(JSON.parse(message.body));
+                });
+            });
+        }
+
+        function sendMessage() {
+            const messageInput = document.getElementById('messageInput');
+            const content = messageInput.value.trim();
+            if (content && stompClient) {
+                const message = {
+                    sender: '[[${user.username}]]',
+                    content: content,
+                    timestamp: new Date().toISOString()
+                };
+                stompClient.send("/app/sendMessage", {}, JSON.stringify(message));
+                messageInput.value = '';
+            }
+        }
+
+        function showMessage(message) {
+            const messagesDiv = document.getElementById('messages');
+            const messageElement = document.createElement('div');
+            messageElement.className = 'message';
+            messageElement.innerHTML = `
+                <strong>${message.sender}</strong>
+                <p>${message.content}</p>
+                <small>${new Date(message.timestamp).toLocaleTimeString()}</small>
+            `;
+            messagesDiv.appendChild(messageElement);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('light-theme');
+            const icon = document.getElementById('themeIcon');
+            icon.textContent = document.body.classList.contains('light-theme') ? '☀️' : '🌙';
+        }
+
+        document.getElementById('messageInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        connect();
+    </script>
 </body>
 </html>
