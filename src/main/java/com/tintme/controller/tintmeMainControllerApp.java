@@ -14,7 +14,7 @@ import javax.servlet.http.HttpSession;
 import java.util.Optional;
 
 @Controller
-public class tintmeMainControllerApp {
+public class tintmeMainControllerApp extends tintmeBaseController {
 
     @Autowired
     private tintmeWidgetRepositoryApp widgetRepository;
@@ -24,11 +24,23 @@ public class tintmeMainControllerApp {
 
     @GetMapping("/")
     public String index(HttpSession session, Model model) {
-        if (session.getAttribute("user") == null) {
+        Object userObj = session.getAttribute("user");
+        if (userObj == null) {
             return "redirect:/login";
         }
+        addUserDataToModel((tintmeUserApp) userObj, model);
         model.addAttribute("widgets", widgetRepository.findAll());
         return "tintme-index";
+    }
+    
+    @GetMapping("/chat")
+    public String chat(HttpSession session, Model model) {
+        Object userObj = session.getAttribute("user");
+        if (userObj == null) {
+            return "redirect:/login";
+        }
+        addUserDataToModel((tintmeUserApp) userObj, model);
+        return "tintme-chat";
     }
 
     @GetMapping("/credits")
@@ -40,9 +52,11 @@ public class tintmeMainControllerApp {
 
     @GetMapping("/widgets/{id}")
     public String widgetDetail(@PathVariable Long id, Model model, HttpSession session) {
-        if (session.getAttribute("user") == null) {
+        Object userObj = session.getAttribute("user");
+        if (userObj == null) {
             return "redirect:/login";
         }
+        addUserDataToModel((tintmeUserApp) userObj, model);
         Optional<tintmeWidgetApp> widget = widgetRepository.findById(id);
         if (widget.isPresent()) {
             model.addAttribute("widget", widget.get());
@@ -53,11 +67,12 @@ public class tintmeMainControllerApp {
     
     @GetMapping("/private")
     public String privateChat(HttpSession session, Model model) {
-        if (session.getAttribute("user") == null) {
+        Object userObj = session.getAttribute("user");
+        if (userObj == null) {
             return "redirect:/login";
         }
+        addUserDataToModel((tintmeUserApp) userObj, model);
         // Ottieni utente loggato
-        Object userObj = session.getAttribute("user");
         if (userObj != null) {
             com.tintme.model.tintmeUserApp user = (com.tintme.model.tintmeUserApp) userObj;
             String inviteLink = "https://tintme.app/invite/" + user.getInviteCode();
@@ -69,9 +84,11 @@ public class tintmeMainControllerApp {
     
     @GetMapping("/creative")
     public String creativeStudio(Model model, HttpSession session) {
-        if (session.getAttribute("user") == null) {
+        Object userObj = session.getAttribute("user");
+        if (userObj == null) {
             return "redirect:/login";
         }
+        addUserDataToModel((tintmeUserApp) userObj, model);
         return "tintme-creative-studio";
     }
     

@@ -303,17 +303,24 @@
             <!-- User Profile Card -->
             <div class="user-profile">
                 <div class="avatar avatar-lg">
-                    <span>G</span>
-                    <div class="avatar-level">Lvl 12</div>
+                    <span th:text="${user.username.substring(0,1).toUpperCase()}">G</span>
+                    <div class="avatar-level" th:text="'Lvl ' + ${currentLevel}">Lvl 12</div>
                 </div>
                 <div style="text-align: center;">
-                    <div style="font-weight: 600; margin-bottom: var(--space-xs);">Gabriele</div>
-                    <div style="font-size: 0.875rem; opacity: 0.7;">Maestro ⭐</div>
+                    <div style="font-weight: 600; margin-bottom: var(--space-xs);" th:text="${user.username}">Gabriele</div>
+                    <div style="font-size: 0.875rem; opacity: 0.7;">
+                        <span th:if="${currentLevel >= 10}">Maestro ⭐</span>
+                        <span th:if="${currentLevel >= 5 and currentLevel < 10}">Esperto 🔥</span>
+                        <span th:if="${currentLevel < 5}">Apprendista 🌱</span>
+                    </div>
+                    <div style="font-size: 0.75rem; opacity: 0.6; margin-top: var(--space-xs);">
+                        <span th:text="'Mancano ' + ${xpRemaining} + ' XP al livello ' + ${nextLevel}">Mancano 250 XP al livello 13</span>
+                    </div>
                 </div>
                 <div style="width: 100%;">
                     <div class="xp-bar">
-                        <div class="xp-bar-fill" style="width: 75%;">
-                            <span class="xp-bar-text">750/1000 XP</span>
+                        <div class="xp-bar-fill" th:style="'width: ' + ${progressPercent} + '%'">
+                            <span class="xp-bar-text" th:text="${currentXP} + '/' + ${xpForNextLevel} + ' XP'">750/1000 XP</span>
                         </div>
                     </div>
                 </div>

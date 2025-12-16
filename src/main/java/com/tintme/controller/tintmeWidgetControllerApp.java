@@ -1,5 +1,6 @@
 package com.tintme.controller;
 
+import com.tintme.model.tintmeUserApp;
 import com.tintme.model.tintmeWidgetApp;
 import com.tintme.service.tintmeWidgetServiceApp;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,16 +13,18 @@ import org.springframework.web.bind.annotation.RequestParam;
 import java.util.List;
 
 @Controller
-public class tintmeWidgetControllerApp {
+public class tintmeWidgetControllerApp extends tintmeBaseController {
 
     @Autowired
     private tintmeWidgetServiceApp widgetService;
 
     @GetMapping("/widgets")
     public String getAllWidgets(Model model, javax.servlet.http.HttpSession session) {
-        if (session.getAttribute("user") == null) {
+        Object userObj = session.getAttribute("user");
+        if (userObj == null) {
             return "redirect:/login";
         }
+        addUserDataToModel((tintmeUserApp) userObj, model);
         List<tintmeWidgetApp> widgets = widgetService.getAllWidgets();
         model.addAttribute("widgets", widgets);
         return "tintme-widgets"; // Assuming there is a widgets.html template
