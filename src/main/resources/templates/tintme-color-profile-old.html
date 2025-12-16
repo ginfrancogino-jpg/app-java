@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Il Mio Colore - TintMe</title>
+    <link rel="stylesheet" th:href="@{/css/tintme-global.css}">
+    <link rel="stylesheet" th:href="@{/css/tintme-styles.css}">
+    <style>
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+        
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 0;
+        }
+        
+        .navbar-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+        
+        .navbar-menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .navbar-menu a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+        }
+        
+        .navbar-menu a:hover {
+            color: var(--mood-gioia);
+            background: rgba(255, 215, 0, 0.1);
+        }
+        
+        .navbar-menu a.active {
+            color: var(--mood-gioia);
+            background: rgba(255, 215, 0, 0.15);
+        }
+        
+        .color-profile-container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 30px;
+        }
+
+        .mood-selector {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .mood-card {
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 3px solid transparent;
+        }
+
+        .mood-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .mood-card.selected {
+            border-color: white;
+            box-shadow: 0 0 20px rgba(255,255,255,0.5);
+        }
+
+        .color-picker-section {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+        }
+
+        .color-input {
+            width: 100%;
+            height: 80px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .drawing-canvas {
+            width: 100%;
+            height: 400px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 15px;
+            background: white;
+            cursor: crosshair;
+        }
+
+        .canvas-tools {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+
+        .tool-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .tool-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .tool-btn.active {
+            background: var(--primary-color);
+        }
+
+        .mood-note-input {
+            width: 100%;
+            min-height: 100px;
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid rgba(255,255,255,0.3);
+            background: rgba(255,255,255,0.1);
+            color: white;
+            font-size: 16px;
+            resize: vertical;
+        }
+
+        .values-input {
+            width: 100%;
+            min-height: 200px;
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid rgba(255,255,255,0.3);
+            background: rgba(255,255,255,0.1);
+            color: white;
+            font-size: 16px;
+            resize: vertical;
+        }
+
+        .save-btn {
+            width: 100%;
+            padding: 15px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .save-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .current-mood-display {
+            text-align: center;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 20px 0;
+            font-size: 24px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="/" class="navbar-brand">
+                <span>🎨</span>
+                <span>TintMe</span>
+            </a>
+            <ul class="navbar-menu">
+                <li><a href="/">Home</a></li>
+                <li><a href="/dashboard">Dashboard</a></li>
+                <li><a href="/color-profile" class="active">Il Mio Colore</a></li>
+                <li><a href="/kindness-wall">Muro Gentilezza</a></li>
+                <li><a href="/challenges">Sfide</a></li>
+                <li><a href="/logout" style="color: #ef4444;">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <div class="color-profile-container">
+        <h1 style="text-align: center; font-size: 42px; margin-bottom: 10px;">🎨 Il Mio Colore</h1>
+        <p style="text-align: center; opacity: 0.8; font-size: 18px;">Esprimi te stesso attraverso i colori</p>
+
+        <div id="currentMoodDisplay" class="current-mood-display">
+            Caricamento...
+        </div>
+
+        <h2>Scegli il tuo stato d'animo</h2>
+        <div class="mood-selector" id="moodSelector">
+            <!-- Popolato dinamicamente -->
+        </div>
+
+        <div class="color-picker-section">
+            <h2>Personalizza il tuo colore</h2>
+            <input type="color" class="color-input" id="colorPicker" />
+        </div>
+
+        <div class="color-picker-section">
+            <h2>Come ti senti? (Opzionale)</h2>
+            <textarea class="mood-note-input" id="moodNote" placeholder="Descrivi il tuo stato d'animo..."></textarea>
+        </div>
+
+        <div class="color-picker-section">
+            <h2>Disegna la tua emozione</h2>
+            <div class="canvas-tools">
+                <button class="tool-btn active" onclick="setTool('brush')">🖌️ Pennello</button>
+                <button class="tool-btn" onclick="setTool('eraser')">🧹 Gomma</button>
+                <button class="tool-btn" onclick="clearCanvas()">🗑️ Cancella tutto</button>
+                <input type="color" id="brushColor" value="#000000" style="height: 40px; border-radius: 8px;">
+                <input type="range" id="brushSize" min="1" max="20" value="3" style="width: 150px;">
+            </div>
+            <canvas class="drawing-canvas" id="drawingCanvas"></canvas>
+        </div>
+
+        <div class="color-picker-section">
+            <h2>🌟 I miei valori personali</h2>
+            <p style="opacity: 0.8;">Cosa è veramente importante per te? Scrivi i tuoi valori, i tuoi sogni, ciò che ti rende unico.</p>
+            <textarea class="values-input" id="personalValues" placeholder="Es: La creatività, l'autenticità, aiutare gli altri, imparare ogni giorno..."></textarea>
+        </div>
+
+        <button class="save-btn" onclick="saveProfile()">💾 Salva il mio profilo</button>
+    </div>
+
+    <script>
+        const moods = [
+            { name: 'GIOIA', emoji: '😊', color: '#FFD700' },
+            { name: 'TRISTEZZA', emoji: '😢', color: '#4682B4' },
+            { name: 'PAURA', emoji: '😰', color: '#8B008B' },
+            { name: 'RABBIA', emoji: '😠', color: '#DC143C' },
+            { name: 'SOGNO', emoji: '✨', color: '#FF69B4' },
+            { name: 'FRAGILITA', emoji: '🌸', color: '#E6E6FA' },
+            { name: 'SPERANZA', emoji: '🌈', color: '#00CED1' },
+            { name: 'CALMA', emoji: '🌊', color: '#20B2AA' },
+            { name: 'ENERGIA', emoji: '⚡', color: '#FF4500' },
+            { name: 'NEUTRO', emoji: '😐', color: '#A9A9A9' }
+        ];
+
+        let selectedMood = 'NEUTRO';
+        let canvas, ctx;
+        let isDrawing = false;
+        let currentTool = 'brush';
+        let currentColor = '#000000';
+        let currentSize = 3;
+
+        window.onload = function() {
+            loadMoods();
+            loadProfile();
+            initCanvas();
+        };
+
+        function loadMoods() {
+            const selector = document.getElementById('moodSelector');
+            moods.forEach(mood => {
+                const card = document.createElement('div');
+                card.className = 'mood-card';
+                card.style.backgroundColor = mood.color;
+                card.innerHTML = `<div style="font-size: 48px;">${mood.emoji}</div>
+                                 <div style="margin-top: 10px; font-weight: bold;">${mood.name}</div>`;
+                card.onclick = () => selectMood(mood.name, mood.color);
+                selector.appendChild(card);
+            });
+        }
+
+        function selectMood(mood, color) {
+            selectedMood = mood;
+            document.getElementById('colorPicker').value = color;
+            document.querySelectorAll('.mood-card').forEach(c => c.classList.remove('selected'));
+            event.target.closest('.mood-card').classList.add('selected');
+            updateMoodDisplay(mood, color);
+        }
+
+        function updateMoodDisplay(mood, color) {
+            const display = document.getElementById('currentMoodDisplay');
+            const moodData = moods.find(m => m.name === mood);
+            display.style.backgroundColor = color;
+            display.innerHTML = `${moodData.emoji} ${mood}`;
+        }
+
+        async function loadProfile() {
+            try {
+                const response = await fetch('/api/profile/me');
+                const profile = await response.json();
+                
+                if (profile.currentMood) {
+                    selectedMood = profile.currentMood;
+                    const moodData = moods.find(m => m.name === profile.currentMood);
+                    updateMoodDisplay(profile.currentMood, profile.currentColor || moodData.color);
+                    document.getElementById('colorPicker').value = profile.currentColor || moodData.color;
+                }
+                
+                if (profile.moodNote) {
+                    document.getElementById('moodNote').value = profile.moodNote;
+                }
+                
+                if (profile.personalValues) {
+                    document.getElementById('personalValues').value = profile.personalValues;
+                }
+                
+                if (profile.drawingData) {
+                    loadDrawing(profile.drawingData);
+                }
+            } catch (error) {
+                console.error('Errore nel caricamento del profilo:', error);
+            }
+        }
+
+        async function saveProfile() {
+            const color = document.getElementById('colorPicker').value;
+            const moodNote = document.getElementById('moodNote').value;
+            const values = document.getElementById('personalValues').value;
+            const drawingData = canvas.toDataURL();
+
+            try {
+                await fetch('/api/profile/mood', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ mood: selectedMood })
+                });
+
+                await fetch('/api/profile/color', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ color: color })
+                });
+
+                if (moodNote) {
+                    await fetch('/api/profile/mood-note', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ note: moodNote })
+                    });
+                }
+
+                if (values) {
+                    await fetch('/api/profile/values', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ values: values })
+                    });
+                }
+
+                await fetch('/api/profile/drawing', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ drawingData: drawingData })
+                });
+
+                alert('✅ Profilo salvato con successo!');
+            } catch (error) {
+                console.error('Errore nel salvataggio:', error);
+                alert('❌ Errore nel salvataggio del profilo');
+            }
+        }
+
+        // Canvas drawing functions
+        function initCanvas() {
+            canvas = document.getElementById('drawingCanvas');
+            ctx = canvas.getContext('2d');
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+
+            canvas.addEventListener('mousedown', startDrawing);
+            canvas.addEventListener('mousemove', draw);
+            canvas.addEventListener('mouseup', stopDrawing);
+            canvas.addEventListener('mouseout', stopDrawing);
+
+            document.getElementById('brushColor').addEventListener('change', (e) => {
+                currentColor = e.target.value;
+            });
+
+            document.getElementById('brushSize').addEventListener('input', (e) => {
+                currentSize = e.target.value;
+            });
+        }
+
+        function startDrawing(e) {
+            isDrawing = true;
+            const rect = canvas.getBoundingClientRect();
+            ctx.beginPath();
+            ctx.moveTo(e.clientX - rect.left, e.clientY - rect.top);
+        }
+
+        function draw(e) {
+            if (!isDrawing) return;
+            const rect = canvas.getBoundingClientRect();
+            
+            ctx.lineWidth = currentSize;
+            ctx.lineCap = 'round';
+            
+            if (currentTool === 'brush') {
+                ctx.globalCompositeOperation = 'source-over';
+                ctx.strokeStyle = currentColor;
+            } else {
+                ctx.globalCompositeOperation = 'destination-out';
+                ctx.strokeStyle = 'rgba(0,0,0,1)';
+            }
+            
+            ctx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
+            ctx.stroke();
+        }
+
+        function stopDrawing() {
+            isDrawing = false;
+        }
+
+        function setTool(tool) {
+            currentTool = tool;
+            document.querySelectorAll('.tool-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        function clearCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        function loadDrawing(dataUrl) {
+            const img = new Image();
+            img.onload = function() {
+                ctx.drawImage(img, 0, 0);
+            };
+            img.src = dataUrl;
+        }
+    </script>
+</body>
+</html>

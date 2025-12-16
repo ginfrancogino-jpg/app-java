@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sfide & Gratitudine - TintMe</title>
+    <link rel="stylesheet" th:href="@{/css/tintme-global.css}">
+    <link rel="stylesheet" th:href="@{/css/tintme-styles.css}">
+    <style>
+        .challenges-container {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 30px;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 1024px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .daily-challenge-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .challenge-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .badge-facile { background: #4CAF50; }
+        .badge-media { background: #FF9800; }
+        .badge-difficile { background: #F44336; }
+
+        .challenge-description {
+            font-size: 24px;
+            line-height: 1.5;
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+        }
+
+        .xp-reward {
+            font-size: 28px;
+            font-weight: bold;
+            text-align: center;
+            padding: 15px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .complete-btn {
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .complete-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(56, 239, 125, 0.4);
+        }
+
+        .gratitude-section {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(240, 147, 251, 0.3);
+        }
+
+        .gratitude-input {
+            width: 100%;
+            min-height: 150px;
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px solid rgba(255,255,255,0.3);
+            background: rgba(255,255,255,0.2);
+            color: white;
+            font-size: 18px;
+            resize: vertical;
+            margin: 20px 0;
+        }
+
+        .gratitude-input::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .mood-colors {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .mood-color-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .mood-color-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .mood-color-btn.selected {
+            border-color: white;
+            box-shadow: 0 0 15px rgba(255,255,255,0.6);
+        }
+
+        .save-gratitude-btn {
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #FFD700 0%, #FF8C00 100%);
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .save-gratitude-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 215, 0, 0.4);
+        }
+
+        .gratitude-entries {
+            margin-top: 30px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .gratitude-entry {
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .entry-date {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-bottom: 10px;
+        }
+
+        .entry-content {
+            font-size: 16px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="challenges-container">
+        <h1 style="text-align: center; font-size: 42px; margin-bottom: 10px;">🌟 Sfide & Gratitudine</h1>
+        <p style="text-align: center; opacity: 0.8; font-size: 18px;">Cresci ogni giorno con gentilezza e riconoscenza</p>
+
+        <div class="content-grid">
+            <!-- Sfida Giornaliera -->
+            <div>
+                <div class="daily-challenge-card" id="dailyChallengeCard">
+                    <h2 style="font-size: 32px; margin-bottom: 20px;">🎯 Sfida del Giorno</h2>
+                    <div id="challengeContent">
+                        <div class="challenge-badge" id="challengeBadge">Caricamento...</div>
+                        <div class="challenge-description" id="challengeDescription">
+                            Caricamento della sfida...
+                        </div>
+                        <div class="xp-reward" id="xpReward">
+                            ⭐ +0 XP
+                        </div>
+                        <button class="complete-btn" id="completeBtn" onclick="completeChallenge()">
+                            ✅ Ho completato la sfida!
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Storia delle sfide -->
+                <div style="margin-top: 30px; padding: 30px; background: rgba(255,255,255,0.1); border-radius: 20px;">
+                    <h3 style="font-size: 24px; margin-bottom: 15px;">📊 Sfide Recenti</h3>
+                    <div id="challengeHistory"></div>
+                </div>
+            </div>
+
+            <!-- Diario della Gratitudine -->
+            <div>
+                <div class="gratitude-section">
+                    <h2 style="font-size: 32px; margin-bottom: 20px;">📓 Diario della Gratitudine</h2>
+                    <p style="opacity: 0.9;">Per cosa sei grato oggi?</p>
+                    
+                    <textarea class="gratitude-input" id="gratitudeInput" 
+                              placeholder="Scrivi qui le cose per cui sei grato oggi... Anche le piccole cose contano! ✨"></textarea>
+                    
+                    <div>
+                        <label style="display: block; margin-bottom: 10px; font-weight: bold;">Colore del tuo stato d'animo:</label>
+                        <div class="mood-colors" id="moodColors">
+                            <div class="mood-color-btn selected" data-color="#FFD700" style="background: #FFD700;"></div>
+                            <div class="mood-color-btn" data-color="#FF69B4" style="background: #FF69B4;"></div>
+                            <div class="mood-color-btn" data-color="#4682B4" style="background: #4682B4;"></div>
+                            <div class="mood-color-btn" data-color="#32CD32" style="background: #32CD32;"></div>
+                            <div class="mood-color-btn" data-color="#FF6347" style="background: #FF6347;"></div>
+                            <div class="mood-color-btn" data-color="#9370DB" style="background: #9370DB;"></div>
+                            <div class="mood-color-btn" data-color="#20B2AA" style="background: #20B2AA;"></div>
+                            <div class="mood-color-btn" data-color="#FF4500" style="background: #FF4500;"></div>
+                        </div>
+                    </div>
+                    
+                    <button class="save-gratitude-btn" onclick="saveGratitude()">
+                        💾 Salva nel diario
+                    </button>
+                </div>
+
+                <!-- Entries precedenti -->
+                <div style="margin-top: 30px; padding: 30px; background: rgba(255,255,255,0.1); border-radius: 20px;">
+                    <h3 style="font-size: 24px; margin-bottom: 15px;">📖 Le tue annotazioni</h3>
+                    <div class="gratitude-entries" id="gratitudeEntries"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentChallenge = null;
+        let selectedMoodColor = '#FFD700';
+
+        window.onload = function() {
+            loadDailyChallenge();
+            loadGratitudeEntries();
+            loadChallengeHistory();
+            setupMoodColors();
+        };
+
+        function setupMoodColors() {
+            document.querySelectorAll('.mood-color-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.mood-color-btn').forEach(b => b.classList.remove('selected'));
+                    this.classList.add('selected');
+                    selectedMoodColor = this.dataset.color;
+                });
+            });
+        }
+
+        async function loadDailyChallenge() {
+            try {
+                const response = await fetch('/api/challenges/daily');
+                currentChallenge = await response.json();
+                
+                const difficultyMap = {
+                    'FACILE': { text: 'Facile', class: 'badge-facile' },
+                    'MEDIA': { text: 'Media', class: 'badge-media' },
+                    'DIFFICILE': { text: 'Difficile', class: 'badge-difficile' }
+                };
+                
+                const diff = difficultyMap[currentChallenge.difficulty];
+                document.getElementById('challengeBadge').textContent = diff.text;
+                document.getElementById('challengeBadge').className = `challenge-badge ${diff.class}`;
+                document.getElementById('challengeDescription').textContent = currentChallenge.description;
+                document.getElementById('xpReward').textContent = `⭐ +${currentChallenge.xpReward} XP`;
+            } catch (error) {
+                console.error('Errore nel caricamento della sfida:', error);
+            }
+        }
+
+        async function completeChallenge() {
+            if (!currentChallenge) return;
+            
+            try {
+                const response = await fetch(`/api/challenges/${currentChallenge.id}/complete`, {
+                    method: 'POST'
+                });
+                const result = await response.json();
+                
+                alert(`🎉 ${result.message}\n\nContinua così!`);
+                document.getElementById('completeBtn').disabled = true;
+                document.getElementById('completeBtn').textContent = '✅ Completata!';
+                document.getElementById('completeBtn').style.background = '#4CAF50';
+            } catch (error) {
+                console.error('Errore:', error);
+                alert('❌ Errore nel completamento della sfida');
+            }
+        }
+
+        async function saveGratitude() {
+            const content = document.getElementById('gratitudeInput').value.trim();
+            
+            if (!content) {
+                alert('⚠️ Scrivi qualcosa prima di salvare!');
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/gratitude/create', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        content: content,
+                        colorMood: selectedMoodColor
+                    })
+                });
+                
+                if (response.ok) {
+                    document.getElementById('gratitudeInput').value = '';
+                    alert('✅ Annotazione salvata nel diario!');
+                    loadGratitudeEntries();
+                }
+            } catch (error) {
+                console.error('Errore:', error);
+                alert('❌ Errore nel salvataggio');
+            }
+        }
+
+        async function loadGratitudeEntries() {
+            try {
+                const response = await fetch('/api/gratitude/my-entries');
+                const entries = await response.json();
+                
+                const container = document.getElementById('gratitudeEntries');
+                container.innerHTML = '';
+                
+                if (entries.length === 0) {
+                    container.innerHTML = '<p style="opacity: 0.7; text-align: center;">Nessuna annotazione ancora. Inizia oggi!</p>';
+                    return;
+                }
+                
+                entries.slice(0, 5).forEach(entry => {
+                    const div = document.createElement('div');
+                    div.className = 'gratitude-entry';
+                    div.style.borderLeft = `5px solid ${entry.colorMood || '#FFD700'}`;
+                    div.innerHTML = `
+                        <div class="entry-date">📅 ${new Date(entry.date).toLocaleDateString('it-IT')}</div>
+                        <div class="entry-content">${entry.content}</div>
+                    `;
+                    container.appendChild(div);
+                });
+            } catch (error) {
+                console.error('Errore:', error);
+            }
+        }
+
+        async function loadChallengeHistory() {
+            try {
+                const response = await fetch('/api/challenges/all');
+                const challenges = await response.json();
+                
+                const container = document.getElementById('challengeHistory');
+                container.innerHTML = '';
+                
+                challenges.slice(0, 5).forEach(challenge => {
+                    const div = document.createElement('div');
+                    div.style.padding = '15px';
+                    div.style.marginBottom = '10px';
+                    div.style.background = 'rgba(255,255,255,0.1)';
+                    div.style.borderRadius = '10px';
+                    div.innerHTML = `
+                        <div style="font-size: 14px; opacity: 0.8;">
+                            ${new Date(challenge.date).toLocaleDateString('it-IT')}
+                        </div>
+                        <div style="margin-top: 5px;">${challenge.description}</div>
+                    `;
+                    container.appendChild(div);
+                });
+            } catch (error) {
+                console.error('Errore:', error);
+            }
+        }
+    </script>
+</body>
+</html>
