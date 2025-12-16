@@ -28,9 +28,8 @@ public class tintmeMainControllerApp extends tintmeBaseController {
         if (userObj == null) {
             return "redirect:/login";
         }
-        addUserDataToModel((tintmeUserApp) userObj, model);
-        model.addAttribute("widgets", widgetRepository.findAll());
-        return "tintme-index";
+        // Reindirizza direttamente alla dashboard invece di tintme-index
+        return "redirect:/dashboard";
     }
     
     @GetMapping("/chat")
